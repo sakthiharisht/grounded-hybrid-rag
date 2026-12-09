@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
@@ -102,6 +103,53 @@ def _serve(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def _eval(settings: Settings, args: argparse.Namespace) -> int:
+    from grounded_rag.evaluation.dataset import load_items
+    from grounded_rag.evaluation.runner import check_gates, render_markdown, run_eval
+
+    items = load_items(Path(args.golden))
+    report = run_eval(settings, items, corpus_dir=Path(settings.corpus_dir), store_kind=args.store)
+    markdown = render_markdown(report)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    stem = f"{settings.embedder}-{settings.llm_provider}-{args.store}"
+    (out / f"{stem}.md").write_text(markdown, encoding="utf-8")
+    (out / f"{stem}.json").write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")
+    print(markdown)
+    if not args.gates:
+        return 0
+    gates = json.loads(Path(args.gates).read_text(encoding="utf-8"))
+    if settings.embedder not in gates:
+        print(f"GATES FAILED: no gates defined for embedder {settings.embedder!r}")
+        return 1
+    failures = check_gates(report.modes, gates[settings.embedder])
+    for failure in failures:
+        print(f"GATE FAILED: {failure}")
+    print("Quality gates passed." if not failures else "Quality gates failed.")
+    return 1 if failures else 0
+
+
+def _calibrate(settings: Settings, args: argparse.Namespace) -> int:
+    from grounded_rag.evaluation.calibrate import recommend, sweep_thresholds
+    from grounded_rag.evaluation.dataset import load_items
+
+    rows = sweep_thresholds(
+        settings, load_items(Path(args.items)), corpus_dir=Path(settings.corpus_dir)
+    )
+    print(f"embedder={settings.embedder}  calibration set={args.items}\n")
+    print("| threshold | abstention precision | abstention recall | answer accuracy |")
+    print("|---:|---:|---:|---:|")
+    for r in rows:
+        precision = "n/a" if r.abstention_precision is None else f"{r.abstention_precision:.1%}"
+        print(
+            f"| {r.threshold:.3f} | {precision} | {r.abstention_recall:.1%} "
+            f"| {r.answer_accuracy:.1%} |"
+        )
+    best = recommend(rows)
+    print(f"\nRecommended ABSTAIN_THRESHOLD for {settings.embedder}: {best.threshold:.3f}")
+    return 0
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ghr", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -120,6 +168,15 @@ def _parser() -> argparse.ArgumentParser:
     p = sub.add_parser("serve", help="run the HTTP API")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
+
+    p = sub.add_parser("eval", help="run the golden set through all pipeline modes")
+    p.add_argument("--golden", default="evals/golden.jsonl")
+    p.add_argument("--store", choices=["sqlite", "postgres"], default="sqlite")
+    p.add_argument("--out", default="evals/results")
+    p.add_argument("--gates", help="JSON gate file; exit 1 if the full pipeline regresses")
+
+    p = sub.add_parser("calibrate", help="sweep abstention thresholds on the calibration set")
+    p.add_argument("--items", default="evals/calibration.jsonl")
     return parser
 
 
@@ -128,6 +185,8 @@ COMMANDS: dict[str, Callable[[Settings, argparse.Namespace], int]] = {
     "ask": _ask,
     "demo": _demo,
     "serve": _serve,
+    "eval": _eval,
+    "calibrate": _calibrate,
 }
 
 

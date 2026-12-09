@@ -14,7 +14,7 @@ from grounded_rag.retrieval.embedders import DEFAULT_FASTEMBED_MODEL
 
 # Abstention thresholds per embedder, chosen by `ghr calibrate` on evals/calibration.jsonl
 # (never on the golden set). See docs/adr/0003-calibrated-abstention-thresholds.md.
-DEFAULT_THRESHOLDS: dict[str, float] = {"mock": 0.45, "fastembed": 0.55}
+DEFAULT_THRESHOLDS: dict[str, float] = {"mock": 0.40, "fastembed": 0.55}
 MIN_API_KEY_LENGTH = 24
 
 
