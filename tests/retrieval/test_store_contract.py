@@ -1,17 +1,12 @@
 """One contract, every backend: ACLs are applied inside the candidate query."""
 
-from collections.abc import Callable
-
 import pytest
+from support import EMBEDDER, make_doc
 
-from grounded_rag.ingestion.loaders import RawDocument
 from grounded_rag.ingestion.pipeline import ingest
 from grounded_rag.models import AccessDeniedError, Principal
-from grounded_rag.retrieval.embedders import HashingEmbedder
 from grounded_rag.retrieval.store import ChunkStore, EmbedderMismatchError
 
-DocFactory = Callable[..., RawDocument]
-EMBEDDER = HashingEmbedder()
 ACME_EMPLOYEE = Principal(tenant_id="acme", roles=frozenset({"employee"}))
 
 
@@ -23,7 +18,7 @@ def _both(store: ChunkStore, principal: Principal, query: str, k: int = 10) -> l
     ]
 
 
-def test_other_tenant_never_returned(store: ChunkStore, make_doc: DocFactory) -> None:
+def test_other_tenant_never_returned(store: ChunkStore) -> None:
     ingest(
         [
             make_doc("refund", "The refund window is 30 days."),
@@ -36,7 +31,7 @@ def test_other_tenant_never_returned(store: ChunkStore, make_doc: DocFactory) ->
         assert hits == ["acme/refund"]
 
 
-def test_role_filter_applies_before_ranking(store: ChunkStore, make_doc: DocFactory) -> None:
+def test_role_filter_applies_before_ranking(store: ChunkStore) -> None:
     ingest(
         [
             make_doc("margin", "Gross margin target is 78 percent.", roles=("finance",)),
@@ -64,9 +59,7 @@ def test_role_filter_applies_before_ranking(store: ChunkStore, make_doc: DocFact
         Principal.model_construct(tenant_id="acme", roles=frozenset({" "})),
     ],
 )
-def test_empty_roles_fail_closed(
-    store: ChunkStore, make_doc: DocFactory, principal: Principal
-) -> None:
+def test_empty_roles_fail_closed(store: ChunkStore, principal: Principal) -> None:
     ingest([make_doc("refund", "The refund window is 30 days.")], store, EMBEDDER)
     with pytest.raises(AccessDeniedError):
         store.lexical_search(principal, "refund", 5)
@@ -74,7 +67,7 @@ def test_empty_roles_fail_closed(
         store.vector_search(principal, EMBEDDER.embed_query("refund"), 5)
 
 
-def test_exact_identifier_ranks_first_lexically(store: ChunkStore, make_doc: DocFactory) -> None:
+def test_exact_identifier_ranks_first_lexically(store: ChunkStore) -> None:
     ingest(
         [
             make_doc("bil-4021", "BIL-4021 Currency mismatch between invoice and plan."),
@@ -88,9 +81,7 @@ def test_exact_identifier_ranks_first_lexically(store: ChunkStore, make_doc: Doc
     assert hits[0].chunk.doc_id == "bil-4012"
 
 
-def test_reingest_is_idempotent_and_replaces_changed_docs(
-    store: ChunkStore, make_doc: DocFactory
-) -> None:
+def test_reingest_is_idempotent_and_replaces_changed_docs(store: ChunkStore) -> None:
     docs = [
         make_doc("refund", "Refunds within 14 days.\n\n" + "Filler words. " * 200),
         make_doc("sla", "Uptime is 99.9 percent."),
@@ -109,7 +100,7 @@ def test_reingest_is_idempotent_and_replaces_changed_docs(
     assert refund_texts == ["Refunds within 30 days."]
 
 
-def test_store_refuses_embedder_switch(store: ChunkStore, make_doc: DocFactory) -> None:
+def test_store_refuses_embedder_switch(store: ChunkStore) -> None:
     ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
     store.ensure_embedder(EMBEDDER.name, EMBEDDER.dim)
     with pytest.raises(EmbedderMismatchError):
@@ -119,15 +110,13 @@ def test_store_refuses_embedder_switch(store: ChunkStore, make_doc: DocFactory) 
 @pytest.mark.parametrize(
     "query", ["'; DROP TABLE chunks; --", "!&|:*()<->", "", "   ", "\\x00 % _ été"]
 )
-def test_lexical_search_handles_metacharacters(
-    store: ChunkStore, make_doc: DocFactory, query: str
-) -> None:
+def test_lexical_search_handles_metacharacters(store: ChunkStore, query: str) -> None:
     ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
     store.lexical_search(ACME_EMPLOYEE, query, 5)
     assert store.lexical_search(ACME_EMPLOYEE, "refunds", 5)[0].chunk.doc_id == "refund"
 
 
-def test_same_doc_id_in_two_tenants_is_isolated(store: ChunkStore, make_doc: DocFactory) -> None:
+def test_same_doc_id_in_two_tenants_is_isolated(store: ChunkStore) -> None:
     ingest(
         [
             make_doc("refund-policy", "Acme refunds within 30 days."),
@@ -149,9 +138,7 @@ def test_same_doc_id_in_two_tenants_is_isolated(store: ChunkStore, make_doc: Doc
     ]
 
 
-def test_vector_search_returns_embeddings_sorted_by_score(
-    store: ChunkStore, make_doc: DocFactory
-) -> None:
+def test_vector_search_returns_embeddings_sorted_by_score(store: ChunkStore) -> None:
     ingest(
         [
             make_doc("refund", "Annual plans can request a refund within 30 days."),
