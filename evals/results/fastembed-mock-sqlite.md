@@ -11,7 +11,7 @@ Embedder `fastembed:BAAI/bge-small-en-v1.5`, generator `mock-extractive`, store 
 | End-to-end | Citation accuracy | 83.9% | 90.3% | 100.0% |
 | End-to-end | Abstention precision | 100.0% | 100.0% | 93.8% |
 | End-to-end | Abstention recall | 13.3% | 13.3% | 100.0% |
-| End-to-end | p95 latency (ms) | 8.1 | 18.1 | 15.8 |
+| End-to-end | p95 latency (ms) | 7.4 | 10.9 | 10.2 |
 | End-to-end | Cost / query (USD) | $0.0000 | $0.0000 | $0.0000 |
 | End-to-end | Tokens / query | 372 | 380 | 142 |
 
