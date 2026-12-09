@@ -56,13 +56,15 @@ def tokenize(text: str, *, stem: bool = True) -> list[str]:
     return [_stem(t) for t in tokens] if stem else tokens
 
 
+def content_tokens(text: str, *, stem: bool = True) -> list[str]:
+    """Non-stopword tokens, duplicates kept (term frequency matters)."""
+    tokens = (t for t in tokenize(text, stem=False) if t not in STOPWORDS)
+    return [_stem(t) for t in tokens] if stem else list(tokens)
+
+
 def content_terms(text: str, *, stem: bool = True) -> list[str]:
     """Distinct non-stopword tokens in first-seen order."""
-    seen: dict[str, None] = {}
-    for token in tokenize(text, stem=False):
-        if token not in STOPWORDS:
-            seen.setdefault(_stem(token) if stem else token, None)
-    return list(seen)
+    return list(dict.fromkeys(content_tokens(text, stem=stem)))
 
 
 def split_sentences(text: str) -> list[str]:
