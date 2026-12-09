@@ -142,7 +142,7 @@ curl -s http://127.0.0.1:8000/v1/query \
   -H "Authorization: Bearer <a key from GHR_API_KEYS>" \
   -H "Content-Type: application/json" \
   -d '{"question": "What does error BIL-4012 mean?"}'
-make test-pg               # run the ACL contract suite against the compose Postgres
+make test-pg               # ACL contract suite against a separate ghr_test database (never the app's)
 ```
 
 Example response (abridged):
@@ -190,7 +190,9 @@ varies_by:                # optional: answers differ per plan, so ask which one
 ```
 
 Re-running `ghr ingest` is idempotent: unchanged documents are skipped, and changed ones are
-replaced atomically.
+replaced atomically. The corpus directory is the source of truth: documents that disappeared from it,
+or moved to another tenant, are deleted from the index (`--keep-missing` opts out). Without that
+step, a document re-filed under the right tenant would stay readable under the wrong one.
 
 ## Project layout
 
