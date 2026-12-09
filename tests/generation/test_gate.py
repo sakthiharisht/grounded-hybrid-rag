@@ -24,7 +24,8 @@ def test_gate_abstains_below_threshold_naming_missing_terms() -> None:
         scored(*[h.chunk for h in _sla()], start=0.2),
         threshold=0.5,
     )
-    assert decision.abstain and decision.reason == "low_evidence"
+    assert decision.abstain
+    assert decision.reason == "low_evidence"
     assert decision.context == []
     assert "'mars'" in decision.clarifying_questions[0]
     assert "'uptime'" not in decision.clarifying_questions[0]
@@ -32,13 +33,15 @@ def test_gate_abstains_below_threshold_naming_missing_terms() -> None:
 
 def test_gate_abstains_on_empty_content_terms() -> None:
     decision = evaluate_gate("what is the?", _sla(), threshold=0.1)
-    assert decision.abstain and decision.reason == "low_evidence"
+    assert decision.abstain
+    assert decision.reason == "low_evidence"
     assert decision.clarifying_questions
 
 
 def test_gate_asks_for_plan_when_values_vary() -> None:
     decision = evaluate_gate("What is the uptime SLA?", _sla(), threshold=0.5)
-    assert decision.abstain and decision.reason == "missing_parameter"
+    assert decision.abstain
+    assert decision.reason == "missing_parameter"
     assert decision.clarifying_questions == ["Which plan are you asking about: Pro or Enterprise?"]
 
     named = evaluate_gate("What is the uptime SLA for Enterprise?", _sla(), threshold=0.5)
@@ -57,7 +60,8 @@ def test_gate_abstains_on_unresolved_conflict_citing_both_sides() -> None:
     decision = evaluate_gate(
         "How much does the Pro plan cost per user per month?", scored(pricing, memo), threshold=0.3
     )
-    assert decision.abstain and decision.reason == "conflict"
+    assert decision.abstain
+    assert decision.reason == "conflict"
     question = decision.clarifying_questions[0]
     for expected in ("[pricing-2026:c0]", "[memo-pro-price:c0]", "$49", "$59", "2026-09-15"):
         assert expected in question
@@ -89,4 +93,6 @@ def test_low_evidence_message_reveals_nothing_beyond_the_query() -> None:
         "What is the budget for project falcon?", scored(secret, start=0.1), threshold=0.5
     )
     message = " ".join(decision.clarifying_questions)
-    assert "Falcon Memo" not in message and "falcon-memo" not in message and "$120M" not in message
+    assert "Falcon Memo" not in message
+    assert "falcon-memo" not in message
+    assert "$120M" not in message
