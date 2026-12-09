@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "modern-python@trailofbits": true,
+    "insecure-defaults@trailofbits": true,
+    "sharp-edges@trailofbits": true,
+    "open-sourcing@trailofbits": true,
+    "python-code-simplifier@skills-curated": true
+  }
+}
