@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head>
+<title>API Authentication</title>
+<meta name="doc_id" content="api-authentication">
+<meta name="tenant_id" content="acme">
+<meta name="allowed_roles" content="employee">
+<meta name="effective_date" content="2025-07-01">
+<meta name="status" content="active">
+<meta name="source_uri" content="kb://acme/api/authentication">
+</head><body>
+<h1>API Authentication</h1>
+<p>The API uses the OAuth 2.0 client credentials flow.</p>
+<h2>Token lifetimes</h2>
+<table>
+<tr><th>Token</th><th>Lifetime</th></tr>
+<tr><td>Access tokens are valid for 60 minutes.</td></tr>
+<tr><td>Refresh tokens are valid for 30 days.</td></tr>
+</table>
+<h2>Scopes</h2>
+<p>Request the narrowest scopes needed, for example billing:read.</p>
+</body></html>

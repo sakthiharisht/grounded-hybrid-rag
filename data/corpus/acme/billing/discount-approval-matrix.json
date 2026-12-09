@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "doc_id": "discount-approval-matrix",
+    "tenant_id": "acme",
+    "allowed_roles": ["finance", "sales"],
+    "effective_date": "2026-01-10",
+    "status": "active",
+    "source_uri": "kb://acme/finance/discount-approval-matrix",
+    "title": "Discount Approval Matrix"
+  },
+  "overview": "Who may approve a discount on a new or renewing contract.",
+  "approval_rules": [
+    {"title": "Up to 10%", "approver": "Account Executive", "notes": "No paperwork beyond the deal desk form"},
+    {"title": "Up to 20%", "approver": "Sales Director", "notes": "Requires a written business case"},
+    {"title": "Above 20%", "approver": "CFO", "notes": "Requires margin analysis from Finance"}
+  ]
+}
