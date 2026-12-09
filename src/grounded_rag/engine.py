@@ -180,12 +180,12 @@ class GroundedQAEngine:
         )
 
         def respond(status: AnswerStatus, **fields: Any) -> RunResult:
+            fields.setdefault("warnings", list(warnings))
             response = QAResponse(
                 status=status,
                 usage=usage,
                 verification=report,
                 conflicts=list(conflicts),
-                warnings=list(warnings),
                 **fields,
             )
             return RunResult(response, ranked)
@@ -203,10 +203,21 @@ class GroundedQAEngine:
                 abstain_reason="unsupported",
                 clarifying_questions=[UNSUPPORTED_QUESTION],
             )
+        notes = list(warnings)
+        if enforce and verification.unsupported:
+            notes.append(
+                f"{len(verification.unsupported)} unsupported claim(s) removed by the verifier"
+            )
+        if not enforce:
+            notes.append(
+                f"baseline mode '{self.config.mode}': no abstention gate or claim enforcement; "
+                "use for evaluation only"
+            )
         by_citation = {hit.chunk.citation: hit for hit in context}
         cited = dict.fromkeys(c for check in checks for c in check.citations if c in by_citation)
         return respond(
             "ANSWERED",
             answer=verification.supported_answer() if enforce else generation.text,
             citations=[_citation(by_citation[c]) for c in cited],
+            warnings=notes,
         )

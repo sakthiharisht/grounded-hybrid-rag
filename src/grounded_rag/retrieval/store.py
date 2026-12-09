@@ -22,10 +22,13 @@ class EmbedderMismatchError(RuntimeError):
 
 def require_principal(principal: Principal) -> Principal:
     """Fail closed: refuse to search without a tenant and at least one non-blank role."""
+    roles = principal.roles
     if (
-        not principal.tenant_id.strip()
-        or not principal.roles
-        or any(not role.strip() for role in principal.roles)
+        not isinstance(principal.tenant_id, str)
+        or not principal.tenant_id.strip()
+        or not isinstance(roles, (set, frozenset))
+        or not roles
+        or any(not isinstance(role, str) or not role.strip() for role in roles)
     ):
         raise AccessDeniedError("a tenant and at least one role are required to search")
     return principal

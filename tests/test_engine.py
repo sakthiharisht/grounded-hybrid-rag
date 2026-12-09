@@ -79,3 +79,30 @@ def test_engine_config_rejects_thresholds_that_disable_abstention(threshold: flo
 def test_engine_config_rejects_non_positive_k(field: str) -> None:
     with pytest.raises(ValueError, match=field):
         EngineConfig(abstain_threshold=0.4, **{field: 0})  # type: ignore[arg-type]
+
+
+class _HalfRight:
+    def generate(self, question: str, passages: list[ScoredChunk]) -> Generation:
+        cite = passages[0].chunk.citation
+        text = (
+            f"Annual plans may request a full refund within 30 days of the invoice date [{cite}]. "
+            f"Refunds are instant for everyone [{cite}]."
+        )
+        return Generation(text, 10, 5, 0.0, "stub")
+
+
+def test_removed_claims_are_flagged_in_warnings() -> None:
+    response = build_engine(small_corpus(), generator=_HalfRight()).answer(REFUND_Q, EMPLOYEE)
+    assert response.status == "ANSWERED"
+    assert any("removed" in w for w in response.warnings)
+
+
+def test_baseline_modes_say_they_are_unguarded() -> None:
+    response = build_engine(small_corpus(), mode="dense").answer(REFUND_Q, EMPLOYEE)
+    assert any("baseline" in w for w in response.warnings)
+
+
+def test_string_roles_from_model_construct_fail_closed() -> None:
+    sneaky = Principal.model_construct(tenant_id="acme", roles="admin")  # type: ignore[arg-type]
+    with pytest.raises(AccessDeniedError):
+        build_engine(small_corpus()).answer(REFUND_Q, sneaky)

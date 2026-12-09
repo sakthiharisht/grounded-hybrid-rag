@@ -68,7 +68,7 @@ def build_engine(
     from grounded_rag.retrieval.sqlite_store import SqliteStore
 
     store = SqliteStore()
-    ingest(docs, store, EMBEDDER)
+    ingest(docs, store, EMBEDDER, prune=False)
     config = EngineConfig(abstain_threshold=threshold, mode=mode, as_of=date(2026, 12, 1))  # type: ignore[arg-type]
     return GroundedQAEngine(store, EMBEDDER, generator or MockGenerator(), config)  # type: ignore[arg-type]
 

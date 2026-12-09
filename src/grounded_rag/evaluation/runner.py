@@ -131,7 +131,7 @@ def run_eval(
         len(items),
     )
     try:
-        ingest(docs, store, embedder)
+        ingest(docs, store, embedder, prune=False)  # fresh store
         for mode in modes:
             config = EngineConfig(abstain_threshold=threshold, mode=mode, as_of=EVAL_AS_OF)
             engine = GroundedQAEngine(store, embedder, generator, config)

@@ -58,3 +58,8 @@ def test_no_keys_configured_rejects_all() -> None:
     locked = TestClient(create_app(build_engine(small_corpus()), {}))
     assert locked.post("/v1/query", json=QUESTION, headers=_auth(ACME_KEY)).status_code == 401
     assert locked.get("/healthz").json() == {"status": "ok"}
+
+
+def test_create_app_rejects_weak_keys() -> None:
+    with pytest.raises(ValueError, match="key"):
+        create_app(build_engine(small_corpus()), {"a" * 40: KEYS[ACME_KEY]})

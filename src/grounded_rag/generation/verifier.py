@@ -19,6 +19,16 @@ from grounded_rag.models import Chunk, ScoredChunk
 from grounded_rag.text import content_terms, content_tokens, identifiers, numbers, split_sentences
 
 CITATION_RE = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9._-]*):(c\d+)\]")
+_NEGATION_RE = re.compile(r"\b(?:not|no|never|nor|none|cannot|without|\w+n't)\b", re.IGNORECASE)
+
+
+def _negations(text: str) -> set[str]:
+    """Negation markers, normalised so \"isn't\", \"cannot\" and \"not\" compare equal."""
+    found = set()
+    for match in _NEGATION_RE.finditer(text):
+        word = match.group().lower()
+        found.add("not" if word in ("not", "cannot") or word.endswith("n't") else word)
+    return found
 
 
 @dataclass(frozen=True)
@@ -66,14 +76,18 @@ def _reason(
         return "no_citation"
     if any(c not in context for c in citations):
         return "unknown_citation"
+    terms = content_terms(claim)
+    if not terms:
+        return "no_content"
     evidence = " ".join(context[c].search_text for c in citations)
+    if not _negations(claim) <= _negations(evidence):
+        return "negation_mismatch"
     if not numbers(claim) <= numbers(evidence):
         return "unsupported_number"
     if not identifiers(claim) <= identifiers(evidence):
         return "unsupported_identifier"
-    terms = content_terms(claim)
     evidence_terms = set(content_tokens(evidence))
-    if terms and sum(t in evidence_terms for t in terms) / len(terms) < min_term_support:
+    if sum(t in evidence_terms for t in terms) / len(terms) < min_term_support:
         return "low_overlap"
     return None
 
@@ -81,6 +95,8 @@ def _reason(
 def verify_answer(
     answer: str, passages: Sequence[ScoredChunk], *, min_term_support: float = 0.6
 ) -> VerificationResult:
+    if not 0.0 < min_term_support <= 1.0:  # also rejects NaN
+        raise ValueError(f"min_term_support must be in (0, 1], got {min_term_support!r}")
     context = {hit.chunk.citation: hit.chunk for hit in passages}
     checks = []
     for sentence in _sentences(answer):

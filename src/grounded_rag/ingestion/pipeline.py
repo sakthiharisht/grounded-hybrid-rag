@@ -25,7 +25,7 @@ def ingest(
     embedder: Embedder,
     *,
     max_words: int = DEFAULT_MAX_WORDS,
-    prune: bool = False,
+    prune: bool,
 ) -> IngestReport:
     """Index ``docs``. With ``prune``, ``docs`` is the source of truth: anything else in the
     store is deleted, including a document's old copy after it moved to another tenant."""

@@ -1,3 +1,4 @@
+import pytest
 from support import make_chunk, scored
 
 from grounded_rag.generation.verifier import verify_answer
@@ -76,3 +77,19 @@ def test_empty_answer_has_no_claims() -> None:
     result = verify_answer("", _passages())
     assert result.checks == []
     assert result.faithfulness == 0.0
+
+
+def test_negated_claim_is_blocked() -> None:
+    assert _reasons(
+        "Annual plans may not request a full refund within 30 days [refund-policy-v3:c0]."
+    ) == ["negation_mismatch"]
+
+
+def test_claim_without_content_is_blocked() -> None:
+    assert _reasons("Yes [refund-policy-v3:c0].") == ["no_content"]
+
+
+@pytest.mark.parametrize("support", [0.0, -1.0, 1.5, float("nan")])
+def test_min_term_support_must_be_a_fraction(support: float) -> None:
+    with pytest.raises(ValueError, match="min_term_support"):
+        verify_answer("x", _passages(), min_term_support=support)

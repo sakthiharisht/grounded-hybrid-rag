@@ -28,6 +28,31 @@ class IngestionError(ValueError):
     """A source document is malformed or lacks required metadata."""
 
 
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate keys instead of silently keeping the last one."""
+
+
+def _construct_unique_mapping(loader: yaml.SafeLoader, node: yaml.MappingNode) -> dict[Any, Any]:
+    keys = [loader.construct_object(key) for key, _ in node.value]
+    duplicates = sorted({str(k) for k in keys if keys.count(k) > 1})
+    if duplicates:
+        raise IngestionError(f"duplicate metadata key(s) {duplicates}")
+    return yaml.SafeLoader.construct_mapping(loader, node)
+
+
+_UniqueKeyLoader.add_constructor(
+    yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_unique_mapping
+)
+
+
+def _unique_json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    keys = [key for key, _ in pairs]
+    duplicates = sorted({k for k in keys if keys.count(k) > 1})
+    if duplicates:
+        raise IngestionError(f"duplicate key(s) {duplicates}")
+    return dict(pairs)
+
+
 @dataclass(frozen=True, slots=True)
 class Section:
     heading_path: tuple[str, ...]
@@ -68,7 +93,7 @@ def _load_markdown(path: Path, text: str) -> RawDocument:
     match = _FRONT_MATTER_RE.match(text)
     if not match:
         raise IngestionError(f"{path}: missing YAML front matter")
-    raw = yaml.safe_load(match.group(1))
+    raw = yaml.load(match.group(1), Loader=_UniqueKeyLoader)  # noqa: S506 - SafeLoader subclass
     if not isinstance(raw, dict):
         raise IngestionError(f"{path}: front matter must be a mapping")
     meta = _validate_meta(raw, path)
@@ -128,6 +153,8 @@ class _HtmlParser(HTMLParser):
             attributes = dict(attrs)
             name, content = attributes.get("name"), attributes.get("content")
             if name and content is not None:
+                if name in self.meta:
+                    raise IngestionError(f"duplicate <meta name={name!r}>")
                 self.meta[name] = content
         elif tag == "title":
             self._in_title = True
@@ -188,7 +215,7 @@ def _field_line(key: str, value: object) -> str:
 
 
 def _load_json(path: Path, text: str) -> RawDocument:
-    data = json.loads(text)
+    data = json.loads(text, object_pairs_hook=_unique_json_object)
     if not isinstance(data, dict) or not isinstance(data.get("meta"), dict):
         raise IngestionError(f"{path}: JSON documents need a top-level 'meta' object")
     meta = _validate_meta(data["meta"], path)
@@ -225,11 +252,27 @@ def load_document(path: Path) -> RawDocument:
 
 
 def load_corpus(root: Path) -> list[RawDocument]:
-    """Load every supported file under ``root`` in a stable order."""
+    """Load every document under ``root/<tenant_id>/``, in a stable order.
+
+    The folder must agree with each file's ``tenant_id``, so a template copied from one
+    tenant cannot silently publish content to another. A missing or empty root is an error:
+    ingestion prunes the index to match the corpus, and must never prune it to nothing.
+    """
+    files = root.rglob("*") if root.is_dir() else iter(())
+    paths = sorted(p for p in files if p.is_file() and p.suffix.lower() in SUFFIXES)
+    if not paths:
+        raise IngestionError(f"no documents found under {root}")
     docs: list[RawDocument] = []
     seen: dict[tuple[str, str], Path] = {}
-    for path in sorted(p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in SUFFIXES):
+    for path in paths:
+        folders = path.relative_to(root).parts[:-1]
+        if not folders:
+            raise IngestionError(f"{path}: documents must live in a <tenant_id>/ folder")
         doc = load_document(path)
+        if folders[0].lower() != doc.meta.tenant_id:
+            raise IngestionError(
+                f"{path}: tenant_id {doc.meta.tenant_id!r} does not match its folder {folders[0]!r}"
+            )
         key = (doc.meta.tenant_id, doc.meta.doc_id)
         if key in seen:
             raise IngestionError(f"duplicate doc_id {key[1]!r} in tenant {key[0]!r}: {seen[key]}")

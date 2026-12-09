@@ -26,6 +26,7 @@ def test_other_tenant_never_returned(store: ChunkStore) -> None:
         ],
         store,
         EMBEDDER,
+        prune=False,
     )
     for hits in _both(store, ACME_EMPLOYEE, "refund window days"):
         assert hits == ["acme/refund"]
@@ -41,6 +42,7 @@ def test_role_filter_applies_before_ranking(store: ChunkStore) -> None:
         ],
         store,
         EMBEDDER,
+        prune=False,
     )
     for hits in _both(store, ACME_EMPLOYEE, "gross margin target percent", k=3):
         assert "acme/margin" not in hits
@@ -60,7 +62,7 @@ def test_role_filter_applies_before_ranking(store: ChunkStore) -> None:
     ],
 )
 def test_empty_roles_fail_closed(store: ChunkStore, principal: Principal) -> None:
-    ingest([make_doc("refund", "The refund window is 30 days.")], store, EMBEDDER)
+    ingest([make_doc("refund", "The refund window is 30 days.")], store, EMBEDDER, prune=False)
     with pytest.raises(AccessDeniedError):
         store.lexical_search(principal, "refund", 5)
     with pytest.raises(AccessDeniedError):
@@ -76,6 +78,7 @@ def test_exact_identifier_ranks_first_lexically(store: ChunkStore) -> None:
         ],
         store,
         EMBEDDER,
+        prune=False,
     )
     hits = store.lexical_search(ACME_EMPLOYEE, "What does error BIL-4012 mean?", 3)
     assert hits[0].chunk.doc_id == "bil-4012"
@@ -86,14 +89,14 @@ def test_reingest_is_idempotent_and_replaces_changed_docs(store: ChunkStore) -> 
         make_doc("refund", "Refunds within 14 days.\n\n" + "Filler words. " * 200),
         make_doc("sla", "Uptime is 99.9 percent."),
     ]
-    first = ingest(docs, store, EMBEDDER)
+    first = ingest(docs, store, EMBEDDER, prune=False)
     assert (first.added, first.updated, first.unchanged) == (["acme/refund", "acme/sla"], [], [])
 
-    second = ingest(docs, store, EMBEDDER)
+    second = ingest(docs, store, EMBEDDER, prune=False)
     assert second.unchanged == ["acme/refund", "acme/sla"]
     assert second.added == second.updated == []
 
-    third = ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
+    third = ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=False)
     assert third.updated == ["acme/refund"]
     hits = store.lexical_search(ACME_EMPLOYEE, "refunds within days filler", 10)
     refund_texts = [h.chunk.text for h in hits if h.chunk.doc_id == "refund"]
@@ -101,7 +104,7 @@ def test_reingest_is_idempotent_and_replaces_changed_docs(store: ChunkStore) -> 
 
 
 def test_store_refuses_embedder_switch(store: ChunkStore) -> None:
-    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
+    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=False)
     store.ensure_embedder(EMBEDDER.name, EMBEDDER.dim)
     with pytest.raises(EmbedderMismatchError):
         store.ensure_embedder("fastembed:BAAI/bge-small-en-v1.5", 384)
@@ -111,7 +114,7 @@ def test_store_refuses_embedder_switch(store: ChunkStore) -> None:
     "query", ["'; DROP TABLE chunks; --", "!&|:*()<->", "", "   ", "\\x00 % _ été"]
 )
 def test_lexical_search_handles_metacharacters(store: ChunkStore, query: str) -> None:
-    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
+    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=False)
     store.lexical_search(ACME_EMPLOYEE, query, 5)
     assert store.lexical_search(ACME_EMPLOYEE, "refunds", 5)[0].chunk.doc_id == "refund"
 
@@ -124,11 +127,13 @@ def test_same_doc_id_in_two_tenants_is_isolated(store: ChunkStore) -> None:
         ],
         store,
         EMBEDDER,
+        prune=False,
     )
     ingest(
         [make_doc("refund-policy", "Globex refunds within 90 days.", tenant="globex")],
         store,
         EMBEDDER,
+        prune=False,
     )
     acme = store.lexical_search(ACME_EMPLOYEE, "refunds within days", 5)
     assert [h.chunk.text for h in acme] == ["Acme refunds within 30 days."]
@@ -146,6 +151,7 @@ def test_vector_search_returns_embeddings_sorted_by_score(store: ChunkStore) -> 
         ],
         store,
         EMBEDDER,
+        prune=False,
     )
     hits = store.vector_search(ACME_EMPLOYEE, EMBEDDER.embed_query("refund for annual plans"), 2)
     assert [h.chunk.doc_id for h in hits] == ["refund", "webhooks"]
@@ -161,6 +167,7 @@ def test_prune_removes_documents_missing_from_the_corpus(store: ChunkStore) -> N
         ],
         store,
         EMBEDDER,
+        prune=False,
     )
     report = ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=True)
     assert report.removed == ["acme/old-memo"]
@@ -168,7 +175,7 @@ def test_prune_removes_documents_missing_from_the_corpus(store: ChunkStore) -> N
 
 
 def test_moving_a_document_to_another_tenant_removes_the_old_copy(store: ChunkStore) -> None:
-    ingest([make_doc("falcon", "Project Falcon budget is large.")], store, EMBEDDER)
+    ingest([make_doc("falcon", "Project Falcon budget is large.")], store, EMBEDDER, prune=False)
     moved = [make_doc("falcon", "Project Falcon budget is large.", tenant="globex")]
     report = ingest(moved, store, EMBEDDER, prune=True)
     assert report.removed == ["acme/falcon"]
@@ -177,8 +184,13 @@ def test_moving_a_document_to_another_tenant_removes_the_old_copy(store: ChunkSt
 
 @pytest.mark.parametrize("k", [0, -1])
 def test_non_positive_k_is_rejected(store: ChunkStore, k: int) -> None:
-    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
+    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=False)
     with pytest.raises(ValueError, match="k"):
         store.lexical_search(ACME_EMPLOYEE, "refunds", k)
     with pytest.raises(ValueError, match="k"):
         store.vector_search(ACME_EMPLOYEE, EMBEDDER.embed_query("refunds"), k)
+
+
+def test_ingest_requires_an_explicit_prune_choice(store: ChunkStore) -> None:
+    with pytest.raises(TypeError):
+        ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)  # type: ignore[call-arg]

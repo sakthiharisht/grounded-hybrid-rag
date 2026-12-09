@@ -167,13 +167,15 @@ Example response (abridged):
 | `LLM_MODEL` | `anthropic/claude-sonnet-5-5` for `anthropic` | Any LiteLLM model string; required for `openai` and `litellm` |
 | `DATABASE_URL` | unset (SQLite at `SQLITE_PATH`) | `postgresql://...` for Postgres + pgvector |
 | `ABSTAIN_THRESHOLD` | calibrated per embedder | Override in [0.05, 0.95] |
-| `GHR_API_KEYS` | empty (every request is rejected) | JSON `{"<key, at least 24 chars>": {"tenant_id": "...", "roles": [...]}}` |
+| `GHR_API_KEYS` | empty (every request is rejected) | JSON `{"<key>": {"tenant_id": "...", "roles": [...]}}`; keys need 32+ chars of `[A-Za-z0-9_-]` (`secrets.token_urlsafe(32)`) |
 | `OTEL_EXPORTER_OTLP_ENDPOINT` | unset (no export) | For example `http://phoenix:6006` |
 
 ## Documents
 
-Markdown with YAML front matter, HTML with `<meta>` tags, or JSON with a `meta` object. Documents
-without `tenant_id`, a non-empty `allowed_roles`, or a valid `status` are rejected at ingestion.
+Markdown with YAML front matter, HTML with `<meta>` tags, or JSON with a `meta` object, stored as
+`<corpus>/<tenant_id>/...`. Ingestion rejects a document whose `tenant_id` disagrees with its folder,
+any missing `tenant_id`, empty `allowed_roles` or invalid `status`, and duplicate metadata keys (a
+second `allowed_roles:` line never silently wins).
 
 ```yaml
 ---

@@ -59,6 +59,8 @@ def _pack(body: str, max_words: int) -> list[str]:
 
 
 def chunk_document(doc: RawDocument, max_words: int = DEFAULT_MAX_WORDS) -> list[Chunk]:
+    if max_words < 1:
+        raise ValueError(f"max_words must be at least 1, got {max_words}")
     chunks: list[Chunk] = []
     for section in doc.sections:
         for text in _pack(section.body, max_words):

@@ -56,6 +56,7 @@ JSON = """{
 
 def _write(tmp_path: Path, name: str, content: str) -> Path:
     path = tmp_path / name
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
     return path
 
@@ -114,14 +115,50 @@ def test_missing_tenant_or_roles_is_rejected(tmp_path: Path, old: str, new: str)
 
 
 def test_corpus_rejects_duplicate_doc_ids_within_a_tenant(tmp_path: Path) -> None:
-    _write(tmp_path, "a.md", MD)
-    _write(tmp_path, "b.md", MD)
+    _write(tmp_path, "acme/a.md", MD)
+    _write(tmp_path, "acme/b.md", MD)
     with pytest.raises(IngestionError, match="duplicate"):
         load_corpus(tmp_path)
 
 
 def test_corpus_allows_same_doc_id_in_two_tenants(tmp_path: Path) -> None:
-    _write(tmp_path, "a.md", MD)
-    _write(tmp_path, "b.md", MD.replace("tenant_id: acme", "tenant_id: globex"))
+    _write(tmp_path, "acme/a.md", MD)
+    _write(tmp_path, "globex/b.md", MD.replace("tenant_id: acme", "tenant_id: globex"))
     docs = load_corpus(tmp_path)
     assert sorted(d.meta.tenant_id for d in docs) == ["acme", "globex"]
+
+
+def test_corpus_rejects_tenant_that_disagrees_with_its_folder(tmp_path: Path) -> None:
+    _write(tmp_path, "globex/copied-template.md", MD)  # says tenant_id: acme
+    with pytest.raises(IngestionError, match="folder"):
+        load_corpus(tmp_path)
+
+
+def test_corpus_rejects_files_outside_a_tenant_folder(tmp_path: Path) -> None:
+    _write(tmp_path, "stray.md", MD)
+    with pytest.raises(IngestionError, match="folder"):
+        load_corpus(tmp_path)
+
+
+def test_missing_or_empty_corpus_is_an_error(tmp_path: Path) -> None:
+    with pytest.raises(IngestionError, match="no documents"):
+        load_corpus(tmp_path / "typo")
+    (tmp_path / "empty").mkdir()
+    with pytest.raises(IngestionError, match="no documents"):
+        load_corpus(tmp_path / "empty")
+
+
+@pytest.mark.parametrize(
+    ("name", "content"),
+    [
+        ("dup.md", MD.replace("status: active", "allowed_roles: [exec]\nstatus: active")),
+        (
+            "dup.json",
+            JSON.replace('"status": "active",', '"status": "active", "status": "deprecated",'),
+        ),
+        ("dup.html", HTML.replace("</head>", '<meta name="allowed_roles" content="exec"></head>')),
+    ],
+)
+def test_duplicate_metadata_keys_are_rejected(tmp_path: Path, name: str, content: str) -> None:
+    with pytest.raises(IngestionError, match="duplicate"):
+        load_document(_write(tmp_path, name, content))

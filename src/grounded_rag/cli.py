@@ -86,7 +86,7 @@ def _demo(settings: Settings, args: argparse.Namespace) -> int:
     store = SqliteStore()  # the demo never touches a configured database
     try:
         engine = build_engine(settings, store)
-        ingest(load_corpus(Path(settings.corpus_dir)), store, engine.embedder)
+        ingest(load_corpus(Path(settings.corpus_dir)), store, engine.embedder, prune=False)
         print(f"embedder={settings.embedder} generator={settings.llm_provider}\n")
         for label, question, tenant, roles in DEMO_QUESTIONS:
             print(f"[{label}] {question}  (tenant={tenant}, roles={roles})")

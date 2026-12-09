@@ -1,6 +1,8 @@
 # Targets run through `uv`, so they work the same locally and in CI.
--include .env
-export
+# Only the Postgres settings are read from .env: the compose file's EMBEDDER/LLM settings
+# must not silently change what `make eval` measures.
+POSTGRES_PASSWORD ?= $(shell sed -n 's/^POSTGRES_PASSWORD=//p' .env 2>/dev/null)
+POSTGRES_PORT ?= $(shell sed -n 's/^POSTGRES_PORT=//p' .env 2>/dev/null)
 
 EMBEDDER ?= mock
 export EMBEDDER

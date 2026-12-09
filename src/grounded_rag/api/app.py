@@ -11,7 +11,7 @@ from fastapi import Depends, FastAPI, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
-from grounded_rag.config import Settings
+from grounded_rag.config import Settings, validate_api_key
 from grounded_rag.engine import GroundedQAEngine
 from grounded_rag.factory import build_engine
 from grounded_rag.models import Principal, QAResponse
@@ -33,6 +33,8 @@ def _digest(key: str) -> str:
 
 
 def create_app(engine: GroundedQAEngine, api_keys: Mapping[str, Principal]) -> FastAPI:
+    for key in api_keys:
+        validate_api_key(key)
     principals = {_digest(key): principal for key, principal in api_keys.items()}
     bearer = HTTPBearer(auto_error=False)
     app = FastAPI(title="grounded-hybrid-rag", version="0.1.0")

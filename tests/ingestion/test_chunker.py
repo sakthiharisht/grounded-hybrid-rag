@@ -56,3 +56,11 @@ def test_document_hash_changes_with_text_and_metadata_only() -> None:
 
     widened = META.model_copy(update={"allowed_roles": ("support", "finance")})
     assert document_hash(widened, chunk_document(doc)) != base
+
+
+def test_non_positive_max_words_is_rejected() -> None:
+    import pytest
+
+    doc = RawDocument(meta=META, sections=[Section(heading_path=(), body="Some words here.")])
+    with pytest.raises(ValueError, match="max_words"):
+        chunk_document(doc, max_words=0)

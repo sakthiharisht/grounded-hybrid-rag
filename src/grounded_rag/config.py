@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any, Literal
 
 from pydantic import Field, SecretStr, ValidationError
@@ -11,12 +12,28 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from grounded_rag.generation.gate import MAX_THRESHOLD, MIN_THRESHOLD
 from grounded_rag.models import Principal
-from grounded_rag.retrieval.embedders import DEFAULT_FASTEMBED_MODEL
+from grounded_rag.retrieval.embedders import DEFAULT_FASTEMBED_MODEL, HashingEmbedder
 
 # Abstention thresholds per embedder, chosen by `ghr calibrate` on evals/calibration.jsonl
 # (never on the golden set). See docs/adr/0003-calibrated-abstention-thresholds.md.
-DEFAULT_THRESHOLDS: dict[str, float] = {"mock": 0.40, "fastembed": 0.55}
-MIN_API_KEY_LENGTH = 24
+# Keyed by the exact embedder (model) name: a threshold calibrated for one model says
+# nothing about another's similarity scale.
+DEFAULT_THRESHOLDS: dict[str, float] = {
+    HashingEmbedder.name: 0.40,
+    f"fastembed:{DEFAULT_FASTEMBED_MODEL}": 0.55,
+}
+_API_KEY_RE = re.compile(r"[A-Za-z0-9_-]{32,}")
+MIN_DISTINCT_KEY_CHARS = 10
+
+
+def validate_api_key(key: str) -> None:
+    """Reject keys that are short, contain other characters, or have little variety."""
+    if not _API_KEY_RE.fullmatch(key) or len(set(key)) < MIN_DISTINCT_KEY_CHARS:
+        label = hashlib.sha256(key.encode()).hexdigest()[:8]
+        raise ValueError(
+            f"API key {label} is too weak: use 32+ characters of [A-Za-z0-9_-], for example "
+            'python -c "import secrets; print(secrets.token_urlsafe(32))"'
+        )
 
 
 def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -42,10 +59,21 @@ class Settings(BaseSettings):
     otel_exporter_otlp_endpoint: str | None = None
     ghr_api_keys: SecretStr | None = None
 
+    def embedder_name(self) -> str:
+        if self.embedder == "mock":
+            return HashingEmbedder.name
+        return f"fastembed:{self.fastembed_model}"
+
     def threshold(self) -> float:
         if self.abstain_threshold is not None:
             return self.abstain_threshold
-        return DEFAULT_THRESHOLDS[self.embedder]
+        name = self.embedder_name()
+        if name not in DEFAULT_THRESHOLDS:
+            raise ValueError(
+                f"no calibrated abstain threshold for {name}; run `ghr calibrate` and set "
+                "ABSTAIN_THRESHOLD"
+            )
+        return DEFAULT_THRESHOLDS[name]
 
     def api_principals(self) -> dict[str, Principal]:
         """Parse ``GHR_API_KEYS``: ``{"<key>": {"tenant_id": ..., "roles": [...]}}``.
@@ -65,8 +93,10 @@ class Settings(BaseSettings):
         principals = {}
         for key, spec in raw.items():
             label = hashlib.sha256(key.encode()).hexdigest()[:8]
-            if len(key) < MIN_API_KEY_LENGTH:
-                raise ValueError(f"GHR_API_KEYS key {label} is shorter than {MIN_API_KEY_LENGTH}")
+            try:
+                validate_api_key(key)
+            except ValueError as exc:
+                raise ValueError(f"GHR_API_KEYS: {exc}") from exc
             try:
                 principals[key] = Principal.model_validate(spec)
             except ValidationError as exc:
