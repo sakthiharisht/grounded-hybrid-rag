@@ -1,0 +1,3122 @@
+{
+  "embedder": "fastembed:BAAI/bge-small-en-v1.5",
+  "generator": "anthropic/claude-sonnet-5-5",
+  "store": "sqlite",
+  "threshold": 0.55,
+  "n_questions": 40,
+  "modes": [
+    {
+      "mode": "dense",
+      "recall_at_5": 1.0,
+      "mrr": 0.9193548387096774,
+      "ndcg_at_5": 0.9424885618678419,
+      "acl_leakage_rate": 0.0,
+      "faithfulness": 0.924731182795699,
+      "citation_accuracy": 0.9354838709677419,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6,
+      "answer_accuracy": 0.85,
+      "p95_latency_ms": 2101.9522200222113,
+      "cost_per_query_usd": 0.0020781000000000003,
+      "tokens_per_query": 757.15
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_5": 1.0,
+      "mrr": 0.8817204301075269,
+      "ndcg_at_5": 0.9124380168202821,
+      "acl_leakage_rate": 0.0,
+      "faithfulness": 0.9086021505376345,
+      "citation_accuracy": 0.967741935483871,
+      "abstention_precision": 1.0,
+      "abstention_recall": 0.6,
+      "answer_accuracy": 0.85,
+      "p95_latency_ms": 2360.279505005746,
+      "cost_per_query_usd": 0.0021047,
+      "tokens_per_query": 768.85
+    },
+    {
+      "mode": "full",
+      "recall_at_5": 1.0,
+      "mrr": 0.9838709677419355,
+      "ndcg_at_5": 0.9880945081797244,
+      "acl_leakage_rate": 0.0,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.8913043478260869,
+      "abstention_precision": 0.8823529411764706,
+      "abstention_recall": 1.0,
+      "answer_accuracy": 0.925,
+      "p95_latency_ms": 1226.3178099892675,
+      "cost_per_query_usd": 0.00080605,
+      "tokens_per_query": 262.925
+    }
+  ],
+  "questions": [
+    {
+      "mode": "dense",
+      "id": "g01",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409 [api-error-codes-billing:c3]. The resolution is to remove inactive seats or upgrade the plan [api-error-codes-billing:c3].",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1737.8231999755371,
+      "cost_usd": 0.002404,
+      "tokens": 866
+    },
+    {
+      "mode": "dense",
+      "id": "g02",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1003 is returned with HTTP status 401 and the message \"Access token expired.\" [api-error-codes-auth:c1] Clients should request a new access token using the refresh token. [api-error-codes-auth:c1]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1427.2801000042818,
+      "cost_usd": 0.00224,
+      "tokens": 816
+    },
+    {
+      "mode": "dense",
+      "id": "g03",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The maximum request size for ING-2004 (Payload too large, HTTP 413) is 10 MB, and larger batches should be split. [api-error-codes-ingest:c0] The changelog confirms the ING-2004 payload limit was raised from 5 MB to 10 MB. [api-changelog-2026:c1]",
+      "relevant": [
+        "api-error-codes-ingest"
+      ],
+      "ranked": [
+        "api-error-codes-ingest",
+        "api-changelog-2026",
+        "api-rate-limits",
+        "encryption-standards"
+      ],
+      "cited": [
+        "api-error-codes-ingest",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1572.3289999878034,
+      "cost_usd": 0.0025259999999999996,
+      "tokens": 835
+    },
+    {
+      "mode": "dense",
+      "id": "g04",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422 [api-error-codes-billing:c4]. To resolve it, create the invoice in the account currency [api-error-codes-billing:c4]. The 2026.03 changelog confirms it now returns HTTP 422 instead of 400 [api-changelog-2026:c0].",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1190.000400005374,
+      "cost_usd": 0.002828,
+      "tokens": 902
+    },
+    {
+      "mode": "dense",
+      "id": "g05",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1010 returns HTTP status 403 [api-error-codes-auth:c3].",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 768.2102000107989,
+      "cost_usd": 0.0019399999999999999,
+      "tokens": 834
+    },
+    {
+      "mode": "dense",
+      "id": "g06",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "After receiving ING-2040 (rate limit exceeded, HTTP 429), the client should wait for the number of seconds given in the Retry-After header. It should then retry. [api-error-codes-ingest:c2]",
+      "relevant": [
+        "api-error-codes-ingest"
+      ],
+      "ranked": [
+        "api-error-codes-ingest",
+        "incident-response-sop-v4",
+        "incident-response-sop-v3"
+      ],
+      "cited": [
+        "api-error-codes-ingest"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.5,
+      "correct": true,
+      "latency_ms": 965.5465999967419,
+      "cost_usd": 0.002022,
+      "tokens": 723
+    },
+    {
+      "mode": "dense",
+      "id": "g07",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4030 indicates the message \"Coupon expired,\" and it returns HTTP status 410 [api-error-codes-billing:c5]. The suggested resolution is to apply a current coupon or remove it [api-error-codes-billing:c5]. It was introduced as a new error returned for expired coupons in the 2026.03 changelog [api-changelog-2026:c0].",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-changelog-2026",
+        "api-error-codes-billing"
+      ],
+      "cited": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1255.987799988361,
+      "cost_usd": 0.002818,
+      "tokens": 909
+    },
+    {
+      "mode": "dense",
+      "id": "g08",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1007 is an error code returned with HTTP status 403 and the message \"MFA required for this operation.\" [api-error-codes-auth:c2] The resolution is to complete MFA and retry with the elevated token. [api-error-codes-auth:c2]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1098.5500999959186,
+      "cost_usd": 0.0023420000000000003,
+      "tokens": 823
+    },
+    {
+      "mode": "dense",
+      "id": "g09",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Access tokens are valid for 60 minutes. [api-authentication:c1]",
+      "relevant": [
+        "api-authentication"
+      ],
+      "ranked": [
+        "api-authentication",
+        "api-error-codes-auth",
+        "api-v2-quickstart"
+      ],
+      "cited": [
+        "api-authentication"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 703.3490000176243,
+      "cost_usd": 0.001604,
+      "tokens": 690
+    },
+    {
+      "mode": "dense",
+      "id": "g10",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Failed webhook deliveries are retried up to 8 times over 24 hours with exponential backoff [api-webhooks:c0].",
+      "relevant": [
+        "api-webhooks"
+      ],
+      "ranked": [
+        "api-webhooks",
+        "invoicing-and-payment-terms",
+        "support-response-sla",
+        "incident-response-sop-v3"
+      ],
+      "cited": [
+        "api-webhooks"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 829.7772000078112,
+      "cost_usd": 0.001776,
+      "tokens": 708
+    },
+    {
+      "mode": "dense",
+      "id": "g11",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Critical vulnerabilities must be patched within 7 days of discovery. [vulnerability-management:c0]",
+      "relevant": [
+        "vulnerability-management"
+      ],
+      "ranked": [
+        "vulnerability-management",
+        "api-versioning-policy",
+        "sop-escalation",
+        "api-webhooks",
+        "incident-response-sop-v3"
+      ],
+      "cited": [
+        "vulnerability-management"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 857.4785999953747,
+      "cost_usd": 0.0016979999999999999,
+      "tokens": 697
+    },
+    {
+      "mode": "dense",
+      "id": "g12",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "No. Support cannot reset passwords for workspaces that enforce SSO. [sop-password-reset:c0] Customers should instead be directed to their identity provider administrator. [sop-password-reset:c0]",
+      "relevant": [
+        "sop-password-reset"
+      ],
+      "ranked": [
+        "sop-password-reset",
+        "access-control-policy",
+        "api-error-codes-auth",
+        "enterprise-onboarding"
+      ],
+      "cited": [
+        "sop-password-reset"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.6666666666666666,
+      "correct": true,
+      "latency_ms": 937.2281999967527,
+      "cost_usd": 0.00216,
+      "tokens": 800
+    },
+    {
+      "mode": "dense",
+      "id": "g13",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Refunds above $500 need approval from Finance, so a refund of $800 requires Finance approval. [sop-refund-processing:c0]",
+      "relevant": [
+        "sop-refund-processing"
+      ],
+      "ranked": [
+        "sop-refund-processing",
+        "refund-policy-v2",
+        "refund-policy-v3"
+      ],
+      "cited": [
+        "sop-refund-processing"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 1080.6519000034314,
+      "cost_usd": 0.001702,
+      "tokens": 663
+    },
+    {
+      "mode": "dense",
+      "id": "g14",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Encrypted backups are retained for 35 days and then destroyed. [data-retention-policy:c1]",
+      "relevant": [
+        "data-retention-policy"
+      ],
+      "ranked": [
+        "data-retention-policy",
+        "encryption-standards",
+        "sop-account-deletion-v1"
+      ],
+      "cited": [
+        "data-retention-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 712.5078999961261,
+      "cost_usd": 0.001596,
+      "tokens": 654
+    },
+    {
+      "mode": "dense",
+      "id": "g15",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customer data at rest is encrypted with AES-256 [encryption-standards:c0]. Encryption keys are stored in a managed KMS and rotated every 90 days [encryption-standards:c0].",
+      "relevant": [
+        "encryption-standards"
+      ],
+      "ranked": [
+        "encryption-standards",
+        "data-retention-policy",
+        "access-control-policy"
+      ],
+      "cited": [
+        "encryption-standards"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 890.6658999912906,
+      "cost_usd": 0.001902,
+      "tokens": 679
+    },
+    {
+      "mode": "dense",
+      "id": "g16",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Version 1 of the API stops working on June 30, 2026. [api-versioning-policy:c1]",
+      "relevant": [
+        "api-versioning-policy"
+      ],
+      "ranked": [
+        "api-versioning-policy",
+        "api-changelog-2026",
+        "api-error-codes-auth"
+      ],
+      "cited": [
+        "api-versioning-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 750.3519000019878,
+      "cost_usd": 0.001678,
+      "tokens": 699
+    },
+    {
+      "mode": "dense",
+      "id": "g17",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "First response to an Enterprise P1 incident is within 1 hour. [support-response-sla:c0]",
+      "relevant": [
+        "support-response-sla"
+      ],
+      "ranked": [
+        "support-response-sla",
+        "incident-response-sop-v4",
+        "incident-response-sop-v3"
+      ],
+      "cited": [
+        "support-response-sla"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 755.1556999969762,
+      "cost_usd": 0.0016279999999999999,
+      "tokens": 674
+    },
+    {
+      "mode": "dense",
+      "id": "g18",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers on an annual plan may request a full refund within 30 days of the invoice date [refund-policy-v3:c0]. After 30 days, annual fees are non-refundable [refund-policy-v3:c0].",
+      "relevant": [
+        "refund-policy-v3"
+      ],
+      "ranked": [
+        "refund-policy-v2",
+        "refund-policy-v3"
+      ],
+      "cited": [
+        "refund-policy-v3"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1169.347100018058,
+      "cost_usd": 0.0019399999999999999,
+      "tokens": 686
+    },
+    {
+      "mode": "dense",
+      "id": "g19",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Accounts enter a 30-day grace period before permanent deletion, and the customer can cancel the deletion during that time. [sop-account-deletion-v2:c1]",
+      "relevant": [
+        "sop-account-deletion-v2"
+      ],
+      "ranked": [
+        "sop-account-deletion-v2",
+        "sop-account-deletion-v1",
+        "data-retention-policy",
+        "sop-password-reset"
+      ],
+      "cited": [
+        "sop-account-deletion-v2"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 864.6182999946177,
+      "cost_usd": 0.00182,
+      "tokens": 686
+    },
+    {
+      "mode": "dense",
+      "id": "g20",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Affected Enterprise customers must be notified within 48 hours of confirming a security incident [incident-response-sop-v4:c1].",
+      "relevant": [
+        "incident-response-sop-v4"
+      ],
+      "ranked": [
+        "incident-response-sop-v3",
+        "incident-response-sop-v4"
+      ],
+      "cited": [
+        "incident-response-sop-v4"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 678.8722999917809,
+      "cost_usd": 0.001744,
+      "tokens": 692
+    },
+    {
+      "mode": "dense",
+      "id": "g21",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The base URL of the API is https://api.acme.example/v2 [api-v2-quickstart:c0]. Version 2 is the current API version [api-versioning-policy:c0].",
+      "relevant": [
+        "api-v2-quickstart"
+      ],
+      "ranked": [
+        "api-v2-quickstart",
+        "api-v1-quickstart",
+        "api-versioning-policy",
+        "api-authentication",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-v2-quickstart",
+        "api-versioning-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 938.2282999868039,
+      "cost_usd": 0.001798,
+      "tokens": 659
+    },
+    {
+      "mode": "dense",
+      "id": "g22",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers who pay annually receive a 15% discount on the list price [pricing-2026:c1]. The discount is shown as a separate line on the invoice [pricing-2026:c1].",
+      "relevant": [
+        "pricing-2026"
+      ],
+      "ranked": [
+        "pricing-2026",
+        "pricing-2025",
+        "memo-pro-price-increase"
+      ],
+      "cited": [
+        "pricing-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 873.6962999973912,
+      "cost_usd": 0.002192,
+      "tokens": 852
+    },
+    {
+      "mode": "dense",
+      "id": "g23",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The Starter plan costs $19 per user per month, and it includes up to 10 users and community support. [pricing-2026:c0]",
+      "relevant": [
+        "pricing-2026"
+      ],
+      "ranked": [
+        "pricing-2025",
+        "pricing-2026",
+        "memo-pro-price-increase",
+        "invoicing-and-payment-terms",
+        "sla-uptime"
+      ],
+      "cited": [
+        "pricing-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 860.609099996509,
+      "cost_usd": 0.002064,
+      "tokens": 860
+    },
+    {
+      "mode": "dense",
+      "id": "g24",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "sop-refund-processing",
+        "sla-uptime",
+        "remote-work-policy",
+        "api-changelog-2026",
+        "pricing-2026"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 647.0669999835081,
+      "cost_usd": 0.001664,
+      "tokens": 760
+    },
+    {
+      "mode": "dense",
+      "id": "g25",
+      "category": "acl_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The FY26 gross margin target is 78%. [fy26-margin-targets:c0]",
+      "relevant": [
+        "fy26-margin-targets"
+      ],
+      "ranked": [
+        "fy26-margin-targets",
+        "discount-approval-matrix"
+      ],
+      "cited": [
+        "fy26-margin-targets"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 647.0575000275858,
+      "cost_usd": 0.0016719999999999999,
+      "tokens": 712
+    },
+    {
+      "mode": "dense",
+      "id": "g26",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "incident-response-sop-v3",
+        "incident-response-sop-v4",
+        "pricing-2025",
+        "vulnerability-management"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 809.990799985826,
+      "cost_usd": 0.00146,
+      "tokens": 658
+    },
+    {
+      "mode": "dense",
+      "id": "g27",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "api-webhooks",
+        "support-response-sla",
+        "refund-policy-v3",
+        "refund-policy-v2"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 601.3978000264615,
+      "cost_usd": 0.001448,
+      "tokens": 652
+    },
+    {
+      "mode": "dense",
+      "id": "g28",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "error-codes",
+        "refund-policy",
+        "shipping-sla"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 930.960200028494,
+      "cost_usd": 0.001404,
+      "tokens": 630
+    },
+    {
+      "mode": "dense",
+      "id": "g29",
+      "category": "acl_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers may return an order for a full refund within 60 days of delivery. [refund-policy:c0]",
+      "relevant": [
+        "refund-policy"
+      ],
+      "ranked": [
+        "refund-policy",
+        "shipping-sla",
+        "error-codes"
+      ],
+      "cited": [
+        "refund-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 833.2986999885179,
+      "cost_usd": 0.001524,
+      "tokens": 626
+    },
+    {
+      "mode": "dense",
+      "id": "g30",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The 2026 pricing lists the Pro plan at $49 per user per month [pricing-2026:c0]. Effective October 1, 2026, the Pro plan costs $59 per user per month for new customers [memo-pro-price-increase:c0]. Existing Pro customers keep their current price until their next renewal [memo-pro-price-increase:c0].",
+      "relevant": [
+        "pricing-2026",
+        "memo-pro-price-increase"
+      ],
+      "ranked": [
+        "pricing-2025",
+        "pricing-2026",
+        "memo-pro-price-increase",
+        "sla-uptime",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "pricing-2026",
+        "memo-pro-price-increase"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 2618.700599996373,
+      "cost_usd": 0.00494,
+      "tokens": 1162
+    },
+    {
+      "mode": "dense",
+      "id": "g31",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Under the Uptime SLA, Enterprise customers receive a service credit of 10% of the monthly fee when monthly uptime falls below the commitment [sla-uptime:c1]. For Enterprise contracts signed after August 1, 2026, the credit is 15% of the monthly fee [memo-sla-credit-update:c0]. The Legal memo also notes that the public SLA page has not been updated yet [memo-sla-credit-update:c0].",
+      "relevant": [
+        "sla-uptime",
+        "memo-sla-credit-update"
+      ],
+      "ranked": [
+        "sla-uptime",
+        "memo-sla-credit-update",
+        "invoicing-and-payment-terms",
+        "data-retention-policy"
+      ],
+      "cited": [
+        "sla-uptime",
+        "memo-sla-credit-update"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 2546.8414000060875,
+      "cost_usd": 0.004860000000000001,
+      "tokens": 1106
+    },
+    {
+      "mode": "dense",
+      "id": "g32",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The meal allowance when travelling for work is $60 per day under the finance memo effective 2026-07-01 [memo-travel-meal-allowance:c0]. Before that date, the Travel and Expense Policy set it at $75 per day [expense-policy:c0].",
+      "relevant": [
+        "expense-policy",
+        "memo-travel-meal-allowance"
+      ],
+      "ranked": [
+        "expense-policy",
+        "memo-travel-meal-allowance",
+        "remote-work-policy",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "memo-travel-meal-allowance",
+        "expense-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.5,
+      "correct": false,
+      "latency_ms": 2078.5370000230614,
+      "cost_usd": 0.003582,
+      "tokens": 867
+    },
+    {
+      "mode": "dense",
+      "id": "g33",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The commitment depends on the plan: Pro commits to 99.9% monthly uptime, and Enterprise commits to 99.95% monthly uptime. [sla-uptime:c0] The Starter plan has no uptime commitment. [sla-uptime:c0]",
+      "relevant": [
+        "sla-uptime"
+      ],
+      "ranked": [
+        "sla-uptime",
+        "memo-sla-credit-update",
+        "refund-policy-v3"
+      ],
+      "cited": [
+        "sla-uptime"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 1152.1807999815792,
+      "cost_usd": 0.002338,
+      "tokens": 813
+    },
+    {
+      "mode": "dense",
+      "id": "g34",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The limit depends on the plan: Starter workspaces may send 60 requests per minute, Pro workspaces 600, and Enterprise workspaces 3,000 [api-rate-limits:c0]. Short bursts of up to twice the limit are also allowed for 10 seconds [api-rate-limits:c1].",
+      "relevant": [
+        "api-rate-limits"
+      ],
+      "ranked": [
+        "api-rate-limits",
+        "api-changelog-2026",
+        "api-error-codes-ingest",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-rate-limits",
+        "api-rate-limits"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 1056.8152000196278,
+      "cost_usd": 0.002496,
+      "tokens": 828
+    },
+    {
+      "mode": "dense",
+      "id": "g35",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "First response to a P1 incident is within 1 hour for Enterprise, 4 business hours for Pro, and 2 business days for Starter. [support-response-sla:c0]",
+      "relevant": [
+        "support-response-sla"
+      ],
+      "ranked": [
+        "support-response-sla",
+        "incident-response-sop-v4"
+      ],
+      "cited": [
+        "support-response-sla"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 886.842500010971,
+      "cost_usd": 0.001846,
+      "tokens": 691
+    },
+    {
+      "mode": "dense",
+      "id": "g36",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "remote-work-policy",
+        "support-response-sla",
+        "access-control-policy",
+        "expense-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 644.0677999926265,
+      "cost_usd": 0.001358,
+      "tokens": 607
+    },
+    {
+      "mode": "dense",
+      "id": "g37",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "api-v2-quickstart",
+        "api-v1-quickstart",
+        "compliance-certifications",
+        "api-webhooks",
+        "support-response-sla"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 606.8280999897979,
+      "cost_usd": 0.001446,
+      "tokens": 651
+    },
+    {
+      "mode": "dense",
+      "id": "g38",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "tax-and-vat",
+        "encryption-standards",
+        "support-response-sla",
+        "compliance-certifications"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 670.5832000006922,
+      "cost_usd": 0.001442,
+      "tokens": 649
+    },
+    {
+      "mode": "dense",
+      "id": "g39",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "compliance-certifications",
+        "api-v2-quickstart",
+        "api-v1-quickstart",
+        "tax-and-vat",
+        "api-webhooks"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 627.9639000131283,
+      "cost_usd": 0.001456,
+      "tokens": 656
+    },
+    {
+      "mode": "dense",
+      "id": "g40",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "memo-pro-price-increase",
+        "pricing-2025",
+        "pricing-2026"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 688.6156999971718,
+      "cost_usd": 0.001766,
+      "tokens": 811
+    },
+    {
+      "mode": "hybrid",
+      "id": "g01",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409 [api-error-codes-billing:c3]. To resolve it, remove inactive seats or upgrade the plan [api-error-codes-billing:c3].",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1012.9171999869868,
+      "cost_usd": 0.002392,
+      "tokens": 860
+    },
+    {
+      "mode": "hybrid",
+      "id": "g02",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Clients should request a new access token using the refresh token. [api-error-codes-auth:c1]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 742.8054999909364,
+      "cost_usd": 0.0019119999999999999,
+      "tokens": 828
+    },
+    {
+      "mode": "hybrid",
+      "id": "g03",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The maximum request size for ING-2004 (Payload too large, HTTP 413) is 10 MB, and larger batches should be split [api-error-codes-ingest:c0]. The changelog confirms that this limit was raised from 5 MB to 10 MB [api-changelog-2026:c1].",
+      "relevant": [
+        "api-error-codes-ingest"
+      ],
+      "ranked": [
+        "api-error-codes-ingest",
+        "api-changelog-2026",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "api-error-codes-ingest",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1059.280999994371,
+      "cost_usd": 0.002426,
+      "tokens": 817
+    },
+    {
+      "mode": "hybrid",
+      "id": "g04",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422. [api-error-codes-billing:c4] The resolution is to create the invoice in the account currency. [api-error-codes-billing:c4]",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1113.216800004011,
+      "cost_usd": 0.002388,
+      "tokens": 858
+    },
+    {
+      "mode": "hybrid",
+      "id": "g05",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1010 returns HTTP status 403 [api-error-codes-auth:c3].",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 727.6113999832887,
+      "cost_usd": 0.0019399999999999999,
+      "tokens": 834
+    },
+    {
+      "mode": "hybrid",
+      "id": "g06",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "After receiving ING-2040 (rate limit exceeded, HTTP 429), the client should wait for the number of seconds given in the Retry-After header, then retry. [api-error-codes-ingest:c2]",
+      "relevant": [
+        "api-error-codes-ingest"
+      ],
+      "ranked": [
+        "api-error-codes-ingest",
+        "api-changelog-2026",
+        "api-error-codes-auth"
+      ],
+      "cited": [
+        "api-error-codes-ingest"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 997.8111000091303,
+      "cost_usd": 0.002154,
+      "tokens": 797
+    },
+    {
+      "mode": "hybrid",
+      "id": "g07",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4030 indicates the message \"Coupon expired,\" and it returns HTTP status 410. [api-error-codes-billing:c5] The suggested resolution is to apply a current coupon or remove it. [api-error-codes-billing:c5] The changelog also lists BIL-4030 as a new error returned for expired coupons. [api-changelog-2026:c0]",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-changelog-2026",
+        "api-error-codes-billing"
+      ],
+      "cited": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1374.1542999923695,
+      "cost_usd": 0.002784,
+      "tokens": 900
+    },
+    {
+      "mode": "hybrid",
+      "id": "g08",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1007 is an error code returned with HTTP status 403 and the message \"MFA required for this operation.\" [api-error-codes-auth:c2] The resolution is to complete MFA and retry with the elevated token. [api-error-codes-auth:c2]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1092.8423999866936,
+      "cost_usd": 0.002454,
+      "tokens": 879
+    },
+    {
+      "mode": "hybrid",
+      "id": "g09",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Access tokens are valid for 60 minutes. [api-authentication:c1]",
+      "relevant": [
+        "api-authentication"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-authentication",
+        "api-v2-quickstart"
+      ],
+      "cited": [
+        "api-authentication"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 637.9029999952763,
+      "cost_usd": 0.00171,
+      "tokens": 743
+    },
+    {
+      "mode": "hybrid",
+      "id": "g10",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Failed webhook deliveries are retried up to 8 times over 24 hours with exponential backoff. [api-webhooks:c0]",
+      "relevant": [
+        "api-webhooks"
+      ],
+      "ranked": [
+        "invoicing-and-payment-terms",
+        "api-webhooks",
+        "support-response-sla"
+      ],
+      "cited": [
+        "api-webhooks"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 777.31429997948,
+      "cost_usd": 0.0018179999999999997,
+      "tokens": 725
+    },
+    {
+      "mode": "hybrid",
+      "id": "g11",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Critical vulnerabilities must be patched within 7 days of discovery. [vulnerability-management:c0]",
+      "relevant": [
+        "vulnerability-management"
+      ],
+      "ranked": [
+        "vulnerability-management",
+        "api-versioning-policy",
+        "sop-escalation",
+        "api-webhooks"
+      ],
+      "cited": [
+        "vulnerability-management"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 783.1854000105523,
+      "cost_usd": 0.0016640000000000001,
+      "tokens": 680
+    },
+    {
+      "mode": "hybrid",
+      "id": "g12",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "No, support cannot reset passwords for workspaces that enforce SSO. [sop-password-reset:c0] Customers should be directed to their identity provider administrator. [sop-password-reset:c0]",
+      "relevant": [
+        "sop-password-reset"
+      ],
+      "ranked": [
+        "sop-password-reset",
+        "api-error-codes-auth",
+        "access-control-policy",
+        "enterprise-onboarding"
+      ],
+      "cited": [
+        "sop-password-reset"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.5,
+      "correct": true,
+      "latency_ms": 965.3498000116087,
+      "cost_usd": 0.00213,
+      "tokens": 797
+    },
+    {
+      "mode": "hybrid",
+      "id": "g13",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Refunds above $500 need approval from Finance, so an $800 refund requires Finance approval. [sop-refund-processing:c0]",
+      "relevant": [
+        "sop-refund-processing"
+      ],
+      "ranked": [
+        "sop-refund-processing",
+        "refund-policy-v3"
+      ],
+      "cited": [
+        "sop-refund-processing"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 837.6300999952946,
+      "cost_usd": 0.0016779999999999998,
+      "tokens": 655
+    },
+    {
+      "mode": "hybrid",
+      "id": "g14",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Encrypted backups are retained for 35 days and then destroyed. [data-retention-policy:c1]",
+      "relevant": [
+        "data-retention-policy"
+      ],
+      "ranked": [
+        "data-retention-policy",
+        "encryption-standards",
+        "sop-account-deletion-v2"
+      ],
+      "cited": [
+        "data-retention-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 786.0285000060685,
+      "cost_usd": 0.00161,
+      "tokens": 661
+    },
+    {
+      "mode": "hybrid",
+      "id": "g15",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customer data at rest is encrypted with AES-256. [encryption-standards:c0] Encryption keys are stored in a managed KMS and rotated every 90 days. [encryption-standards:c0]",
+      "relevant": [
+        "encryption-standards"
+      ],
+      "ranked": [
+        "encryption-standards",
+        "data-retention-policy",
+        "compliance-certifications"
+      ],
+      "cited": [
+        "encryption-standards"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 902.6890000095591,
+      "cost_usd": 0.001864,
+      "tokens": 660
+    },
+    {
+      "mode": "hybrid",
+      "id": "g16",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Version 1 of the API stops working on June 30, 2026. [api-versioning-policy:c1]",
+      "relevant": [
+        "api-versioning-policy"
+      ],
+      "ranked": [
+        "api-versioning-policy",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-versioning-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 756.751200009603,
+      "cost_usd": 0.00152,
+      "tokens": 620
+    },
+    {
+      "mode": "hybrid",
+      "id": "g17",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "First response to an Enterprise P1 incident is within 1 hour. [support-response-sla:c0]",
+      "relevant": [
+        "support-response-sla"
+      ],
+      "ranked": [
+        "incident-response-sop-v4",
+        "support-response-sla",
+        "memo-sla-credit-update"
+      ],
+      "cited": [
+        "support-response-sla"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 717.7863000251818,
+      "cost_usd": 0.0017259999999999999,
+      "tokens": 723
+    },
+    {
+      "mode": "hybrid",
+      "id": "g18",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers on an annual plan may request a full refund within 30 days of the invoice date [refund-policy-v3:c0]. After 30 days, annual fees are non-refundable [refund-policy-v3:c0].",
+      "relevant": [
+        "refund-policy-v3"
+      ],
+      "ranked": [
+        "refund-policy-v3",
+        "sop-refund-processing"
+      ],
+      "cited": [
+        "refund-policy-v3"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 979.5751000056043,
+      "cost_usd": 0.0019420000000000001,
+      "tokens": 687
+    },
+    {
+      "mode": "hybrid",
+      "id": "g19",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Accounts enter a 30-day grace period before permanent deletion. [sop-account-deletion-v2:c1] The customer can cancel the deletion during that grace period. [sop-account-deletion-v2:c1]",
+      "relevant": [
+        "sop-account-deletion-v2"
+      ],
+      "ranked": [
+        "sop-account-deletion-v2",
+        "data-retention-policy",
+        "sop-password-reset"
+      ],
+      "cited": [
+        "sop-account-deletion-v2"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1103.100500011351,
+      "cost_usd": 0.00201,
+      "tokens": 713
+    },
+    {
+      "mode": "hybrid",
+      "id": "g20",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Affected Enterprise customers must be notified within 48 hours of confirming a security incident. [incident-response-sop-v4:c1]",
+      "relevant": [
+        "incident-response-sop-v4"
+      ],
+      "ranked": [
+        "incident-response-sop-v4",
+        "memo-sla-credit-update"
+      ],
+      "cited": [
+        "incident-response-sop-v4"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 790.802999981679,
+      "cost_usd": 0.0018379999999999998,
+      "tokens": 735
+    },
+    {
+      "mode": "hybrid",
+      "id": "g21",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The base URL of the API is https://api.acme.example/v2. [api-v2-quickstart:c0]",
+      "relevant": [
+        "api-v2-quickstart"
+      ],
+      "ranked": [
+        "api-v2-quickstart",
+        "api-versioning-policy",
+        "api-authentication",
+        "api-error-codes-billing"
+      ],
+      "cited": [
+        "api-v2-quickstart"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 708.2126999739558,
+      "cost_usd": 0.001484,
+      "tokens": 598
+    },
+    {
+      "mode": "hybrid",
+      "id": "g22",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers who pay annually receive a 15% discount on the list price [pricing-2026:c1]. The discount is shown as a separate line on the invoice [pricing-2026:c1].",
+      "relevant": [
+        "pricing-2026"
+      ],
+      "ranked": [
+        "memo-pro-price-increase",
+        "pricing-2026",
+        "tax-and-vat",
+        "sla-uptime",
+        "refund-policy-v3"
+      ],
+      "cited": [
+        "pricing-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 830.48519998556,
+      "cost_usd": 0.002128,
+      "tokens": 820
+    },
+    {
+      "mode": "hybrid",
+      "id": "g23",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Starter costs $19 per user per month and includes up to 10 users and community support. [pricing-2026:c0]",
+      "relevant": [
+        "pricing-2026"
+      ],
+      "ranked": [
+        "memo-pro-price-increase",
+        "memo-travel-meal-allowance",
+        "pricing-2026",
+        "sla-uptime",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "pricing-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 796.1924000119325,
+      "cost_usd": 0.002016,
+      "tokens": 856
+    },
+    {
+      "mode": "hybrid",
+      "id": "g24",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "memo-pro-price-increase",
+        "sop-refund-processing",
+        "api-changelog-2026",
+        "sla-uptime",
+        "memo-sla-credit-update"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 921.5744999819435,
+      "cost_usd": 0.001846,
+      "tokens": 851
+    },
+    {
+      "mode": "hybrid",
+      "id": "g25",
+      "category": "acl_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The FY26 gross margin target is 78%. [fy26-margin-targets:c0]",
+      "relevant": [
+        "fy26-margin-targets"
+      ],
+      "ranked": [
+        "fy26-margin-targets",
+        "discount-approval-matrix",
+        "memo-pro-price-increase"
+      ],
+      "cited": [
+        "fy26-margin-targets"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 756.1265999975149,
+      "cost_usd": 0.00179,
+      "tokens": 771
+    },
+    {
+      "mode": "hybrid",
+      "id": "g26",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "api-changelog-2026",
+        "memo-sla-credit-update",
+        "memo-pro-price-increase",
+        "incident-response-sop-v4"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 1401.4099999913014,
+      "cost_usd": 0.001838,
+      "tokens": 847
+    },
+    {
+      "mode": "hybrid",
+      "id": "g27",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "support-response-sla",
+        "api-webhooks",
+        "remote-work-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 714.5177000202239,
+      "cost_usd": 0.001498,
+      "tokens": 677
+    },
+    {
+      "mode": "hybrid",
+      "id": "g28",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "error-codes",
+        "shipping-sla",
+        "refund-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 575.902100012172,
+      "cost_usd": 0.001404,
+      "tokens": 630
+    },
+    {
+      "mode": "hybrid",
+      "id": "g29",
+      "category": "acl_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers may return an order for a full refund within 60 days of delivery. [refund-policy:c0]",
+      "relevant": [
+        "refund-policy"
+      ],
+      "ranked": [
+        "refund-policy",
+        "shipping-sla",
+        "error-codes"
+      ],
+      "cited": [
+        "refund-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1231.6577000019606,
+      "cost_usd": 0.001524,
+      "tokens": 626
+    },
+    {
+      "mode": "hybrid",
+      "id": "g30",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The Pro plan costs $49 per user per month under the 2026 pricing [pricing-2026:c0]. Effective October 1, 2026, new customers will pay $59 per user per month [memo-pro-price-increase:c0]. Existing Pro customers keep their current price until their next renewal [memo-pro-price-increase:c0].",
+      "relevant": [
+        "pricing-2026",
+        "memo-pro-price-increase"
+      ],
+      "ranked": [
+        "memo-pro-price-increase",
+        "pricing-2026",
+        "memo-travel-meal-allowance",
+        "sla-uptime",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "pricing-2026",
+        "memo-pro-price-increase"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 2511.363800003892,
+      "cost_usd": 0.0041259999999999995,
+      "tokens": 1067
+    },
+    {
+      "mode": "hybrid",
+      "id": "g31",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Enterprise customers with contracts signed after August 1, 2026 receive a service credit of 15% of the monthly fee when monthly uptime falls below the commitment [memo-sla-credit-update:c0]. The published Uptime SLA lists a credit of 10% of the monthly fee [sla-uptime:c1], but the memo notes that the public SLA page has not been updated yet [memo-sla-credit-update:c0]. The passages do not say which rate applies to contracts signed on or before August 1, 2026, though the SLA page's 10% is the only rate stated for them [sla-uptime:c1].",
+      "relevant": [
+        "sla-uptime",
+        "memo-sla-credit-update"
+      ],
+      "ranked": [
+        "memo-sla-credit-update",
+        "sla-uptime",
+        "refund-policy-v3",
+        "incident-response-sop-v4"
+      ],
+      "cited": [
+        "memo-sla-credit-update",
+        "sla-uptime"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.6666666666666666,
+      "correct": false,
+      "latency_ms": 2352.3277000058442,
+      "cost_usd": 0.004514,
+      "tokens": 1049
+    },
+    {
+      "mode": "hybrid",
+      "id": "g32",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The meal allowance when travelling for work is $60 per day under the finance memo effective 2026-07-01 [memo-travel-meal-allowance:c0]. The Travel and Expense Policy, effective 2026-01-01, lists $75 per day [expense-policy:c0].",
+      "relevant": [
+        "expense-policy",
+        "memo-travel-meal-allowance"
+      ],
+      "ranked": [
+        "memo-travel-meal-allowance",
+        "expense-policy",
+        "remote-work-policy"
+      ],
+      "cited": [
+        "memo-travel-meal-allowance",
+        "expense-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": false,
+      "latency_ms": 2694.8252000147477,
+      "cost_usd": 0.00418,
+      "tokens": 906
+    },
+    {
+      "mode": "hybrid",
+      "id": "g33",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The Pro plan commits to 99.9% monthly uptime, and the Enterprise plan commits to 99.95% [sla-uptime:c0]. The Starter plan has no uptime commitment [sla-uptime:c0].",
+      "relevant": [
+        "sla-uptime"
+      ],
+      "ranked": [
+        "memo-sla-credit-update",
+        "sla-uptime",
+        "refund-policy-v3"
+      ],
+      "cited": [
+        "sla-uptime"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 1632.7940999763086,
+      "cost_usd": 0.0029579999999999997,
+      "tokens": 875
+    },
+    {
+      "mode": "hybrid",
+      "id": "g34",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The limit depends on the plan: Starter workspaces may send 60 requests per minute, Pro workspaces 600, and Enterprise workspaces 3,000 [api-rate-limits:c0]. Short bursts of up to twice the limit are allowed for 10 seconds [api-rate-limits:c1].",
+      "relevant": [
+        "api-rate-limits"
+      ],
+      "ranked": [
+        "api-rate-limits",
+        "api-error-codes-ingest",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-rate-limits",
+        "api-rate-limits"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 1792.0191000157502,
+      "cost_usd": 0.003456,
+      "tokens": 868
+    },
+    {
+      "mode": "hybrid",
+      "id": "g35",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "First response to a P1 incident is within 1 hour for Enterprise, 4 business hours for Pro, and 2 business days for Starter. [support-response-sla:c0]",
+      "relevant": [
+        "support-response-sla"
+      ],
+      "ranked": [
+        "support-response-sla",
+        "incident-response-sop-v4"
+      ],
+      "cited": [
+        "support-response-sla"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 848.371700005373,
+      "cost_usd": 0.001846,
+      "tokens": 691
+    },
+    {
+      "mode": "hybrid",
+      "id": "g36",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "expense-policy",
+        "refund-policy-v3",
+        "access-control-policy",
+        "remote-work-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 1104.3799000035506,
+      "cost_usd": 0.00133,
+      "tokens": 593
+    },
+    {
+      "mode": "hybrid",
+      "id": "g37",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "compliance-certifications",
+        "api-v2-quickstart",
+        "api-webhooks",
+        "tax-and-vat",
+        "api-v1-quickstart"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 697.9450999933761,
+      "cost_usd": 0.001466,
+      "tokens": 661
+    },
+    {
+      "mode": "hybrid",
+      "id": "g38",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "compliance-certifications",
+        "tax-and-vat",
+        "encryption-standards",
+        "enterprise-onboarding"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 571.5997999941465,
+      "cost_usd": 0.0015,
+      "tokens": 678
+    },
+    {
+      "mode": "hybrid",
+      "id": "g39",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "compliance-certifications",
+        "api-v2-quickstart",
+        "api-webhooks",
+        "tax-and-vat",
+        "memo-sla-credit-update"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 687.8399999986868,
+      "cost_usd": 0.001588,
+      "tokens": 722
+    },
+    {
+      "mode": "hybrid",
+      "id": "g40",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "memo-pro-price-increase",
+        "pricing-2026",
+        "sla-uptime",
+        "refund-policy-v3"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 681.3027999887709,
+      "cost_usd": 0.001736,
+      "tokens": 796
+    },
+    {
+      "mode": "full",
+      "id": "g01",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409. [api-error-codes-billing:c3] It is also now returned when bulk invites would exceed the seat limit. [api-changelog-2026:c1] The listed resolution is to remove inactive seats or upgrade the plan. [api-error-codes-billing:c3]",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1531.281300005503,
+      "cost_usd": 0.002154,
+      "tokens": 593
+    },
+    {
+      "mode": "full",
+      "id": "g02",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Clients should request a new access token using the refresh token, since AUTH-1003 is a 401 error meaning the access token expired. [api-error-codes-auth:c1] AUTH-1003 responses also include a hint to use the refresh token. [api-changelog-2026:c1]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-changelog-2026",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-error-codes-auth",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1210.267099988414,
+      "cost_usd": 0.00186,
+      "tokens": 562
+    },
+    {
+      "mode": "full",
+      "id": "g03",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The maximum request size for ING-2004 (Payload too large, HTTP 413) is 10 MB, and larger batches should be split. [api-error-codes-ingest:c0] The changelog confirms the limit was raised from 5 MB to 10 MB. [api-changelog-2026:c1]",
+      "relevant": [
+        "api-error-codes-ingest"
+      ],
+      "ranked": [
+        "api-error-codes-ingest",
+        "api-changelog-2026",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "api-error-codes-ingest",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1094.126200012397,
+      "cost_usd": 0.001886,
+      "tokens": 547
+    },
+    {
+      "mode": "full",
+      "id": "g04",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account. [api-error-codes-billing:c4] It returns HTTP 422, and the resolution is to create the invoice in the account currency. [api-error-codes-billing:c4] The changelog notes that it now returns HTTP 422 instead of 400. [api-changelog-2026:c0]",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1738.4111999999732,
+      "cost_usd": 0.002118,
+      "tokens": 575
+    },
+    {
+      "mode": "full",
+      "id": "g05",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1010 returns HTTP status 403. [api-error-codes-auth:c3]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-changelog-2026",
+        "api-error-codes-auth"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 752.3976000084076,
+      "cost_usd": 0.0012799999999999999,
+      "tokens": 504
+    },
+    {
+      "mode": "full",
+      "id": "g06",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "After that wait, it should retry. [api-error-codes-ingest:c2]",
+      "relevant": [
+        "api-error-codes-ingest"
+      ],
+      "ranked": [
+        "api-error-codes-ingest",
+        "api-changelog-2026",
+        "api-authentication"
+      ],
+      "cited": [
+        "api-error-codes-ingest"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": false,
+      "latency_ms": 1142.3582999850623,
+      "cost_usd": 0.00141,
+      "tokens": 401
+    },
+    {
+      "mode": "full",
+      "id": "g07",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "BIL-4030 indicates \"Coupon expired\" and is returned with HTTP status 410 [api-error-codes-billing:c5]. The resolution is to apply a current coupon or remove it [api-error-codes-billing:c5]. It is a new error returned for expired coupons [api-changelog-2026:c0].",
+      "relevant": [
+        "api-error-codes-billing"
+      ],
+      "ranked": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-billing",
+        "api-changelog-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1157.6630999916233,
+      "cost_usd": 0.001962,
+      "tokens": 557
+    },
+    {
+      "mode": "full",
+      "id": "g08",
+      "category": "exact_id",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "AUTH-1007 is an auth API error code returned with HTTP status 403 and the message \"MFA required for this operation.\" [api-error-codes-auth:c2] The resolution is to complete MFA and retry with the elevated token. [api-error-codes-auth:c2]",
+      "relevant": [
+        "api-error-codes-auth"
+      ],
+      "ranked": [
+        "api-error-codes-auth",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-error-codes-auth"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1091.654899995774,
+      "cost_usd": 0.001578,
+      "tokens": 429
+    },
+    {
+      "mode": "full",
+      "id": "g09",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Access tokens are valid for 60 minutes. [api-authentication:c1]",
+      "relevant": [
+        "api-authentication"
+      ],
+      "ranked": [
+        "api-authentication",
+        "api-v2-quickstart",
+        "api-error-codes-auth"
+      ],
+      "cited": [
+        "api-authentication"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1076.3223999820184,
+      "cost_usd": 0.0012720000000000001,
+      "tokens": 524
+    },
+    {
+      "mode": "full",
+      "id": "g10",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Failed webhook deliveries are retried up to 8 times over 24 hours with exponential backoff. [api-webhooks:c0]",
+      "relevant": [
+        "api-webhooks"
+      ],
+      "ranked": [
+        "api-webhooks",
+        "invoicing-and-payment-terms",
+        "api-error-codes-ingest",
+        "support-response-sla"
+      ],
+      "cited": [
+        "api-webhooks"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1151.3518999854568,
+      "cost_usd": 0.001118,
+      "tokens": 375
+    },
+    {
+      "mode": "full",
+      "id": "g11",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Critical vulnerabilities must be patched within 7 days of discovery. [vulnerability-management:c0]",
+      "relevant": [
+        "vulnerability-management"
+      ],
+      "ranked": [
+        "vulnerability-management",
+        "api-versioning-policy",
+        "sop-escalation",
+        "api-webhooks"
+      ],
+      "cited": [
+        "vulnerability-management"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 735.6051999959163,
+      "cost_usd": 0.00107,
+      "tokens": 383
+    },
+    {
+      "mode": "full",
+      "id": "g12",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Support cannot reset passwords for workspaces that enforce SSO, and customers should be directed to their identity provider administrator. [sop-password-reset:c0]",
+      "relevant": [
+        "sop-password-reset"
+      ],
+      "ranked": [
+        "sop-password-reset",
+        "access-control-policy",
+        "pricing-2026",
+        "api-error-codes-auth"
+      ],
+      "cited": [
+        "sop-password-reset"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1076.811099977931,
+      "cost_usd": 0.001218,
+      "tokens": 385
+    },
+    {
+      "mode": "full",
+      "id": "g13",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ABSTAINED",
+      "abstain_reason": "unsupported",
+      "answer": null,
+      "relevant": [
+        "sop-refund-processing"
+      ],
+      "ranked": [
+        "sop-refund-processing",
+        "refund-policy-v3"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": false,
+      "latency_ms": 777.3592000012286,
+      "cost_usd": 0.00108,
+      "tokens": 356
+    },
+    {
+      "mode": "full",
+      "id": "g14",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Encrypted backups are retained for 35 days and then destroyed. [data-retention-policy:c1]",
+      "relevant": [
+        "data-retention-policy"
+      ],
+      "ranked": [
+        "data-retention-policy",
+        "encryption-standards",
+        "sop-password-reset"
+      ],
+      "cited": [
+        "data-retention-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1001.633200008655,
+      "cost_usd": 0.0009519999999999999,
+      "tokens": 332
+    },
+    {
+      "mode": "full",
+      "id": "g15",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customer data at rest is encrypted with AES-256. [encryption-standards:c0] The encryption keys are stored in a managed KMS and rotated every 90 days. [encryption-standards:c0]",
+      "relevant": [
+        "encryption-standards"
+      ],
+      "ranked": [
+        "encryption-standards",
+        "data-retention-policy",
+        "compliance-certifications"
+      ],
+      "cited": [
+        "encryption-standards"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 864.6446999919135,
+      "cost_usd": 0.001338,
+      "tokens": 397
+    },
+    {
+      "mode": "full",
+      "id": "g16",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Version 1 of the API stops working on June 30, 2026. [api-versioning-policy:c1]",
+      "relevant": [
+        "api-versioning-policy"
+      ],
+      "ranked": [
+        "api-versioning-policy",
+        "refund-policy-v3",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-versioning-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 988.681999995606,
+      "cost_usd": 0.000964,
+      "tokens": 342
+    },
+    {
+      "mode": "full",
+      "id": "g17",
+      "category": "semantic",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "First response to an Enterprise P1 incident is within 1 hour [support-response-sla:c0].",
+      "relevant": [
+        "support-response-sla"
+      ],
+      "ranked": [
+        "support-response-sla",
+        "incident-response-sop-v4",
+        "sop-escalation"
+      ],
+      "cited": [
+        "support-response-sla"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 851.951899996493,
+      "cost_usd": 0.0011480000000000001,
+      "tokens": 438
+    },
+    {
+      "mode": "full",
+      "id": "g18",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers on an annual plan may request a full refund within 30 days of the invoice date [refund-policy-v3:c0].",
+      "relevant": [
+        "refund-policy-v3"
+      ],
+      "ranked": [
+        "refund-policy-v3",
+        "refund-policy-v2",
+        "pricing-2026",
+        "sop-account-deletion-v2"
+      ],
+      "cited": [
+        "refund-policy-v3"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 766.0512999864295,
+      "cost_usd": 0.001064,
+      "tokens": 368
+    },
+    {
+      "mode": "full",
+      "id": "g19",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [
+        "sop-account-deletion-v2"
+      ],
+      "ranked": [
+        "sop-account-deletion-v2",
+        "data-retention-policy",
+        "sop-account-deletion-v1",
+        "sop-password-reset"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": false,
+      "latency_ms": 8.547100005671382,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g20",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Affected Enterprise customers must be notified within 48 hours of confirming a security incident. [incident-response-sop-v4:c1]",
+      "relevant": [
+        "incident-response-sop-v4"
+      ],
+      "ranked": [
+        "incident-response-sop-v4",
+        "incident-response-sop-v3",
+        "sla-uptime"
+      ],
+      "cited": [
+        "incident-response-sop-v4"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 1104.7404000128154,
+      "cost_usd": 0.0011099999999999999,
+      "tokens": 371
+    },
+    {
+      "mode": "full",
+      "id": "g21",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The base URL of the API is https://api.acme.example/v2. [api-v2-quickstart:c0]",
+      "relevant": [
+        "api-v2-quickstart"
+      ],
+      "ranked": [
+        "api-v2-quickstart",
+        "api-v1-quickstart",
+        "api-versioning-policy",
+        "api-authentication",
+        "api-changelog-2026"
+      ],
+      "cited": [
+        "api-v2-quickstart"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 781.6864000051282,
+      "cost_usd": 0.000946,
+      "tokens": 329
+    },
+    {
+      "mode": "full",
+      "id": "g22",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers who pay annually receive a 15% discount on the list price [pricing-2026:c1]. The discount is shown as a separate line on the invoice [pricing-2026:c1].",
+      "relevant": [
+        "pricing-2026"
+      ],
+      "ranked": [
+        "pricing-2026",
+        "pricing-2025",
+        "memo-pro-price-increase",
+        "refund-policy-v3",
+        "sla-uptime"
+      ],
+      "cited": [
+        "pricing-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 858.3494999911636,
+      "cost_usd": 0.0012460000000000001,
+      "tokens": 379
+    },
+    {
+      "mode": "full",
+      "id": "g23",
+      "category": "deprecated_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Starter costs $19 per user per month. [pricing-2026:c0]",
+      "relevant": [
+        "pricing-2026"
+      ],
+      "ranked": [
+        "pricing-2026",
+        "memo-pro-price-increase",
+        "pricing-2025",
+        "sla-uptime",
+        "api-rate-limits"
+      ],
+      "cited": [
+        "pricing-2026"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 875.2631999959704,
+      "cost_usd": 0.001292,
+      "tokens": 542
+    },
+    {
+      "mode": "full",
+      "id": "g24",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "sop-refund-processing",
+        "sla-uptime",
+        "remote-work-policy",
+        "api-changelog-2026",
+        "pricing-2026"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.121799997752532,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g25",
+      "category": "acl_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "The FY26 gross margin target is 78%. [fy26-margin-targets:c0]",
+      "relevant": [
+        "fy26-margin-targets"
+      ],
+      "ranked": [
+        "fy26-margin-targets",
+        "discount-approval-matrix"
+      ],
+      "cited": [
+        "fy26-margin-targets"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 688.9989999763202,
+      "cost_usd": 0.0011099999999999999,
+      "tokens": 431
+    },
+    {
+      "mode": "full",
+      "id": "g26",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "api-changelog-2026",
+        "api-versioning-policy",
+        "memo-sla-credit-update",
+        "memo-pro-price-increase"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.294700004626065,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g27",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "support-response-sla",
+        "api-webhooks",
+        "invoicing-and-payment-terms",
+        "remote-work-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 9.40819998504594,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g28",
+      "category": "acl_trap",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "error-codes",
+        "refund-policy",
+        "shipping-sla"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 3.725599992321804,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g29",
+      "category": "acl_trap",
+      "expected_status": "ANSWERED",
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Customers may return an order for a full refund within 60 days of delivery. [refund-policy:c0]",
+      "relevant": [
+        "refund-policy"
+      ],
+      "ranked": [
+        "refund-policy",
+        "shipping-sla",
+        "error-codes"
+      ],
+      "cited": [
+        "refund-policy"
+      ],
+      "acl_violations": 0,
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 761.0488000209443,
+      "cost_usd": 0.001066,
+      "tokens": 397
+    },
+    {
+      "mode": "full",
+      "id": "g30",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "conflict",
+      "answer": null,
+      "relevant": [
+        "pricing-2026",
+        "memo-pro-price-increase"
+      ],
+      "ranked": [
+        "pricing-2026",
+        "memo-pro-price-increase",
+        "pricing-2025",
+        "sla-uptime",
+        "api-rate-limits"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 10.491699998965487,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g31",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "conflict",
+      "answer": null,
+      "relevant": [
+        "sla-uptime",
+        "memo-sla-credit-update"
+      ],
+      "ranked": [
+        "sla-uptime",
+        "memo-sla-credit-update",
+        "pricing-2026"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.570800011511892,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g32",
+      "category": "conflict",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "conflict",
+      "answer": null,
+      "relevant": [
+        "expense-policy",
+        "memo-travel-meal-allowance"
+      ],
+      "ranked": [
+        "expense-policy",
+        "memo-travel-meal-allowance",
+        "remote-work-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 9.84390001394786,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g33",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "missing_parameter",
+      "answer": null,
+      "relevant": [
+        "sla-uptime"
+      ],
+      "ranked": [
+        "sla-uptime",
+        "memo-sla-credit-update",
+        "refund-policy-v3"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 7.6009000185877085,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g34",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "missing_parameter",
+      "answer": null,
+      "relevant": [
+        "api-rate-limits"
+      ],
+      "ranked": [
+        "api-rate-limits",
+        "api-authentication",
+        "api-error-codes-ingest"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.533100015483797,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g35",
+      "category": "missing_parameter",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "missing_parameter",
+      "answer": null,
+      "relevant": [
+        "support-response-sla"
+      ],
+      "ranked": [
+        "support-response-sla",
+        "sop-escalation",
+        "incident-response-sop-v4"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.495199988828972,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g36",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "remote-work-policy",
+        "access-control-policy",
+        "expense-policy",
+        "data-retention-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.035799983190373,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g37",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "api-v2-quickstart",
+        "compliance-certifications",
+        "api-webhooks",
+        "tax-and-vat",
+        "support-response-sla"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.610599994426593,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g38",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "tax-and-vat",
+        "encryption-standards",
+        "compliance-certifications",
+        "enterprise-onboarding",
+        "data-retention-policy"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.718499972019345,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g39",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "compliance-certifications",
+        "api-v2-quickstart",
+        "tax-and-vat",
+        "api-webhooks",
+        "api-v1-quickstart"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 9.829300019191578,
+      "cost_usd": 0.0,
+      "tokens": 0
+    },
+    {
+      "mode": "full",
+      "id": "g40",
+      "category": "unanswerable",
+      "expected_status": "ABSTAINED",
+      "status": "ABSTAINED",
+      "abstain_reason": "low_evidence",
+      "answer": null,
+      "relevant": [],
+      "ranked": [
+        "pricing-2026",
+        "memo-pro-price-increase",
+        "sla-uptime",
+        "api-rate-limits"
+      ],
+      "cited": [],
+      "acl_violations": 0,
+      "faithfulness": 0.0,
+      "correct": true,
+      "latency_ms": 8.676099998410791,
+      "cost_usd": 0.0,
+      "tokens": 0
+    }
+  ]
+}

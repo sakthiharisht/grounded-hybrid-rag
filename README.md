@@ -57,7 +57,7 @@ results; only Hybrid RRF's MRR differs (0.844, since `ts_rank_cd` is not BM25)
 - **Provenance.** Retrieval columns come from local bge-small embeddings. End-to-end columns use
   the deterministic extractive generator, so cost is $0 and faithfulness is near 100% by
   construction: it only quotes. The same lexical verifier that filters answers also grades them.
-  The live-LLM pass below is the real test of grounding.
+  See the live Claude pass below for real generation.
 - **Small corpus.** Recall@5 saturates at 1.0: with 46 documents, the right document is almost
   always somewhere in the top 5. MRR, nDCG and end-to-end accuracy carry the comparison.
 - **RRF alone is not a win.** Hybrid RRF ranks slightly *worse* than dense here (MRR 0.882 vs
@@ -71,17 +71,54 @@ results; only Hybrid RRF's MRR differs (0.844, since `ts_rank_cd` is not BM25)
   Treat 97.5% as evidence that the design handles these failure modes, not as an accuracy
   estimate for your documents. Calibrate thresholds on your own labelled questions.
 
-### Live LLM pass (optional)
+### Live LLM pass (Claude Sonnet 5.5)
 
-```bash
-make setup                                   # installs the fastembed + litellm extras
-export ANTHROPIC_API_KEY=...                 # or OPENAI_API_KEY with LLM_PROVIDER=openai LLM_MODEL=...
-EMBEDDER=fastembed LLM_PROVIDER=anthropic make eval   # LLM_MODEL defaults to anthropic/claude-sonnet-5-5
-```
+`EMBEDDER=fastembed LLM_PROVIDER=anthropic make eval`: same 40 questions, same retrieval, real
+generation through LiteLLM (`anthropic/claude-sonnet-5-5`), cost priced by LiteLLM.
 
-The output goes to `evals/results/fastembed-anthropic-sqlite.md`, labelled with the model, and
-reports real token counts and LiteLLM-priced cost per query. No live-LLM numbers are published
-in this README: run it, then report what you see.
+| Metric | Dense-only | Hybrid RRF | Hybrid + Rerank + Abstention |
+|---|---:|---:|---:|
+| Answer accuracy | 85.0% | 85.0% | **92.5%** |
+| Grounded faithfulness | 92.5% | 90.9% | **100.0%** |
+| Citation accuracy | 93.5% | **96.8%** | 89.1% |
+| Abstention precision | 100.0% | 100.0% | 88.2% |
+| Abstention recall | 60.0% | 60.0% | **100.0%** |
+| p95 latency (ms) | 2102 | 2360 | **1226** |
+| Cost / query (USD) | $0.0021 | $0.0021 | **$0.0008** |
+
+| Question category | n | Dense-only | Hybrid RRF | Hybrid + Rerank + Abstention |
+|---|---:|---:|---:|---:|
+| exact_id | 8 | 100.0% | 100.0% | 87.5% |
+| semantic | 9 | 100.0% | 100.0% | 88.9% |
+| deprecated_trap | 6 | 100.0% | 100.0% | 83.3% |
+| acl_trap | 6 | 100.0% | 100.0% | 100.0% |
+| conflict | 3 | 0.0% | 0.0% | 100.0% |
+| missing_parameter | 3 | 0.0% | 0.0% | 100.0% |
+| unanswerable | 5 | 100.0% | 100.0% | 100.0% |
+
+Full output: [`evals/results/fastembed-anthropic-sqlite.md`](evals/results/fastembed-anthropic-sqlite.md)
+and its `.json`.
+
+**What the live run shows:**
+
+- **A strong model closes much of the gap.** Given the same status-tagged, cited context, Claude
+  avoids deprecated values and declines unanswerable questions on its own (85% for the baselines).
+- **The pipeline still wins where determinism matters.** Conflicts and missing parameters come back
+  as structured `ABSTAINED` responses with clarifying questions, where the model alone listed every
+  value. Every delivered claim is grounded (100% vs about 91%). Abstaining before generation, with
+  fewer passages, cuts cost per query by about 61% and p95 latency by 42-48% against the baselines.
+- **The lexical verifier is too strict for paraphrase.** Three of the full pipeline's misses are
+  false abstentions or over-trimmed answers:
+  - "$800 is above $500, so Finance approves" was blocked because 800 appears in the question,
+    not in the passage.
+  - A Retry-After instruction was trimmed to a fragment.
+  - The known *deleted/deletion* paraphrase miss.
+
+  This is the main limitation to address next: allow numbers and identifiers that come from the
+  question, or add an entailment model. The live run is not a CI gate; its abstention precision
+  (88.2%) is below the offline bge-small gate.
+
+Reproduce with your own key: `make setup`, set `ANTHROPIC_API_KEY`, then the command above.
 
 ## Architecture
 
