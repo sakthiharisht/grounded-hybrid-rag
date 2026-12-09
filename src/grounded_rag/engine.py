@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any, Literal
 
-from grounded_rag.generation.gate import evaluate_gate
+from grounded_rag.generation.gate import evaluate_gate, validate_threshold
 from grounded_rag.generation.generators import INSUFFICIENT_CONTEXT, Generator
 from grounded_rag.generation.verifier import verify_answer
 from grounded_rag.models import (
@@ -50,6 +50,15 @@ class EngineConfig:
     candidate_k: int = 20
     top_k: int = 5
     as_of: date | None = None
+
+    def __post_init__(self) -> None:
+        try:
+            validate_threshold(self.abstain_threshold)
+        except ValueError as exc:
+            raise ValueError(f"abstain_threshold: {exc}") from exc
+        for name in ("candidate_k", "top_k"):
+            if getattr(self, name) < 1:
+                raise ValueError(f"{name} must be at least 1")
 
 
 @dataclass(frozen=True)

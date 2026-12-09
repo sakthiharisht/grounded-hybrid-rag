@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field, SecretStr, ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from grounded_rag.generation.gate import MAX_THRESHOLD, MIN_THRESHOLD
 from grounded_rag.models import Principal
 from grounded_rag.retrieval.embedders import DEFAULT_FASTEMBED_MODEL
 
@@ -16,6 +17,15 @@ from grounded_rag.retrieval.embedders import DEFAULT_FASTEMBED_MODEL
 # (never on the golden set). See docs/adr/0003-calibrated-abstention-thresholds.md.
 DEFAULT_THRESHOLDS: dict[str, float] = {"mock": 0.40, "fastembed": 0.55}
 MIN_API_KEY_LENGTH = 24
+
+
+def _reject_duplicate_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    keys = [key for key, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise ValueError(
+            "GHR_API_KEYS contains a duplicate key; each key must map to one principal"
+        )
+    return dict(pairs)
 
 
 class Settings(BaseSettings):
@@ -28,7 +38,7 @@ class Settings(BaseSettings):
     database_url: SecretStr | None = None
     sqlite_path: str = ".data/ghr.sqlite"
     corpus_dir: str = "data/corpus"
-    abstain_threshold: float | None = Field(default=None, ge=0.05, le=0.95)
+    abstain_threshold: float | None = Field(default=None, ge=MIN_THRESHOLD, le=MAX_THRESHOLD)
     otel_exporter_otlp_endpoint: str | None = None
     ghr_api_keys: SecretStr | None = None
 
@@ -45,7 +55,9 @@ class Settings(BaseSettings):
         if self.ghr_api_keys is None or not self.ghr_api_keys.get_secret_value().strip():
             return {}
         try:
-            raw = json.loads(self.ghr_api_keys.get_secret_value())
+            raw = json.loads(
+                self.ghr_api_keys.get_secret_value(), object_pairs_hook=_reject_duplicate_keys
+            )
         except json.JSONDecodeError as exc:
             raise ValueError("GHR_API_KEYS must be a JSON object") from exc
         if not isinstance(raw, dict):

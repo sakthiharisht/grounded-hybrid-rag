@@ -17,7 +17,7 @@ from numpy.typing import NDArray
 
 from grounded_rag.models import Chunk, DocumentMeta, Principal, ScoredChunk
 from grounded_rag.retrieval.bm25 import bm25_scores
-from grounded_rag.retrieval.store import EmbedderMismatchError, require_principal
+from grounded_rag.retrieval.store import EmbedderMismatchError, require_k, require_principal
 from grounded_rag.text import content_terms, content_tokens
 
 _SCHEMA = """
@@ -130,6 +130,17 @@ class SqliteStore:
                     [(cursor.lastrowid, role) for role in meta.allowed_roles],
                 )
 
+    def list_documents(self) -> list[tuple[str, str]]:
+        with self._lock:
+            rows = self._conn.execute("SELECT tenant_id, doc_id FROM documents").fetchall()
+        return [(str(t), str(d)) for t, d in rows]
+
+    def delete_document(self, tenant_id: str, doc_id: str) -> None:
+        with self._lock, self._conn:
+            self._conn.execute(
+                "DELETE FROM documents WHERE tenant_id = ? AND doc_id = ?", (tenant_id, doc_id)
+            )
+
     def _authorized(self, principal: Principal) -> list[Chunk]:
         p = require_principal(principal)
         params = {"tenant_id": p.tenant_id, "roles": json.dumps(sorted(p.roles))}
@@ -146,6 +157,7 @@ class SqliteStore:
         return chunks
 
     def lexical_search(self, principal: Principal, query: str, k: int) -> list[ScoredChunk]:
+        require_k(k)
         candidates = self._authorized(principal)
         scores = bm25_scores(
             content_terms(query), [content_tokens(c.search_text) for c in candidates]
@@ -155,6 +167,7 @@ class SqliteStore:
     def vector_search(
         self, principal: Principal, query_vec: NDArray[np.float32], k: int
     ) -> list[ScoredChunk]:
+        require_k(k)
         candidates = self._authorized(principal)
         if not candidates:
             return []

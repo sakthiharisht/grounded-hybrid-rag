@@ -1,6 +1,7 @@
 import pytest
 from support import build_engine, small_corpus
 
+from grounded_rag.engine import EngineConfig
 from grounded_rag.generation.generators import Generation
 from grounded_rag.models import AccessDeniedError, Principal, ScoredChunk
 
@@ -66,3 +67,15 @@ def test_engine_rejects_missing_principal() -> None:
     nobody = Principal.model_construct(tenant_id="acme", roles=frozenset())
     with pytest.raises(AccessDeniedError):
         build_engine(small_corpus()).answer(REFUND_Q, nobody)
+
+
+@pytest.mark.parametrize("threshold", [0.0, -0.1, 1.2, float("nan")])
+def test_engine_config_rejects_thresholds_that_disable_abstention(threshold: float) -> None:
+    with pytest.raises(ValueError, match="abstain_threshold"):
+        EngineConfig(abstain_threshold=threshold)
+
+
+@pytest.mark.parametrize("field", ["candidate_k", "top_k"])
+def test_engine_config_rejects_non_positive_k(field: str) -> None:
+    with pytest.raises(ValueError, match=field):
+        EngineConfig(abstain_threshold=0.4, **{field: 0})  # type: ignore[arg-type]

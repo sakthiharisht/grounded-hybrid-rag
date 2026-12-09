@@ -19,6 +19,12 @@ def store(request: pytest.FixtureRequest) -> Iterator[ChunkStore]:
     if not dsn:
         pytest.skip("GHR_TEST_DATABASE_URL is not set")
     import psycopg
+    from psycopg.conninfo import conninfo_to_dict
+
+    if not str(conninfo_to_dict(dsn).get("dbname", "")).endswith("_test"):
+        pytest.fail(
+            "GHR_TEST_DATABASE_URL must name a database ending in _test; its tables are dropped"
+        )
 
     from grounded_rag.retrieval.pg_store import PgStore
 

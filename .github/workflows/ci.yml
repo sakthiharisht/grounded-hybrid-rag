@@ -18,13 +18,13 @@ jobs:
         env:
           POSTGRES_USER: ghr
           POSTGRES_PASSWORD: ghr-ci-ephemeral   # throwaway service container, not a secret
-          POSTGRES_DB: ghr
+          POSTGRES_DB: ghr_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U ghr -d ghr"
+          --health-cmd "pg_isready -U ghr -d ghr_test"
           --health-interval 2s --health-timeout 3s --health-retries 30
     env:
-      GHR_TEST_DATABASE_URL: postgresql://ghr:ghr-ci-ephemeral@localhost:5432/ghr
+      GHR_TEST_DATABASE_URL: postgresql://ghr:ghr-ci-ephemeral@localhost:5432/ghr_test
       EMBEDDER: mock
       LLM_PROVIDER: mock
     steps:

@@ -20,9 +20,10 @@ ingest: ## Index data/corpus into SQLite (.data/ghr.sqlite) or DATABASE_URL
 test: ## Unit + contract tests (Postgres cases skip without GHR_TEST_DATABASE_URL)
 	uv run pytest
 
-test-pg: ## Run the store contract suite against Postgres + pgvector in Docker
+test-pg: ## Run the store contract suite against a ghr_test database in the compose Postgres
 	docker compose up -d --wait postgres
-	GHR_TEST_DATABASE_URL="postgresql://ghr:$(POSTGRES_PASSWORD)@127.0.0.1:$(or $(POSTGRES_PORT),5433)/ghr" uv run pytest -m postgres
+	docker compose exec -T postgres sh -c 'psql -U ghr -d ghr -tc "SELECT 1 FROM pg_database WHERE datname = '"'"'ghr_test'"'"'" | grep -q 1 || createdb -U ghr ghr_test'
+	GHR_TEST_DATABASE_URL="postgresql://ghr:$(POSTGRES_PASSWORD)@127.0.0.1:$(or $(POSTGRES_PORT),5433)/ghr_test" uv run pytest -m postgres
 
 lint: ## ruff (lint + format check) and mypy --strict
 	uv run ruff check src tests

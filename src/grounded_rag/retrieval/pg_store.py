@@ -16,7 +16,7 @@ from pgvector.psycopg import register_vector
 from psycopg_pool import ConnectionPool
 
 from grounded_rag.models import Chunk, DocumentMeta, Principal, ScoredChunk
-from grounded_rag.retrieval.store import EmbedderMismatchError, require_principal
+from grounded_rag.retrieval.store import EmbedderMismatchError, require_k, require_principal
 from grounded_rag.text import content_terms
 
 DIM = 384
@@ -162,8 +162,20 @@ class PgStore:
                     ],
                 )
 
+    def list_documents(self) -> list[tuple[str, str]]:
+        with self._pool.connection() as conn:
+            rows = conn.execute("SELECT tenant_id, doc_id FROM documents").fetchall()
+        return [(str(t), str(d)) for t, d in rows]
+
+    def delete_document(self, tenant_id: str, doc_id: str) -> None:
+        with self._pool.connection() as conn:
+            conn.execute(
+                "DELETE FROM documents WHERE tenant_id = %s AND doc_id = %s", (tenant_id, doc_id)
+            )
+
     def _search(self, sql: str, principal: Principal, params: dict[str, Any]) -> list[ScoredChunk]:
         p = require_principal(principal)
+        require_k(params["k"])
         params |= {"tenant_id": p.tenant_id, "roles": sorted(p.roles)}
         with self._pool.connection() as conn:
             rows = conn.execute(sql, params).fetchall()
@@ -178,6 +190,7 @@ class PgStore:
 
     def lexical_search(self, principal: Principal, query: str, k: int) -> list[ScoredChunk]:
         require_principal(principal)
+        require_k(k)
         terms = content_terms(query, stem=False)
         if not terms:
             return []

@@ -47,3 +47,11 @@ def test_bad_api_key_config_fails_loudly(monkeypatch: pytest.MonkeyPatch, raw: s
 def test_no_api_keys_means_empty_mapping(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("GHR_API_KEYS", raising=False)
     assert Settings().api_principals() == {}
+
+
+def test_duplicate_api_keys_are_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    entry = '{"tenant_id": "acme", "roles": ["employee"]}'
+    other = '{"tenant_id": "globex", "roles": ["employee"]}'
+    monkeypatch.setenv("GHR_API_KEYS", f'{{"{ACME_KEY}": {entry}, "{ACME_KEY}": {other}}}')
+    with pytest.raises(ValueError, match=r"GHR_API_KEYS.*duplicate"):
+        Settings().api_principals()

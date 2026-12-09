@@ -151,3 +151,34 @@ def test_vector_search_returns_embeddings_sorted_by_score(store: ChunkStore) -> 
     assert [h.chunk.doc_id for h in hits] == ["refund", "webhooks"]
     assert hits[0].score >= hits[1].score
     assert all(h.chunk.embedding is not None for h in hits)
+
+
+def test_prune_removes_documents_missing_from_the_corpus(store: ChunkStore) -> None:
+    ingest(
+        [
+            make_doc("refund", "Refunds within 30 days."),
+            make_doc("old-memo", "Refunds are instant."),
+        ],
+        store,
+        EMBEDDER,
+    )
+    report = ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=True)
+    assert report.removed == ["acme/old-memo"]
+    assert [h.chunk.doc_id for h in store.lexical_search(ACME_EMPLOYEE, "refunds", 5)] == ["refund"]
+
+
+def test_moving_a_document_to_another_tenant_removes_the_old_copy(store: ChunkStore) -> None:
+    ingest([make_doc("falcon", "Project Falcon budget is large.")], store, EMBEDDER)
+    moved = [make_doc("falcon", "Project Falcon budget is large.", tenant="globex")]
+    report = ingest(moved, store, EMBEDDER, prune=True)
+    assert report.removed == ["acme/falcon"]
+    assert store.lexical_search(ACME_EMPLOYEE, "project falcon budget", 5) == []
+
+
+@pytest.mark.parametrize("k", [0, -1])
+def test_non_positive_k_is_rejected(store: ChunkStore, k: int) -> None:
+    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)
+    with pytest.raises(ValueError, match="k"):
+        store.lexical_search(ACME_EMPLOYEE, "refunds", k)
+    with pytest.raises(ValueError, match="k"):
+        store.vector_search(ACME_EMPLOYEE, EMBEDDER.embed_query("refunds"), k)

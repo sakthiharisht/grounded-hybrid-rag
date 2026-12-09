@@ -23,6 +23,17 @@ from grounded_rag.text import content_terms, content_tokens
 
 GateReason = Literal["low_evidence", "missing_parameter", "conflict"]
 
+# Outside this range the gate either never abstains on weak evidence or always abstains.
+MIN_THRESHOLD, MAX_THRESHOLD = 0.05, 0.95
+
+
+def validate_threshold(threshold: float) -> float:
+    if not MIN_THRESHOLD <= threshold <= MAX_THRESHOLD:  # also rejects NaN
+        raise ValueError(
+            f"abstain threshold {threshold!r} must be in [{MIN_THRESHOLD}, {MAX_THRESHOLD}]"
+        )
+    return threshold
+
 
 @dataclass(frozen=True)
 class GateDecision:
@@ -76,6 +87,7 @@ def _conflict_question(conflict: Conflict) -> str:
 def evaluate_gate(
     query: str, reranked: Sequence[ScoredChunk], *, threshold: float, top_n: int = 5
 ) -> GateDecision:
+    validate_threshold(threshold)
     passing = [hit for hit in reranked[:top_n] if hit.score >= threshold]
     if not passing or not content_terms(query):
         return GateDecision(True, "low_evidence", [_low_evidence_question(query, reranked)])

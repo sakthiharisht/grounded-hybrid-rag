@@ -50,12 +50,12 @@ def _ingest(settings: Settings, args: argparse.Namespace) -> int:
     try:
         engine = build_engine(settings, store)
         corpus = Path(args.corpus or settings.corpus_dir)
-        report = ingest(load_corpus(corpus), store, engine.embedder)
+        report = ingest(load_corpus(corpus), store, engine.embedder, prune=not args.keep_missing)
     finally:
         store.close()
     print(
         f"added {len(report.added)}, updated {len(report.updated)}, "
-        f"unchanged {len(report.unchanged)}"
+        f"unchanged {len(report.unchanged)}, removed {len(report.removed)}"
     )
     return 0
 
@@ -156,6 +156,11 @@ def _parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("ingest", help="index a corpus directory (idempotent)")
     p.add_argument("--corpus", help="defaults to CORPUS_DIR (data/corpus)")
+    p.add_argument(
+        "--keep-missing",
+        action="store_true",
+        help="keep indexed documents that are no longer in the corpus (default: delete them)",
+    )
 
     p = sub.add_parser("ask", help="answer one question as a given tenant and roles")
     p.add_argument("question")

@@ -31,6 +31,12 @@ def require_principal(principal: Principal) -> Principal:
     return principal
 
 
+def require_k(k: int) -> int:
+    if k < 1:
+        raise ValueError(f"k must be at least 1, got {k}")
+    return k
+
+
 class ChunkStore(Protocol):
     def ensure_embedder(self, name: str, dim: int) -> None: ...
 
@@ -43,6 +49,10 @@ class ChunkStore(Protocol):
         chunks: Sequence[Chunk],
         embeddings: NDArray[np.float32],
     ) -> None: ...
+
+    def list_documents(self) -> list[tuple[str, str]]: ...
+
+    def delete_document(self, tenant_id: str, doc_id: str) -> None: ...
 
     def lexical_search(self, principal: Principal, query: str, k: int) -> list[ScoredChunk]: ...
 

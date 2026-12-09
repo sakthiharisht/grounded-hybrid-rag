@@ -1,5 +1,6 @@
 from datetime import date
 
+import pytest
 from support import make_chunk, scored
 
 from grounded_rag.generation.gate import evaluate_gate
@@ -96,3 +97,8 @@ def test_low_evidence_message_reveals_nothing_beyond_the_query() -> None:
     assert "Falcon Memo" not in message
     assert "falcon-memo" not in message
     assert "$120M" not in message
+
+
+def test_gate_rejects_a_threshold_that_would_disable_it() -> None:
+    with pytest.raises(ValueError, match="threshold"):
+        evaluate_gate("What is the uptime SLA?", _sla(), threshold=0.0)
