@@ -17,7 +17,12 @@ from numpy.typing import NDArray
 
 from grounded_rag.models import Chunk, DocumentMeta, Principal, ScoredChunk
 from grounded_rag.retrieval.bm25 import bm25_scores
-from grounded_rag.retrieval.store import EmbedderMismatchError, require_k, require_principal
+from grounded_rag.retrieval.store import (
+    EmbedderMismatchError,
+    require_k,
+    require_matching_chunks,
+    require_principal,
+)
 from grounded_rag.text import content_terms, content_tokens
 
 _SCHEMA = """
@@ -101,10 +106,7 @@ class SqliteStore:
         chunks: Sequence[Chunk],
         embeddings: NDArray[np.float32],
     ) -> None:
-        if len(chunks) != len(embeddings):
-            raise ValueError("one embedding per chunk is required")
-        if any(c.doc_id != meta.doc_id for c in chunks):
-            raise ValueError("every chunk must belong to the document being replaced")
+        require_matching_chunks(meta, chunks, embeddings)
         key = (meta.tenant_id, meta.doc_id)
         with self._lock, self._conn:
             self._conn.execute("DELETE FROM documents WHERE tenant_id = ? AND doc_id = ?", key)
@@ -146,10 +148,9 @@ class SqliteStore:
         params = {"tenant_id": p.tenant_id, "roles": json.dumps(sorted(p.roles))}
         with self._lock:
             rows = self._conn.execute(_AUTHORIZED_CHUNKS, params).fetchall()
-        metas: dict[str, DocumentMeta] = {}
         chunks = []
         for doc_id, chunk_id, heading_path, text, blob, meta_json in rows:
-            meta = metas.setdefault(doc_id, DocumentMeta.model_validate_json(meta_json))
+            meta = DocumentMeta.model_validate_json(meta_json)
             vector = np.frombuffer(blob, dtype=np.float32)
             chunks.append(
                 Chunk(doc_id, chunk_id, tuple(json.loads(heading_path)), text, meta, vector)

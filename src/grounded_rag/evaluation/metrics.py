@@ -51,10 +51,10 @@ def abstention_precision_recall(
     outcomes: Sequence[tuple[bool, bool]],
 ) -> tuple[float | None, float]:
     """``outcomes`` are (should_abstain, did_abstain). Precision is None if it never abstained."""
-    abstained = [should for should, did in outcomes if did]
-    should = [did for should_, did in outcomes if should_]
-    precision = sum(abstained) / len(abstained) if abstained else None
-    recall = sum(should) / len(should) if should else 0.0
+    right_to_abstain = [should for should, did in outcomes if did]
+    did_abstain = [did for should, did in outcomes if should]
+    precision = sum(right_to_abstain) / len(right_to_abstain) if right_to_abstain else None
+    recall = sum(did_abstain) / len(did_abstain) if did_abstain else 0.0
     return precision, recall
 
 

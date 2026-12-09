@@ -16,7 +16,12 @@ from pgvector.psycopg import register_vector
 from psycopg_pool import ConnectionPool
 
 from grounded_rag.models import Chunk, DocumentMeta, Principal, ScoredChunk
-from grounded_rag.retrieval.store import EmbedderMismatchError, require_k, require_principal
+from grounded_rag.retrieval.store import (
+    EmbedderMismatchError,
+    require_k,
+    require_matching_chunks,
+    require_principal,
+)
 from grounded_rag.text import content_terms
 
 DIM = 384
@@ -111,8 +116,8 @@ class PgStore:
                 (wanted,),
             )
             row = conn.execute("SELECT value FROM ghr_meta WHERE key = 'embedder'").fetchone()
-        if row is None or row[0] != wanted:
-            stored = None if row is None else row[0]
+        stored = None if row is None else row[0]
+        if stored != wanted:
             raise EmbedderMismatchError(
                 f"index was built with {stored!r}, not {wanted!r}; re-index into a new store"
             )
@@ -132,10 +137,7 @@ class PgStore:
         chunks: Sequence[Chunk],
         embeddings: NDArray[np.float32],
     ) -> None:
-        if len(chunks) != len(embeddings):
-            raise ValueError("one embedding per chunk is required")
-        if any(c.doc_id != meta.doc_id for c in chunks):
-            raise ValueError("every chunk must belong to the document being replaced")
+        require_matching_chunks(meta, chunks, embeddings)
         key = (meta.tenant_id, meta.doc_id)
         with self._pool.connection() as conn, conn.transaction():
             conn.execute("DELETE FROM documents WHERE tenant_id = %s AND doc_id = %s", key)
@@ -179,10 +181,9 @@ class PgStore:
         params |= {"tenant_id": p.tenant_id, "roles": sorted(p.roles)}
         with self._pool.connection() as conn:
             rows = conn.execute(sql, params).fetchall()
-        metas: dict[str, DocumentMeta] = {}
         hits = []
         for doc_id, chunk_id, heading_path, text, embedding, meta, score in rows:
-            doc_meta = metas.setdefault(doc_id, DocumentMeta.model_validate(meta))
+            doc_meta = DocumentMeta.model_validate(meta)
             vector = np.asarray(embedding.to_numpy(), dtype=np.float32)
             chunk = Chunk(doc_id, chunk_id, tuple(heading_path), text, doc_meta, vector)
             hits.append(ScoredChunk(chunk, float(score)))

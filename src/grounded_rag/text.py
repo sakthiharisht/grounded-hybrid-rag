@@ -82,7 +82,6 @@ def numbers(text: str) -> set[str]:
 
 def quantities(text: str) -> dict[str, set[str]]:
     """Money, percentages and durations, normalised so equal values compare equal."""
-    found: dict[str, set[str]] = {}
     money = {"$" + m.group(1).replace(",", "") for m in _MONEY_RE.finditer(text)}
     percent = {m.group(1) + "%" for m in _PERCENT_RE.finditer(text)}
     duration = set()
@@ -90,10 +89,8 @@ def quantities(text: str) -> dict[str, set[str]]:
         amount = re.sub(_RANGE, "-", m.group(1))
         qualifier = f"{m.group(2).lower()} " if m.group(2) else ""
         duration.add(f"{amount} {qualifier}{m.group(3).lower()}")
-    for kind, values in (("money", money), ("percent", percent), ("duration", duration)):
-        if values:
-            found[kind] = values
-    return found
+    found = {"money": money, "percent": percent, "duration": duration}
+    return {kind: values for kind, values in found.items() if values}
 
 
 def idf(query_terms: Sequence[str], term_sets: Sequence[Collection[str]]) -> dict[str, float]:

@@ -40,6 +40,16 @@ def require_k(k: int) -> int:
     return k
 
 
+def require_matching_chunks(
+    meta: DocumentMeta, chunks: Sequence[Chunk], embeddings: NDArray[np.float32]
+) -> None:
+    """Refuse a replacement whose chunks or embeddings do not line up with the document."""
+    if len(chunks) != len(embeddings):
+        raise ValueError("one embedding per chunk is required")
+    if any(c.doc_id != meta.doc_id for c in chunks):
+        raise ValueError("every chunk must belong to the document being replaced")
+
+
 class ChunkStore(Protocol):
     def ensure_embedder(self, name: str, dim: int) -> None: ...
 

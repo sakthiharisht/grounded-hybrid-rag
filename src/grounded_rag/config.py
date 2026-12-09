@@ -26,10 +26,15 @@ _API_KEY_RE = re.compile(r"[A-Za-z0-9_-]{32,}")
 MIN_DISTINCT_KEY_CHARS = 10
 
 
+def _key_label(key: str) -> str:
+    """A short hash that names a key in error messages without revealing it."""
+    return hashlib.sha256(key.encode()).hexdigest()[:8]
+
+
 def validate_api_key(key: str) -> None:
     """Reject keys that are short, contain other characters, or have little variety."""
     if not _API_KEY_RE.fullmatch(key) or len(set(key)) < MIN_DISTINCT_KEY_CHARS:
-        label = hashlib.sha256(key.encode()).hexdigest()[:8]
+        label = _key_label(key)
         raise ValueError(
             f"API key {label} is too weak: use 32+ characters of [A-Za-z0-9_-], for example "
             'python -c "import secrets; print(secrets.token_urlsafe(32))"'
@@ -80,19 +85,17 @@ class Settings(BaseSettings):
 
         Any malformed entry fails startup rather than silently dropping or widening access.
         """
-        if self.ghr_api_keys is None or not self.ghr_api_keys.get_secret_value().strip():
+        secret = "" if self.ghr_api_keys is None else self.ghr_api_keys.get_secret_value()
+        if not secret.strip():
             return {}
         try:
-            raw = json.loads(
-                self.ghr_api_keys.get_secret_value(), object_pairs_hook=_reject_duplicate_keys
-            )
+            raw = json.loads(secret, object_pairs_hook=_reject_duplicate_keys)
         except json.JSONDecodeError as exc:
             raise ValueError("GHR_API_KEYS must be a JSON object") from exc
         if not isinstance(raw, dict):
             raise ValueError("GHR_API_KEYS must be a JSON object")
         principals = {}
         for key, spec in raw.items():
-            label = hashlib.sha256(key.encode()).hexdigest()[:8]
             try:
                 validate_api_key(key)
             except ValueError as exc:
@@ -100,5 +103,6 @@ class Settings(BaseSettings):
             try:
                 principals[key] = Principal.model_validate(spec)
             except ValidationError as exc:
+                label = _key_label(key)
                 raise ValueError(f"GHR_API_KEYS entry {label} is invalid: {exc}") from exc
         return principals

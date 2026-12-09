@@ -146,6 +146,10 @@ class _HtmlParser(HTMLParser):
         elif text:
             self.body.append(text)
 
+    def close(self) -> None:
+        super().close()
+        self._flush()
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in ("script", "style"):
             self._skip += 1
@@ -184,7 +188,6 @@ def _load_html(path: Path, text: str) -> RawDocument:
     parser = _HtmlParser()
     parser.feed(text)
     parser.close()
-    parser._flush()
     raw: dict[str, Any] = {k: parser.meta[k] for k in _META_FIELDS if k in parser.meta}
     raw.setdefault("title", " ".join(parser.title.split()))
     if "allowed_roles" in parser.meta:

@@ -204,14 +204,14 @@ class GroundedQAEngine:
                 clarifying_questions=[UNSUPPORTED_QUESTION],
             )
         notes = list(warnings)
-        if enforce and verification.unsupported:
-            notes.append(
-                f"{len(verification.unsupported)} unsupported claim(s) removed by the verifier"
-            )
         if not enforce:
             notes.append(
                 f"baseline mode '{self.config.mode}': no abstention gate or claim enforcement; "
                 "use for evaluation only"
+            )
+        elif verification.unsupported:
+            notes.append(
+                f"{len(verification.unsupported)} unsupported claim(s) removed by the verifier"
             )
         by_citation = {hit.chunk.citation: hit for hit in context}
         cited = dict.fromkeys(c for check in checks for c in check.citations if c in by_citation)

@@ -29,6 +29,7 @@ from grounded_rag.generation.generators import make_generator
 from grounded_rag.generation.verifier import verify_answer
 from grounded_rag.ingestion.loaders import load_corpus
 from grounded_rag.ingestion.pipeline import ingest
+from grounded_rag.models import DocumentMeta
 from grounded_rag.retrieval.embedders import make_embedder
 from grounded_rag.retrieval.sqlite_store import SqliteStore
 from grounded_rag.retrieval.store import ChunkStore
@@ -108,6 +109,37 @@ def _mode_metrics(mode: str, rows: list[dict[str, Any]]) -> ModeMetrics:
     )
 
 
+def _question_row(
+    engine: GroundedQAEngine,
+    mode: Mode,
+    item: EvalItem,
+    oracle: Mapping[tuple[str, str], DocumentMeta],
+) -> dict[str, Any]:
+    start = time.perf_counter()
+    result = engine.run(item.question, item.principal)
+    latency_ms = (time.perf_counter() - start) * 1000
+    response = result.response
+    return {
+        "mode": mode,
+        "id": item.id,
+        "category": item.category,
+        "expected_status": item.expected_status,
+        "status": response.status,
+        "abstain_reason": response.abstain_reason,
+        "answer": response.answer,
+        "relevant": item.relevant_doc_ids,
+        "ranked": unique_doc_ids(result.ranked)[:K],
+        "cited": [c.doc_id for c in response.citations],
+        "acl_violations": acl_violations(result.ranked, item.principal, oracle),
+        # Re-verify the delivered answer independently of the pipeline's verdict.
+        "faithfulness": verify_answer(response.answer or "", result.ranked).faithfulness,
+        "correct": answer_correct(item, response),
+        "latency_ms": latency_ms,
+        "cost_usd": response.usage.cost_usd,
+        "tokens": response.usage.input_tokens + response.usage.output_tokens,
+    }
+
+
 def run_eval(
     settings: Settings,
     items: Sequence[EvalItem],
@@ -135,34 +167,7 @@ def run_eval(
         for mode in modes:
             config = EngineConfig(abstain_threshold=threshold, mode=mode, as_of=EVAL_AS_OF)
             engine = GroundedQAEngine(store, embedder, generator, config)
-            rows = []
-            for item in items:
-                start = time.perf_counter()
-                result = engine.run(item.question, item.principal)
-                latency_ms = (time.perf_counter() - start) * 1000
-                response = result.response
-                answer = response.answer or ""
-                rows.append(
-                    {
-                        "mode": mode,
-                        "id": item.id,
-                        "category": item.category,
-                        "expected_status": item.expected_status,
-                        "status": response.status,
-                        "abstain_reason": response.abstain_reason,
-                        "answer": response.answer,
-                        "relevant": item.relevant_doc_ids,
-                        "ranked": unique_doc_ids(result.ranked)[:K],
-                        "cited": [c.doc_id for c in response.citations],
-                        "acl_violations": acl_violations(result.ranked, item.principal, oracle),
-                        # Re-verify the delivered answer independently of the pipeline's verdict.
-                        "faithfulness": verify_answer(answer, result.ranked).faithfulness,
-                        "correct": answer_correct(item, response),
-                        "latency_ms": latency_ms,
-                        "cost_usd": response.usage.cost_usd,
-                        "tokens": response.usage.input_tokens + response.usage.output_tokens,
-                    }
-                )
+            rows = [_question_row(engine, mode, item, oracle) for item in items]
             report.modes.append(_mode_metrics(mode, rows))
             report.questions.extend(rows)
     finally:
