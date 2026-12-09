@@ -87,3 +87,38 @@ def test_anthropic_provider_defaults_to_sonnet_through_litellm() -> None:
     generator = make_generator("anthropic")
     assert getattr(generator, "model", None) == "anthropic/claude-sonnet-5-5"
     assert getattr(make_generator("openai", "gpt-x"), "model", None) == "openai/gpt-x"
+
+
+def test_mock_answers_from_the_single_best_passage() -> None:
+    record = make_chunk(
+        "api-errors",
+        "Code: BIL-4012.\nHttp status: 409.\nMessage: Seat limit exceeded.",
+        chunk_id="c3",
+        heading=("Error codes", "BIL-4012"),
+    )
+    changelog = make_chunk(
+        "changelog",
+        "- BIL-4012 is now also returned when bulk invites would exceed the seat limit.",
+        heading=("2026.01",),
+    )
+    answer = MockGenerator().generate("What does error BIL-4012 mean?", scored(record, changelog))
+    assert "Seat limit exceeded" in answer.text
+    assert "changelog" not in answer.text
+
+
+def test_mock_weights_passages_by_rank() -> None:
+    lifetimes = make_chunk(
+        "api-authentication",
+        "Access tokens are valid for 60 minutes.\n\nRefresh tokens are valid for 30 days.",
+        heading=("Token lifetimes",),
+        title="API Authentication",
+    )
+    quickstart = make_chunk(
+        "api-quickstart",
+        "Send an OAuth access token in the Authorization header as a Bearer token.",
+        heading=("Authentication",),
+        title="API Quickstart",
+    )
+    question = "How long is an OAuth access token valid?"
+    answer = MockGenerator().generate(question, scored(lifetimes, quickstart)).text
+    assert "60 minutes" in answer

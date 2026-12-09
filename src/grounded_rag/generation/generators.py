@@ -51,6 +51,8 @@ class MockGenerator:
 
     model = "mock-extractive"
 
+    RANK_DECAY = 0.85  # a reader trusts higher-ranked passages more, as LLMs do
+
     def __init__(self, max_sentences: int = 3) -> None:
         self._max_sentences = max_sentences
 
@@ -58,23 +60,30 @@ class MockGenerator:
         terms = content_terms(question)
         query_ids = identifiers(question)
         items = []
-        for hit in passages:
+        for rank, hit in enumerate(passages):
             context = " ".join((hit.chunk.meta.title, *hit.chunk.heading_path))
             for sentence in split_sentences(hit.chunk.text):
                 own = set(content_tokens(sentence))
                 scoped = own | set(content_tokens(context))
                 ids_ok = query_ids <= identifiers(f"{context} {sentence}")
-                items.append((sentence, hit.chunk.citation, own, scoped, ids_ok))
+                items.append((sentence, hit.chunk.citation, own, scoped, ids_ok, rank))
 
-        weights = idf(terms, [scoped for _, _, _, scoped, _ in items])
-        ranked = []
-        for order, (sentence, citation, own, scoped, ids_ok) in enumerate(items):
+        weights = idf(terms, [item[3] for item in items])
+        scored_items = []
+        for order, (sentence, citation, own, scoped, ids_ok, rank) in enumerate(items):
             score = weighted_coverage(terms, scoped, weights)
             score += 0.5 * weighted_coverage(terms, own, weights)
-            score *= 1.0 if ids_ok else 0.25
-            if score > 0:
-                ranked.append((-score, order, sentence, citation))
-        picked = sorted(ranked)[: self._max_sentences]
+            score *= (1.0 if ids_ok else 0.25) * self.RANK_DECAY**rank
+            scored_items.append((score, order, sentence, citation))
+
+        # Answer from the one passage holding the best sentence, as a reader would; stitching
+        # fragments from several passages lets a passing mention crowd out the real answer.
+        picked: list[tuple[float, int, str, str]] = []
+        best = max(scored_items, key=lambda i: (i[0], -i[1]), default=None)
+        if best is not None and best[0] > 0:
+            same_passage = [i for i in scored_items if i[3] == best[3] and i[0] > 0]
+            top = sorted(same_passage, key=lambda i: (-i[0], i[1]))[: self._max_sentences]
+            picked = sorted(top, key=lambda i: i[1])
 
         if picked:
             text = " ".join(f"{s.rstrip('.!?')} [{c}]." for _, _, s, c in picked)
