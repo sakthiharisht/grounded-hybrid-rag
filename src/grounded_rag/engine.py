@@ -168,7 +168,7 @@ class GroundedQAEngine:
         with stage("generation", timings, kind="LLM"):
             generation = self.generator.generate(question, context)
         with stage("verification", timings, kind="GUARDRAIL"):
-            verification = verify_answer(generation.text, context)
+            verification = verify_answer(generation.text, context, question=question)
 
         usage = Usage(
             input_tokens=generation.input_tokens,

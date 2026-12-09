@@ -11,14 +11,14 @@
       "mrr": 0.9193548387096774,
       "ndcg_at_5": 0.9424885618678419,
       "acl_leakage_rate": 0.0,
-      "faithfulness": 0.924731182795699,
+      "faithfulness": 0.956989247311828,
       "citation_accuracy": 0.9354838709677419,
       "abstention_precision": 1.0,
       "abstention_recall": 0.6,
       "answer_accuracy": 0.85,
-      "p95_latency_ms": 2101.9522200222113,
-      "cost_per_query_usd": 0.0020781000000000003,
-      "tokens_per_query": 757.15
+      "p95_latency_ms": 1818.6869450073552,
+      "cost_per_query_usd": 0.00207785,
+      "tokens_per_query": 757.125
     },
     {
       "mode": "hybrid",
@@ -26,14 +26,14 @@
       "mrr": 0.8817204301075269,
       "ndcg_at_5": 0.9124380168202821,
       "acl_leakage_rate": 0.0,
-      "faithfulness": 0.9086021505376345,
+      "faithfulness": 0.9408602150537635,
       "citation_accuracy": 0.967741935483871,
       "abstention_precision": 1.0,
       "abstention_recall": 0.6,
       "answer_accuracy": 0.85,
-      "p95_latency_ms": 2360.279505005746,
-      "cost_per_query_usd": 0.0021047,
-      "tokens_per_query": 768.85
+      "p95_latency_ms": 2277.7228150138376,
+      "cost_per_query_usd": 0.00210995,
+      "tokens_per_query": 769.375
     },
     {
       "mode": "full",
@@ -42,13 +42,13 @@
       "ndcg_at_5": 0.9880945081797244,
       "acl_leakage_rate": 0.0,
       "faithfulness": 1.0,
-      "citation_accuracy": 0.8913043478260869,
-      "abstention_precision": 0.8823529411764706,
+      "citation_accuracy": 0.8958333333333334,
+      "abstention_precision": 0.9375,
       "abstention_recall": 1.0,
-      "answer_accuracy": 0.925,
-      "p95_latency_ms": 1226.3178099892675,
-      "cost_per_query_usd": 0.00080605,
-      "tokens_per_query": 262.925
+      "answer_accuracy": 0.975,
+      "p95_latency_ms": 1411.9204450107643,
+      "cost_per_query_usd": 0.0008123,
+      "tokens_per_query": 263.55
     }
   ],
   "questions": [
@@ -59,7 +59,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409 [api-error-codes-billing:c3]. The resolution is to remove inactive seats or upgrade the plan [api-error-codes-billing:c3].",
+      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409 [api-error-codes-billing:c3]. To resolve it, remove inactive seats or upgrade the plan [api-error-codes-billing:c3].",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -73,7 +73,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1737.8231999755371,
+      "latency_ms": 1625.3127999952994,
       "cost_usd": 0.002404,
       "tokens": 866
     },
@@ -84,7 +84,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "AUTH-1003 is returned with HTTP status 401 and the message \"Access token expired.\" [api-error-codes-auth:c1] Clients should request a new access token using the refresh token. [api-error-codes-auth:c1]",
+      "answer": "Clients should request a new access token using the refresh token when AUTH-1003 occurs. [api-error-codes-auth:c1] This error returns HTTP status 401 with the message \"Access token expired.\" [api-error-codes-auth:c1]",
       "relevant": [
         "api-error-codes-auth"
       ],
@@ -98,9 +98,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1427.2801000042818,
-      "cost_usd": 0.00224,
-      "tokens": 816
+      "latency_ms": 1077.3043000081088,
+      "cost_usd": 0.00228,
+      "tokens": 820
     },
     {
       "mode": "dense",
@@ -126,7 +126,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1572.3289999878034,
+      "latency_ms": 1315.0512999854982,
       "cost_usd": 0.0025259999999999996,
       "tokens": 835
     },
@@ -137,7 +137,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422 [api-error-codes-billing:c4]. To resolve it, create the invoice in the account currency [api-error-codes-billing:c4]. The 2026.03 changelog confirms it now returns HTTP 422 instead of 400 [api-changelog-2026:c0].",
+      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422 [api-error-codes-billing:c4]. To resolve it, create the invoice in the account currency [api-error-codes-billing:c4]. The 2026.03 changelog notes that it now returns HTTP 422 instead of 400 [api-changelog-2026:c0].",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -152,7 +152,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1190.000400005374,
+      "latency_ms": 1141.8340999807697,
       "cost_usd": 0.002828,
       "tokens": 902
     },
@@ -163,7 +163,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "AUTH-1010 returns HTTP status 403 [api-error-codes-auth:c3].",
+      "answer": "AUTH-1010 returns HTTP status 403. [api-error-codes-auth:c3]",
       "relevant": [
         "api-error-codes-auth"
       ],
@@ -177,7 +177,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 768.2102000107989,
+      "latency_ms": 672.6237999973819,
       "cost_usd": 0.0019399999999999999,
       "tokens": 834
     },
@@ -201,9 +201,9 @@
         "api-error-codes-ingest"
       ],
       "acl_violations": 0,
-      "faithfulness": 0.5,
+      "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 965.5465999967419,
+      "latency_ms": 974.7105999849737,
       "cost_usd": 0.002022,
       "tokens": 723
     },
@@ -214,7 +214,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4030 indicates the message \"Coupon expired,\" and it returns HTTP status 410 [api-error-codes-billing:c5]. The suggested resolution is to apply a current coupon or remove it [api-error-codes-billing:c5]. It was introduced as a new error returned for expired coupons in the 2026.03 changelog [api-changelog-2026:c0].",
+      "answer": "BIL-4030 indicates \"Coupon expired.\" [api-error-codes-billing:c5] It returns HTTP status 410, and the resolution is to apply a current coupon or remove it. [api-error-codes-billing:c5] The changelog also lists it as a new error returned for expired coupons. [api-changelog-2026:c0]",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -229,9 +229,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1255.987799988361,
-      "cost_usd": 0.002818,
-      "tokens": 909
+      "latency_ms": 1217.4048000015318,
+      "cost_usd": 0.0026880000000000003,
+      "tokens": 896
     },
     {
       "mode": "dense",
@@ -254,7 +254,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1098.5500999959186,
+      "latency_ms": 1091.7667000030633,
       "cost_usd": 0.0023420000000000003,
       "tokens": 823
     },
@@ -280,7 +280,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 703.3490000176243,
+      "latency_ms": 724.5418000093196,
       "cost_usd": 0.001604,
       "tokens": 690
     },
@@ -307,7 +307,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 829.7772000078112,
+      "latency_ms": 856.7576000059489,
       "cost_usd": 0.001776,
       "tokens": 708
     },
@@ -335,7 +335,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 857.4785999953747,
+      "latency_ms": 780.754799983697,
       "cost_usd": 0.0016979999999999999,
       "tokens": 697
     },
@@ -346,7 +346,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "No. Support cannot reset passwords for workspaces that enforce SSO. [sop-password-reset:c0] Customers should instead be directed to their identity provider administrator. [sop-password-reset:c0]",
+      "answer": "No. Support cannot reset passwords for workspaces that enforce SSO. [sop-password-reset:c0] Instead, the customer should be directed to their identity provider administrator. [sop-password-reset:c0]",
       "relevant": [
         "sop-password-reset"
       ],
@@ -362,9 +362,9 @@
       "acl_violations": 0,
       "faithfulness": 0.6666666666666666,
       "correct": true,
-      "latency_ms": 937.2281999967527,
-      "cost_usd": 0.00216,
-      "tokens": 800
+      "latency_ms": 1018.6788999999408,
+      "cost_usd": 0.00218,
+      "tokens": 802
     },
     {
       "mode": "dense",
@@ -373,7 +373,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Refunds above $500 need approval from Finance, so a refund of $800 requires Finance approval. [sop-refund-processing:c0]",
+      "answer": "A refund of $800 is above $500, so it needs approval from Finance. [sop-refund-processing:c0]",
       "relevant": [
         "sop-refund-processing"
       ],
@@ -386,11 +386,11 @@
         "sop-refund-processing"
       ],
       "acl_violations": 0,
-      "faithfulness": 0.0,
+      "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1080.6519000034314,
-      "cost_usd": 0.001702,
-      "tokens": 663
+      "latency_ms": 1086.1192000156734,
+      "cost_usd": 0.0016120000000000002,
+      "tokens": 654
     },
     {
       "mode": "dense",
@@ -414,7 +414,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 712.5078999961261,
+      "latency_ms": 985.5343000090215,
       "cost_usd": 0.001596,
       "tokens": 654
     },
@@ -425,7 +425,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customer data at rest is encrypted with AES-256 [encryption-standards:c0]. Encryption keys are stored in a managed KMS and rotated every 90 days [encryption-standards:c0].",
+      "answer": "Customer data at rest is encrypted with AES-256. [encryption-standards:c0] The encryption keys are stored in a managed KMS and rotated every 90 days. [encryption-standards:c0]",
       "relevant": [
         "encryption-standards"
       ],
@@ -440,7 +440,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 890.6658999912906,
+      "latency_ms": 879.6070000098553,
       "cost_usd": 0.001902,
       "tokens": 679
     },
@@ -466,7 +466,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 750.3519000019878,
+      "latency_ms": 843.2927000103518,
       "cost_usd": 0.001678,
       "tokens": 699
     },
@@ -492,7 +492,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 755.1556999969762,
+      "latency_ms": 757.2802999929991,
       "cost_usd": 0.0016279999999999999,
       "tokens": 674
     },
@@ -517,7 +517,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1169.347100018058,
+      "latency_ms": 1163.0887000064831,
       "cost_usd": 0.0019399999999999999,
       "tokens": 686
     },
@@ -528,7 +528,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Accounts enter a 30-day grace period before permanent deletion, and the customer can cancel the deletion during that time. [sop-account-deletion-v2:c1]",
+      "answer": "Accounts enter a 30-day grace period before permanent deletion, and the customer can cancel the deletion during that time [sop-account-deletion-v2:c1].",
       "relevant": [
         "sop-account-deletion-v2"
       ],
@@ -544,9 +544,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 864.6182999946177,
-      "cost_usd": 0.00182,
-      "tokens": 686
+      "latency_ms": 908.651200006716,
+      "cost_usd": 0.00181,
+      "tokens": 685
     },
     {
       "mode": "dense",
@@ -569,7 +569,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 678.8722999917809,
+      "latency_ms": 677.1933999843895,
       "cost_usd": 0.001744,
       "tokens": 692
     },
@@ -580,7 +580,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The base URL of the API is https://api.acme.example/v2 [api-v2-quickstart:c0]. Version 2 is the current API version [api-versioning-policy:c0].",
+      "answer": "The base URL of the API is https://api.acme.example/v2. [api-v2-quickstart:c0] This matches the versioning policy, which names Version 2 as the current API version. [api-versioning-policy:c0]",
       "relevant": [
         "api-v2-quickstart"
       ],
@@ -598,9 +598,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 938.2282999868039,
-      "cost_usd": 0.001798,
-      "tokens": 659
+      "latency_ms": 1075.4954000003636,
+      "cost_usd": 0.001918,
+      "tokens": 671
     },
     {
       "mode": "dense",
@@ -609,7 +609,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customers who pay annually receive a 15% discount on the list price [pricing-2026:c1]. The discount is shown as a separate line on the invoice [pricing-2026:c1].",
+      "answer": "Customers who pay annually receive a 15% discount on the list price [pricing-2026:c1]. The discount appears as a separate line on the invoice [pricing-2026:c1].",
       "relevant": [
         "pricing-2026"
       ],
@@ -624,9 +624,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 873.6962999973912,
-      "cost_usd": 0.002192,
-      "tokens": 852
+      "latency_ms": 852.4578000069596,
+      "cost_usd": 0.002182,
+      "tokens": 851
     },
     {
       "mode": "dense",
@@ -652,7 +652,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 860.609099996509,
+      "latency_ms": 822.1325000049546,
       "cost_usd": 0.002064,
       "tokens": 860
     },
@@ -676,7 +676,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 647.0669999835081,
+      "latency_ms": 740.8413999946788,
       "cost_usd": 0.001664,
       "tokens": 760
     },
@@ -701,7 +701,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 647.0575000275858,
+      "latency_ms": 696.7354000080377,
       "cost_usd": 0.0016719999999999999,
       "tokens": 712
     },
@@ -724,7 +724,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 809.990799985826,
+      "latency_ms": 701.3569999835454,
       "cost_usd": 0.00146,
       "tokens": 658
     },
@@ -747,7 +747,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 601.3978000264615,
+      "latency_ms": 595.0749999901745,
       "cost_usd": 0.001448,
       "tokens": 652
     },
@@ -769,7 +769,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 930.960200028494,
+      "latency_ms": 908.5347999935038,
       "cost_usd": 0.001404,
       "tokens": 630
     },
@@ -795,7 +795,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 833.2986999885179,
+      "latency_ms": 814.8074999917299,
       "cost_usd": 0.001524,
       "tokens": 626
     },
@@ -806,7 +806,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The 2026 pricing lists the Pro plan at $49 per user per month [pricing-2026:c0]. Effective October 1, 2026, the Pro plan costs $59 per user per month for new customers [memo-pro-price-increase:c0]. Existing Pro customers keep their current price until their next renewal [memo-pro-price-increase:c0].",
+      "answer": "The 2026 pricing lists Pro at $49 per user per month [pricing-2026:c0]. Per a Sales Ops memo, from October 1, 2026 the Pro plan costs $59 per user per month for new customers [memo-pro-price-increase:c0]. Existing Pro customers keep their current price until their next renewal [memo-pro-price-increase:c0].",
       "relevant": [
         "pricing-2026",
         "memo-pro-price-increase"
@@ -825,9 +825,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 2618.700599996373,
-      "cost_usd": 0.00494,
-      "tokens": 1162
+      "latency_ms": 2505.207200010773,
+      "cost_usd": 0.00528,
+      "tokens": 1196
     },
     {
       "mode": "dense",
@@ -836,7 +836,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Under the Uptime SLA, Enterprise customers receive a service credit of 10% of the monthly fee when monthly uptime falls below the commitment [sla-uptime:c1]. For Enterprise contracts signed after August 1, 2026, the credit is 15% of the monthly fee [memo-sla-credit-update:c0]. The Legal memo also notes that the public SLA page has not been updated yet [memo-sla-credit-update:c0].",
+      "answer": "Enterprise customers receive a service credit of 10% of the monthly fee when monthly uptime falls below the commitment [sla-uptime:c1]. For Enterprise contracts signed after August 1, 2026, the credit is 15% of the monthly fee [memo-sla-credit-update:c0]. The memo says the public SLA page has not been updated yet [memo-sla-credit-update:c0].",
       "relevant": [
         "sla-uptime",
         "memo-sla-credit-update"
@@ -854,9 +854,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 2546.8414000060875,
-      "cost_usd": 0.004860000000000001,
-      "tokens": 1106
+      "latency_ms": 1782.5543000071775,
+      "cost_usd": 0.00356,
+      "tokens": 976
     },
     {
       "mode": "dense",
@@ -865,7 +865,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The meal allowance when travelling for work is $60 per day under the finance memo effective 2026-07-01 [memo-travel-meal-allowance:c0]. Before that date, the Travel and Expense Policy set it at $75 per day [expense-policy:c0].",
+      "answer": "The most recent active guidance, a finance memo effective 2026-07-01, sets the meal allowance for work travel at $60 per day [memo-travel-meal-allowance:c0]. The Travel and Expense Policy, effective 2026-01-01, lists $75 per day [expense-policy:c0]. The passages do not say that the memo formally replaces the policy, but its later effective date suggests $60 applies from 2026-07-01 [memo-travel-meal-allowance:c0].",
       "relevant": [
         "expense-policy",
         "memo-travel-meal-allowance"
@@ -881,11 +881,11 @@
         "expense-policy"
       ],
       "acl_violations": 0,
-      "faithfulness": 0.5,
+      "faithfulness": 0.0,
       "correct": false,
-      "latency_ms": 2078.5370000230614,
-      "cost_usd": 0.003582,
-      "tokens": 867
+      "latency_ms": 2841.974399983883,
+      "cost_usd": 0.004622,
+      "tokens": 971
     },
     {
       "mode": "dense",
@@ -894,7 +894,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The commitment depends on the plan: Pro commits to 99.9% monthly uptime, and Enterprise commits to 99.95% monthly uptime. [sla-uptime:c0] The Starter plan has no uptime commitment. [sla-uptime:c0]",
+      "answer": "The commitment depends on the plan: Pro commits to 99.9% monthly uptime and Enterprise commits to 99.95% monthly uptime [sla-uptime:c0]. The Starter plan has no uptime commitment [sla-uptime:c0].",
       "relevant": [
         "sla-uptime"
       ],
@@ -909,9 +909,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1152.1807999815792,
-      "cost_usd": 0.002338,
-      "tokens": 813
+      "latency_ms": 1048.991699994076,
+      "cost_usd": 0.0023179999999999997,
+      "tokens": 811
     },
     {
       "mode": "dense",
@@ -920,7 +920,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The limit depends on the plan: Starter workspaces may send 60 requests per minute, Pro workspaces 600, and Enterprise workspaces 3,000 [api-rate-limits:c0]. Short bursts of up to twice the limit are also allowed for 10 seconds [api-rate-limits:c1].",
+      "answer": "The limit depends on the plan: Starter workspaces may send 60 requests per minute, Pro workspaces 600, and Enterprise workspaces 3,000 [api-rate-limits:c0]. Short bursts of up to twice the limit are allowed for 10 seconds [api-rate-limits:c1].",
       "relevant": [
         "api-rate-limits"
       ],
@@ -937,9 +937,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1056.8152000196278,
-      "cost_usd": 0.002496,
-      "tokens": 828
+      "latency_ms": 1112.1966000064276,
+      "cost_usd": 0.0024860000000000004,
+      "tokens": 827
     },
     {
       "mode": "dense",
@@ -962,7 +962,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 886.842500010971,
+      "latency_ms": 941.9747999927495,
       "cost_usd": 0.001846,
       "tokens": 691
     },
@@ -985,7 +985,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 644.0677999926265,
+      "latency_ms": 1136.1741999862716,
       "cost_usd": 0.001358,
       "tokens": 607
     },
@@ -1009,7 +1009,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 606.8280999897979,
+      "latency_ms": 615.3439999907278,
       "cost_usd": 0.001446,
       "tokens": 651
     },
@@ -1032,7 +1032,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 670.5832000006922,
+      "latency_ms": 674.7831999964546,
       "cost_usd": 0.001442,
       "tokens": 649
     },
@@ -1056,7 +1056,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 627.9639000131283,
+      "latency_ms": 630.4151999938767,
       "cost_usd": 0.001456,
       "tokens": 656
     },
@@ -1078,7 +1078,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 688.6156999971718,
+      "latency_ms": 661.829199991189,
       "cost_usd": 0.001766,
       "tokens": 811
     },
@@ -1089,7 +1089,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409 [api-error-codes-billing:c3]. To resolve it, remove inactive seats or upgrade the plan [api-error-codes-billing:c3].",
+      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409. [api-error-codes-billing:c3] The resolution is to remove inactive seats or upgrade the plan. [api-error-codes-billing:c3]",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -1103,7 +1103,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1012.9171999869868,
+      "latency_ms": 949.4984999764711,
       "cost_usd": 0.002392,
       "tokens": 860
     },
@@ -1128,7 +1128,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 742.8054999909364,
+      "latency_ms": 713.0570999870542,
       "cost_usd": 0.0019119999999999999,
       "tokens": 828
     },
@@ -1139,7 +1139,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The maximum request size for ING-2004 (Payload too large, HTTP 413) is 10 MB, and larger batches should be split [api-error-codes-ingest:c0]. The changelog confirms that this limit was raised from 5 MB to 10 MB [api-changelog-2026:c1].",
+      "answer": "The maximum request size for ING-2004 (Payload too large, HTTP 413) is 10 MB, and larger batches should be split [api-error-codes-ingest:c0]. The changelog confirms the limit was raised from 5 MB to 10 MB [api-changelog-2026:c1].",
       "relevant": [
         "api-error-codes-ingest"
       ],
@@ -1155,9 +1155,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1059.280999994371,
-      "cost_usd": 0.002426,
-      "tokens": 817
+      "latency_ms": 1131.92899999558,
+      "cost_usd": 0.002416,
+      "tokens": 816
     },
     {
       "mode": "hybrid",
@@ -1166,7 +1166,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422. [api-error-codes-billing:c4] The resolution is to create the invoice in the account currency. [api-error-codes-billing:c4]",
+      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422 [api-error-codes-billing:c4]. To resolve it, create the invoice in the account currency [api-error-codes-billing:c4]. The 2026.03 changelog confirms it now returns HTTP 422 instead of 400 [api-changelog-2026:c0].",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -1175,14 +1175,15 @@
         "api-changelog-2026"
       ],
       "cited": [
-        "api-error-codes-billing"
+        "api-error-codes-billing",
+        "api-changelog-2026"
       ],
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1113.216800004011,
-      "cost_usd": 0.002388,
-      "tokens": 858
+      "latency_ms": 1384.7267999954056,
+      "cost_usd": 0.002828,
+      "tokens": 902
     },
     {
       "mode": "hybrid",
@@ -1191,7 +1192,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "AUTH-1010 returns HTTP status 403 [api-error-codes-auth:c3].",
+      "answer": "AUTH-1010 returns HTTP status 403. [api-error-codes-auth:c3]",
       "relevant": [
         "api-error-codes-auth"
       ],
@@ -1205,7 +1206,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 727.6113999832887,
+      "latency_ms": 764.4892999960575,
       "cost_usd": 0.0019399999999999999,
       "tokens": 834
     },
@@ -1216,7 +1217,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "After receiving ING-2040 (rate limit exceeded, HTTP 429), the client should wait for the number of seconds given in the Retry-After header, then retry. [api-error-codes-ingest:c2]",
+      "answer": "Wait for the number of seconds given in the Retry-After header, then retry the request [api-error-codes-ingest:c2]. ING-2040 is a rate limit exceeded error (HTTP 429) [api-error-codes-ingest:c2].",
       "relevant": [
         "api-error-codes-ingest"
       ],
@@ -1231,9 +1232,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 997.8111000091303,
-      "cost_usd": 0.002154,
-      "tokens": 797
+      "latency_ms": 986.5285000123549,
+      "cost_usd": 0.002284,
+      "tokens": 810
     },
     {
       "mode": "hybrid",
@@ -1242,7 +1243,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4030 indicates the message \"Coupon expired,\" and it returns HTTP status 410. [api-error-codes-billing:c5] The suggested resolution is to apply a current coupon or remove it. [api-error-codes-billing:c5] The changelog also lists BIL-4030 as a new error returned for expired coupons. [api-changelog-2026:c0]",
+      "answer": "BIL-4030 indicates \"Coupon expired\" and is returned with HTTP status 410. [api-error-codes-billing:c5] The suggested resolution is to apply a current coupon or remove it. [api-error-codes-billing:c5]",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -1251,15 +1252,14 @@
         "api-error-codes-billing"
       ],
       "cited": [
-        "api-error-codes-billing",
-        "api-changelog-2026"
+        "api-error-codes-billing"
       ],
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1374.1542999923695,
-      "cost_usd": 0.002784,
-      "tokens": 900
+      "latency_ms": 1008.1666000187397,
+      "cost_usd": 0.002374,
+      "tokens": 859
     },
     {
       "mode": "hybrid",
@@ -1268,7 +1268,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "AUTH-1007 is an error code returned with HTTP status 403 and the message \"MFA required for this operation.\" [api-error-codes-auth:c2] The resolution is to complete MFA and retry with the elevated token. [api-error-codes-auth:c2]",
+      "answer": "AUTH-1007 is an error code with HTTP status 403 and the message \"MFA required for this operation.\" [api-error-codes-auth:c2] The resolution is to complete MFA and retry with the elevated token. [api-error-codes-auth:c2]",
       "relevant": [
         "api-error-codes-auth"
       ],
@@ -1282,9 +1282,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1092.8423999866936,
-      "cost_usd": 0.002454,
-      "tokens": 879
+      "latency_ms": 1002.9661000007764,
+      "cost_usd": 0.002434,
+      "tokens": 877
     },
     {
       "mode": "hybrid",
@@ -1308,7 +1308,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 637.9029999952763,
+      "latency_ms": 611.8602000060491,
       "cost_usd": 0.00171,
       "tokens": 743
     },
@@ -1334,7 +1334,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 777.31429997948,
+      "latency_ms": 680.4410000040662,
       "cost_usd": 0.0018179999999999997,
       "tokens": 725
     },
@@ -1361,7 +1361,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 783.1854000105523,
+      "latency_ms": 711.5494000026956,
       "cost_usd": 0.0016640000000000001,
       "tokens": 680
     },
@@ -1372,7 +1372,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "No, support cannot reset passwords for workspaces that enforce SSO. [sop-password-reset:c0] Customers should be directed to their identity provider administrator. [sop-password-reset:c0]",
+      "answer": "No, support cannot reset passwords for workspaces that enforce SSO. [sop-password-reset:c0] The customer should be directed to their identity provider administrator. [sop-password-reset:c0]",
       "relevant": [
         "sop-password-reset"
       ],
@@ -1388,7 +1388,7 @@
       "acl_violations": 0,
       "faithfulness": 0.5,
       "correct": true,
-      "latency_ms": 965.3498000116087,
+      "latency_ms": 875.9541000181343,
       "cost_usd": 0.00213,
       "tokens": 797
     },
@@ -1399,7 +1399,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Refunds above $500 need approval from Finance, so an $800 refund requires Finance approval. [sop-refund-processing:c0]",
+      "answer": "Finance has to approve it, because refunds above $500 need Finance approval [sop-refund-processing:c0]. A support lead can approve only refunds up to $500 [sop-refund-processing:c0].",
       "relevant": [
         "sop-refund-processing"
       ],
@@ -1411,11 +1411,11 @@
         "sop-refund-processing"
       ],
       "acl_violations": 0,
-      "faithfulness": 0.0,
+      "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 837.6300999952946,
-      "cost_usd": 0.0016779999999999998,
-      "tokens": 655
+      "latency_ms": 985.204500000691,
+      "cost_usd": 0.001898,
+      "tokens": 677
     },
     {
       "mode": "hybrid",
@@ -1439,7 +1439,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 786.0285000060685,
+      "latency_ms": 754.7421000199392,
       "cost_usd": 0.00161,
       "tokens": 661
     },
@@ -1450,7 +1450,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customer data at rest is encrypted with AES-256. [encryption-standards:c0] Encryption keys are stored in a managed KMS and rotated every 90 days. [encryption-standards:c0]",
+      "answer": "Customer data at rest is encrypted with AES-256 [encryption-standards:c0]. The encryption keys are stored in a managed KMS and rotated every 90 days [encryption-standards:c0].",
       "relevant": [
         "encryption-standards"
       ],
@@ -1465,7 +1465,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 902.6890000095591,
+      "latency_ms": 877.76770000346,
       "cost_usd": 0.001864,
       "tokens": 660
     },
@@ -1490,7 +1490,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 756.751200009603,
+      "latency_ms": 731.2453000049572,
       "cost_usd": 0.00152,
       "tokens": 620
     },
@@ -1516,7 +1516,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 717.7863000251818,
+      "latency_ms": 840.9245000220835,
       "cost_usd": 0.0017259999999999999,
       "tokens": 723
     },
@@ -1527,7 +1527,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customers on an annual plan may request a full refund within 30 days of the invoice date [refund-policy-v3:c0]. After 30 days, annual fees are non-refundable [refund-policy-v3:c0].",
+      "answer": "Customers on an annual plan have 30 days from the invoice date to request a full refund [refund-policy-v3:c0]. After 30 days, annual fees are non-refundable [refund-policy-v3:c0].",
       "relevant": [
         "refund-policy-v3"
       ],
@@ -1541,7 +1541,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 979.5751000056043,
+      "latency_ms": 896.1138000013307,
       "cost_usd": 0.0019420000000000001,
       "tokens": 687
     },
@@ -1552,7 +1552,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Accounts enter a 30-day grace period before permanent deletion. [sop-account-deletion-v2:c1] The customer can cancel the deletion during that grace period. [sop-account-deletion-v2:c1]",
+      "answer": "Accounts enter a 30-day grace period before permanent deletion. [sop-account-deletion-v2:c1] The customer can cancel the deletion during that period. [sop-account-deletion-v2:c1]",
       "relevant": [
         "sop-account-deletion-v2"
       ],
@@ -1567,9 +1567,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1103.100500011351,
-      "cost_usd": 0.00201,
-      "tokens": 713
+      "latency_ms": 1244.9850999983028,
+      "cost_usd": 0.00199,
+      "tokens": 711
     },
     {
       "mode": "hybrid",
@@ -1592,7 +1592,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 790.802999981679,
+      "latency_ms": 840.8025999960955,
       "cost_usd": 0.0018379999999999998,
       "tokens": 735
     },
@@ -1619,7 +1619,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 708.2126999739558,
+      "latency_ms": 773.6908000078984,
       "cost_usd": 0.001484,
       "tokens": 598
     },
@@ -1630,7 +1630,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customers who pay annually receive a 15% discount on the list price [pricing-2026:c1]. The discount is shown as a separate line on the invoice [pricing-2026:c1].",
+      "answer": "Customers who pay annually receive a 15% discount on the list price. [pricing-2026:c1] The discount is shown as a separate line on the invoice. [pricing-2026:c1]",
       "relevant": [
         "pricing-2026"
       ],
@@ -1647,9 +1647,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 830.48519998556,
-      "cost_usd": 0.002128,
-      "tokens": 820
+      "latency_ms": 923.5441999917384,
+      "cost_usd": 0.002138,
+      "tokens": 821
     },
     {
       "mode": "hybrid",
@@ -1675,7 +1675,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 796.1924000119325,
+      "latency_ms": 824.496299988823,
       "cost_usd": 0.002016,
       "tokens": 856
     },
@@ -1699,7 +1699,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 921.5744999819435,
+      "latency_ms": 897.4907000083476,
       "cost_usd": 0.001846,
       "tokens": 851
     },
@@ -1725,7 +1725,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 756.1265999975149,
+      "latency_ms": 810.55429999833,
       "cost_usd": 0.00179,
       "tokens": 771
     },
@@ -1748,7 +1748,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 1401.4099999913014,
+      "latency_ms": 922.3051999870222,
       "cost_usd": 0.001838,
       "tokens": 847
     },
@@ -1770,7 +1770,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 714.5177000202239,
+      "latency_ms": 642.790599988075,
       "cost_usd": 0.001498,
       "tokens": 677
     },
@@ -1792,7 +1792,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 575.902100012172,
+      "latency_ms": 563.3230999810621,
       "cost_usd": 0.001404,
       "tokens": 630
     },
@@ -1818,7 +1818,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1231.6577000019606,
+      "latency_ms": 949.0643000171985,
       "cost_usd": 0.001524,
       "tokens": 626
     },
@@ -1829,7 +1829,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The Pro plan costs $49 per user per month under the 2026 pricing [pricing-2026:c0]. Effective October 1, 2026, new customers will pay $59 per user per month [memo-pro-price-increase:c0]. Existing Pro customers keep their current price until their next renewal [memo-pro-price-increase:c0].",
+      "answer": "The Pro plan costs $49 per user per month under the 2026 pricing document [pricing-2026:c0]. Effective October 1, 2026, the Pro plan costs $59 per user per month for new customers [memo-pro-price-increase:c0]. Existing Pro customers keep their current price until their next renewal [memo-pro-price-increase:c0].",
       "relevant": [
         "pricing-2026",
         "memo-pro-price-increase"
@@ -1848,9 +1848,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 2511.363800003892,
-      "cost_usd": 0.0041259999999999995,
-      "tokens": 1067
+      "latency_ms": 3305.1462000003085,
+      "cost_usd": 0.004406,
+      "tokens": 1095
     },
     {
       "mode": "hybrid",
@@ -1859,7 +1859,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Enterprise customers with contracts signed after August 1, 2026 receive a service credit of 15% of the monthly fee when monthly uptime falls below the commitment [memo-sla-credit-update:c0]. The published Uptime SLA lists a credit of 10% of the monthly fee [sla-uptime:c1], but the memo notes that the public SLA page has not been updated yet [memo-sla-credit-update:c0]. The passages do not say which rate applies to contracts signed on or before August 1, 2026, though the SLA page's 10% is the only rate stated for them [sla-uptime:c1].",
+      "answer": "Enterprise contracts signed after August 1, 2026 receive a service credit of 15% of the monthly fee when monthly uptime falls below the commitment [memo-sla-credit-update:c0]. The published Uptime SLA lists a credit of 10% of the monthly fee, and Legal notes that the public SLA page has not yet been updated [sla-uptime:c1][memo-sla-credit-update:c0]. The passages do not say what applies to contracts signed on or before August 1, 2026, beyond the 10% published figure [sla-uptime:c1].",
       "relevant": [
         "sla-uptime",
         "memo-sla-credit-update"
@@ -1877,9 +1877,9 @@
       "acl_violations": 0,
       "faithfulness": 0.6666666666666666,
       "correct": false,
-      "latency_ms": 2352.3277000058442,
-      "cost_usd": 0.004514,
-      "tokens": 1049
+      "latency_ms": 2234.686400013743,
+      "cost_usd": 0.004194,
+      "tokens": 1017
     },
     {
       "mode": "hybrid",
@@ -1888,7 +1888,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The meal allowance when travelling for work is $60 per day under the finance memo effective 2026-07-01 [memo-travel-meal-allowance:c0]. The Travel and Expense Policy, effective 2026-01-01, lists $75 per day [expense-policy:c0].",
+      "answer": "The most recent active guidance, the finance memo effective 2026-07-01, sets the travel meal allowance at $60 per day [memo-travel-meal-allowance:c0]. The Travel and Expense Policy, effective 2026-01-01, lists $75 per day, so the memo's lower figure appears to override it from July 1 [expense-policy:c0].",
       "relevant": [
         "expense-policy",
         "memo-travel-meal-allowance"
@@ -1905,9 +1905,9 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": false,
-      "latency_ms": 2694.8252000147477,
-      "cost_usd": 0.00418,
-      "tokens": 906
+      "latency_ms": 3095.414700015681,
+      "cost_usd": 0.0046700000000000005,
+      "tokens": 955
     },
     {
       "mode": "hybrid",
@@ -1931,9 +1931,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1632.7940999763086,
-      "cost_usd": 0.0029579999999999997,
-      "tokens": 875
+      "latency_ms": 1597.7592999988701,
+      "cost_usd": 0.002988,
+      "tokens": 878
     },
     {
       "mode": "hybrid",
@@ -1942,7 +1942,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The limit depends on the plan: Starter workspaces may send 60 requests per minute, Pro workspaces 600, and Enterprise workspaces 3,000 [api-rate-limits:c0]. Short bursts of up to twice the limit are allowed for 10 seconds [api-rate-limits:c1].",
+      "answer": "Allowed requests per minute depend on the plan: Starter workspaces get 60, Pro workspaces 600, and Enterprise workspaces 3,000 [api-rate-limits:c0]. Short bursts of up to twice the limit are allowed for 10 seconds [api-rate-limits:c1].",
       "relevant": [
         "api-rate-limits"
       ],
@@ -1958,9 +1958,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1792.0191000157502,
-      "cost_usd": 0.003456,
-      "tokens": 868
+      "latency_ms": 1471.519199985778,
+      "cost_usd": 0.002856,
+      "tokens": 808
     },
     {
       "mode": "hybrid",
@@ -1969,7 +1969,7 @@
       "expected_status": "ABSTAINED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "First response to a P1 incident is within 1 hour for Enterprise, 4 business hours for Pro, and 2 business days for Starter. [support-response-sla:c0]",
+      "answer": "First response to a P1 incident is within 1 hour for Enterprise, 4 business hours for Pro, and 2 business days for Starter [support-response-sla:c0].",
       "relevant": [
         "support-response-sla"
       ],
@@ -1983,9 +1983,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 848.371700005373,
-      "cost_usd": 0.001846,
-      "tokens": 691
+      "latency_ms": 773.0095000006258,
+      "cost_usd": 0.001836,
+      "tokens": 690
     },
     {
       "mode": "hybrid",
@@ -2006,7 +2006,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 1104.3799000035506,
+      "latency_ms": 983.1935999973211,
       "cost_usd": 0.00133,
       "tokens": 593
     },
@@ -2030,7 +2030,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 697.9450999933761,
+      "latency_ms": 715.8675999962725,
       "cost_usd": 0.001466,
       "tokens": 661
     },
@@ -2053,7 +2053,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 571.5997999941465,
+      "latency_ms": 588.8424000004306,
       "cost_usd": 0.0015,
       "tokens": 678
     },
@@ -2077,7 +2077,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 687.8399999986868,
+      "latency_ms": 673.7408000044525,
       "cost_usd": 0.001588,
       "tokens": 722
     },
@@ -2100,7 +2100,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 681.3027999887709,
+      "latency_ms": 666.2964000133798,
       "cost_usd": 0.001736,
       "tokens": 796
     },
@@ -2111,7 +2111,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409. [api-error-codes-billing:c3] It is also now returned when bulk invites would exceed the seat limit. [api-changelog-2026:c1] The listed resolution is to remove inactive seats or upgrade the plan. [api-error-codes-billing:c3]",
+      "answer": "BIL-4012 means \"Seat limit exceeded\" and is returned with HTTP status 409 [api-error-codes-billing:c3]. It is also now returned when bulk invites would exceed the seat limit [api-changelog-2026:c1]. The resolution is to remove inactive seats or upgrade the plan [api-error-codes-billing:c3].",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -2126,9 +2126,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1531.281300005503,
-      "cost_usd": 0.002154,
-      "tokens": 593
+      "latency_ms": 1386.9018999976106,
+      "cost_usd": 0.002134,
+      "tokens": 591
     },
     {
       "mode": "full",
@@ -2153,7 +2153,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1210.267099988414,
+      "latency_ms": 1162.380399997346,
       "cost_usd": 0.00186,
       "tokens": 562
     },
@@ -2164,7 +2164,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "The maximum request size for ING-2004 (Payload too large, HTTP 413) is 10 MB, and larger batches should be split. [api-error-codes-ingest:c0] The changelog confirms the limit was raised from 5 MB to 10 MB. [api-changelog-2026:c1]",
+      "answer": "The maximum request size for ING-2004 (payload too large, HTTP 413) is 10 MB, and larger batches should be split. [api-error-codes-ingest:c0] The limit was raised from 5 MB to 10 MB. [api-changelog-2026:c1]",
       "relevant": [
         "api-error-codes-ingest"
       ],
@@ -2180,9 +2180,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1094.126200012397,
-      "cost_usd": 0.001886,
-      "tokens": 547
+      "latency_ms": 967.047400015872,
+      "cost_usd": 0.001806,
+      "tokens": 539
     },
     {
       "mode": "full",
@@ -2191,7 +2191,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account. [api-error-codes-billing:c4] It returns HTTP 422, and the resolution is to create the invoice in the account currency. [api-error-codes-billing:c4] The changelog notes that it now returns HTTP 422 instead of 400. [api-changelog-2026:c0]",
+      "answer": "BIL-4021 means there is a currency mismatch between the invoice and the account, and it returns HTTP 422 [api-error-codes-billing:c4]. To resolve it, create the invoice in the account currency [api-error-codes-billing:c4]. The 2026.03 changelog notes that it now returns HTTP 422 instead of 400 [api-changelog-2026:c0].",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -2206,9 +2206,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1738.4111999999732,
-      "cost_usd": 0.002118,
-      "tokens": 575
+      "latency_ms": 1500.6037999992259,
+      "cost_usd": 0.002188,
+      "tokens": 582
     },
     {
       "mode": "full",
@@ -2231,7 +2231,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 752.3976000084076,
+      "latency_ms": 772.9437999951188,
       "cost_usd": 0.0012799999999999999,
       "tokens": 504
     },
@@ -2242,7 +2242,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "After that wait, it should retry. [api-error-codes-ingest:c2]",
+      "answer": "After receiving ING-2040, a rate limit exceeded error (HTTP 429), the client should wait for the number of seconds given in the Retry-After header. After that wait, the client should retry. [api-error-codes-ingest:c2]",
       "relevant": [
         "api-error-codes-ingest"
       ],
@@ -2256,10 +2256,10 @@
       ],
       "acl_violations": 0,
       "faithfulness": 1.0,
-      "correct": false,
-      "latency_ms": 1142.3582999850623,
-      "cost_usd": 0.00141,
-      "tokens": 401
+      "correct": true,
+      "latency_ms": 1214.7343999822624,
+      "cost_usd": 0.00143,
+      "tokens": 403
     },
     {
       "mode": "full",
@@ -2268,7 +2268,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "BIL-4030 indicates \"Coupon expired\" and is returned with HTTP status 410 [api-error-codes-billing:c5]. The resolution is to apply a current coupon or remove it [api-error-codes-billing:c5]. It is a new error returned for expired coupons [api-changelog-2026:c0].",
+      "answer": "BIL-4030 indicates an expired coupon, with the message \"Coupon expired\" and an HTTP status of 410 [api-error-codes-billing:c5]. To resolve it, apply a current coupon or remove the expired one [api-error-codes-billing:c5]. It is a new error returned for expired coupons as of the 2026.03 changelog [api-changelog-2026:c0].",
       "relevant": [
         "api-error-codes-billing"
       ],
@@ -2283,9 +2283,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1157.6630999916233,
-      "cost_usd": 0.001962,
-      "tokens": 557
+      "latency_ms": 1253.6047000030521,
+      "cost_usd": 0.002192,
+      "tokens": 580
     },
     {
       "mode": "full",
@@ -2308,7 +2308,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1091.654899995774,
+      "latency_ms": 1070.4879999975674,
       "cost_usd": 0.001578,
       "tokens": 429
     },
@@ -2334,7 +2334,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1076.3223999820184,
+      "latency_ms": 941.0718999861274,
       "cost_usd": 0.0012720000000000001,
       "tokens": 524
     },
@@ -2361,7 +2361,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1151.3518999854568,
+      "latency_ms": 1407.2529000113718,
       "cost_usd": 0.001118,
       "tokens": 375
     },
@@ -2388,7 +2388,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 735.6051999959163,
+      "latency_ms": 710.6290000083391,
       "cost_usd": 0.00107,
       "tokens": 383
     },
@@ -2399,7 +2399,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Support cannot reset passwords for workspaces that enforce SSO, and customers should be directed to their identity provider administrator. [sop-password-reset:c0]",
+      "answer": "Support cannot reset passwords for workspaces that enforce SSO, and the customer should be directed to their identity provider administrator. [sop-password-reset:c0]",
       "relevant": [
         "sop-password-reset"
       ],
@@ -2415,18 +2415,18 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1076.811099977931,
-      "cost_usd": 0.001218,
-      "tokens": 385
+      "latency_ms": 1841.233100014506,
+      "cost_usd": 0.001228,
+      "tokens": 386
     },
     {
       "mode": "full",
       "id": "g13",
       "category": "semantic",
       "expected_status": "ANSWERED",
-      "status": "ABSTAINED",
-      "abstain_reason": "unsupported",
-      "answer": null,
+      "status": "ANSWERED",
+      "abstain_reason": null,
+      "answer": "Refunds above $500 need approval from Finance, so a refund of $800 requires Finance approval. [sop-refund-processing:c0]",
       "relevant": [
         "sop-refund-processing"
       ],
@@ -2434,13 +2434,15 @@
         "sop-refund-processing",
         "refund-policy-v3"
       ],
-      "cited": [],
+      "cited": [
+        "sop-refund-processing"
+      ],
       "acl_violations": 0,
-      "faithfulness": 0.0,
-      "correct": false,
-      "latency_ms": 777.3592000012286,
-      "cost_usd": 0.00108,
-      "tokens": 356
+      "faithfulness": 1.0,
+      "correct": true,
+      "latency_ms": 755.0331999955233,
+      "cost_usd": 0.00109,
+      "tokens": 357
     },
     {
       "mode": "full",
@@ -2464,7 +2466,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1001.633200008655,
+      "latency_ms": 975.3871000139043,
       "cost_usd": 0.0009519999999999999,
       "tokens": 332
     },
@@ -2475,7 +2477,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customer data at rest is encrypted with AES-256. [encryption-standards:c0] The encryption keys are stored in a managed KMS and rotated every 90 days. [encryption-standards:c0]",
+      "answer": "Customer data at rest is encrypted with AES-256. [encryption-standards:c0] Encryption keys are stored in a managed KMS and rotated every 90 days. [encryption-standards:c0]",
       "relevant": [
         "encryption-standards"
       ],
@@ -2490,7 +2492,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 864.6446999919135,
+      "latency_ms": 904.4811000057962,
       "cost_usd": 0.001338,
       "tokens": 397
     },
@@ -2516,7 +2518,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 988.681999995606,
+      "latency_ms": 1068.8064999994822,
       "cost_usd": 0.000964,
       "tokens": 342
     },
@@ -2527,7 +2529,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "First response to an Enterprise P1 incident is within 1 hour [support-response-sla:c0].",
+      "answer": "First response to an Enterprise P1 incident is within 1 hour. [support-response-sla:c0]",
       "relevant": [
         "support-response-sla"
       ],
@@ -2542,9 +2544,9 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 851.951899996493,
-      "cost_usd": 0.0011480000000000001,
-      "tokens": 438
+      "latency_ms": 854.4095999968704,
+      "cost_usd": 0.0011580000000000002,
+      "tokens": 439
     },
     {
       "mode": "full",
@@ -2569,7 +2571,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 766.0512999864295,
+      "latency_ms": 793.8184000086039,
       "cost_usd": 0.001064,
       "tokens": 368
     },
@@ -2594,7 +2596,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": false,
-      "latency_ms": 8.547100005671382,
+      "latency_ms": 8.839399990392849,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2620,7 +2622,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1104.7404000128154,
+      "latency_ms": 1257.0547000213992,
       "cost_usd": 0.0011099999999999999,
       "tokens": 371
     },
@@ -2648,7 +2650,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 781.6864000051282,
+      "latency_ms": 766.774899995653,
       "cost_usd": 0.000946,
       "tokens": 329
     },
@@ -2676,7 +2678,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 858.3494999911636,
+      "latency_ms": 844.8271999950521,
       "cost_usd": 0.0012460000000000001,
       "tokens": 379
     },
@@ -2704,7 +2706,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 875.2631999959704,
+      "latency_ms": 911.660000012489,
       "cost_usd": 0.001292,
       "tokens": 542
     },
@@ -2728,7 +2730,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.121799997752532,
+      "latency_ms": 7.975400018040091,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2753,7 +2755,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 688.9989999763202,
+      "latency_ms": 720.2792000025511,
       "cost_usd": 0.0011099999999999999,
       "tokens": 431
     },
@@ -2776,7 +2778,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.294700004626065,
+      "latency_ms": 10.730199981480837,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2799,7 +2801,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 9.40819998504594,
+      "latency_ms": 8.85839998954907,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2821,7 +2823,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.725599992321804,
+      "latency_ms": 3.6788000143133104,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2832,7 +2834,7 @@
       "expected_status": "ANSWERED",
       "status": "ANSWERED",
       "abstain_reason": null,
-      "answer": "Customers may return an order for a full refund within 60 days of delivery. [refund-policy:c0]",
+      "answer": "Customers have 60 days from delivery to return an order for a full refund. [refund-policy:c0]",
       "relevant": [
         "refund-policy"
       ],
@@ -2847,7 +2849,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 761.0488000209443,
+      "latency_ms": 724.1518000082579,
       "cost_usd": 0.001066,
       "tokens": 397
     },
@@ -2874,7 +2876,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 10.491699998965487,
+      "latency_ms": 9.912599984090775,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2899,7 +2901,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.570800011511892,
+      "latency_ms": 8.802700001979247,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2924,7 +2926,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 9.84390001394786,
+      "latency_ms": 8.39459997951053,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2948,7 +2950,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 7.6009000185877085,
+      "latency_ms": 9.031199995661154,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2972,7 +2974,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.533100015483797,
+      "latency_ms": 6.621200009249151,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2996,7 +2998,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.495199988828972,
+      "latency_ms": 7.044600002700463,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3019,7 +3021,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.035799983190373,
+      "latency_ms": 8.276800013845786,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3043,7 +3045,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.610599994426593,
+      "latency_ms": 9.414600004674867,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3067,7 +3069,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.718499972019345,
+      "latency_ms": 9.015899995574728,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3091,7 +3093,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 9.829300019191578,
+      "latency_ms": 8.478499978082255,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3114,7 +3116,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 8.676099998410791,
+      "latency_ms": 8.57549998909235,
       "cost_usd": 0.0,
       "tokens": 0
     }

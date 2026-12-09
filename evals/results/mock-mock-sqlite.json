@@ -16,7 +16,7 @@
       "abstention_precision": 1.0,
       "abstention_recall": 0.13333333333333333,
       "answer_accuracy": 0.6,
-      "p95_latency_ms": 1.5523300069617103,
+      "p95_latency_ms": 1.4402549873921087,
       "cost_per_query_usd": 0.0,
       "tokens_per_query": 364.7
     },
@@ -31,7 +31,7 @@
       "abstention_precision": 1.0,
       "abstention_recall": 0.13333333333333333,
       "answer_accuracy": 0.675,
-      "p95_latency_ms": 4.300749996036757,
+      "p95_latency_ms": 3.618429980997462,
       "cost_per_query_usd": 0.0,
       "tokens_per_query": 381.2
     },
@@ -46,7 +46,7 @@
       "abstention_precision": 1.0,
       "abstention_recall": 1.0,
       "answer_accuracy": 1.0,
-      "p95_latency_ms": 4.522655018081423,
+      "p95_latency_ms": 3.8969700035522687,
       "cost_per_query_usd": 0.0,
       "tokens_per_query": 148.05
     }
@@ -73,7 +73,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 2.013100020121783,
+      "latency_ms": 1.854700007243082,
       "cost_usd": 0.0,
       "tokens": 376
     },
@@ -99,7 +99,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.50830001803115,
+      "latency_ms": 1.4353999868035316,
       "cost_usd": 0.0,
       "tokens": 394
     },
@@ -125,7 +125,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.209600013680756,
+      "latency_ms": 1.1940000113099813,
       "cost_usd": 0.0,
       "tokens": 362
     },
@@ -150,7 +150,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.3001000043004751,
+      "latency_ms": 1.413299993146211,
       "cost_usd": 0.0,
       "tokens": 384
     },
@@ -175,7 +175,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.3807000068482012,
+      "latency_ms": 1.5324999985750765,
       "cost_usd": 0.0,
       "tokens": 397
     },
@@ -201,7 +201,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.1966000020038337,
+      "latency_ms": 1.2319000088609755,
       "cost_usd": 0.0,
       "tokens": 353
     },
@@ -225,7 +225,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.545200007967651,
+      "latency_ms": 1.3238000101409853,
       "cost_usd": 0.0,
       "tokens": 372
     },
@@ -250,7 +250,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.687799987848848,
+      "latency_ms": 1.268399995751679,
       "cost_usd": 0.0,
       "tokens": 375
     },
@@ -277,7 +277,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.361300004646182,
+      "latency_ms": 1.3765000039711595,
       "cost_usd": 0.0,
       "tokens": 356
     },
@@ -304,7 +304,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.3136000197846442,
+      "latency_ms": 1.2282999814487994,
       "cost_usd": 0.0,
       "tokens": 408
     },
@@ -331,7 +331,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.3660999829880893,
+      "latency_ms": 1.427499984856695,
       "cost_usd": 0.0,
       "tokens": 344
     },
@@ -358,7 +358,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.313099986873567,
+      "latency_ms": 1.2577000015880913,
       "cost_usd": 0.0,
       "tokens": 406
     },
@@ -384,7 +384,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.1909999884665012,
+      "latency_ms": 1.0673000069800764,
       "cost_usd": 0.0,
       "tokens": 328
     },
@@ -411,7 +411,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.2390000047162175,
+      "latency_ms": 1.0540999937802553,
       "cost_usd": 0.0,
       "tokens": 335
     },
@@ -437,7 +437,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.2177999888081104,
+      "latency_ms": 1.1386999976821244,
       "cost_usd": 0.0,
       "tokens": 342
     },
@@ -463,7 +463,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.1211999808438122,
+      "latency_ms": 0.9926000202540308,
       "cost_usd": 0.0,
       "tokens": 321
     },
@@ -489,7 +489,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.1743999784812331,
+      "latency_ms": 1.1123000003863126,
       "cost_usd": 0.0,
       "tokens": 365
     },
@@ -517,7 +517,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.1654999980237335,
+      "latency_ms": 1.0806000209413469,
       "cost_usd": 0.0,
       "tokens": 353
     },
@@ -543,7 +543,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.2959000014234334,
+      "latency_ms": 1.1684999917633832,
       "cost_usd": 0.0,
       "tokens": 353
     },
@@ -569,7 +569,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.2945000198669732,
+      "latency_ms": 1.1676999856717885,
       "cost_usd": 0.0,
       "tokens": 345
     },
@@ -596,7 +596,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.0628000018186867,
+      "latency_ms": 0.9704999974928796,
       "cost_usd": 0.0,
       "tokens": 288
     },
@@ -624,7 +624,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.1377000191714615,
+      "latency_ms": 1.0303999879397452,
       "cost_usd": 0.0,
       "tokens": 352
     },
@@ -652,7 +652,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.4084000140428543,
+      "latency_ms": 1.3635000213980675,
       "cost_usd": 0.0,
       "tokens": 490
     },
@@ -676,7 +676,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 1.135500002419576,
+      "latency_ms": 1.0311999940313399,
       "cost_usd": 0.0,
       "tokens": 354
     },
@@ -703,7 +703,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.231299975188449,
+      "latency_ms": 1.174200006062165,
       "cost_usd": 0.0,
       "tokens": 356
     },
@@ -728,7 +728,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.210899994475767,
+      "latency_ms": 1.2728000001516193,
       "cost_usd": 0.0,
       "tokens": 355
     },
@@ -753,7 +753,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.1670000094454736,
+      "latency_ms": 1.193000003695488,
       "cost_usd": 0.0,
       "tokens": 375
     },
@@ -775,7 +775,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 0.4065000102855265,
+      "latency_ms": 0.38090001908130944,
       "cost_usd": 0.0,
       "tokens": 296
     },
@@ -801,7 +801,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 0.5318000039551407,
+      "latency_ms": 0.47920001088641584,
       "cost_usd": 0.0,
       "tokens": 333
     },
@@ -829,7 +829,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.409599994076416,
+      "latency_ms": 1.3534000026993454,
       "cost_usd": 0.0,
       "tokens": 504
     },
@@ -857,7 +857,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.4700000174343586,
+      "latency_ms": 1.3211000186856836,
       "cost_usd": 0.0,
       "tokens": 445
     },
@@ -885,7 +885,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.1756000167224556,
+      "latency_ms": 1.0793000110425055,
       "cost_usd": 0.0,
       "tokens": 357
     },
@@ -912,7 +912,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.3100999931339175,
+      "latency_ms": 1.2997000012546778,
       "cost_usd": 0.0,
       "tokens": 450
     },
@@ -940,7 +940,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.1596999829635024,
+      "latency_ms": 1.0813999979291111,
       "cost_usd": 0.0,
       "tokens": 341
     },
@@ -966,7 +966,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.3207000156398863,
+      "latency_ms": 1.111799996579066,
       "cost_usd": 0.0,
       "tokens": 357
     },
@@ -990,7 +990,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.1915000213775784,
+      "latency_ms": 1.009799976600334,
       "cost_usd": 0.0,
       "tokens": 303
     },
@@ -1016,7 +1016,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.2533999979496002,
+      "latency_ms": 1.0918999905698001,
       "cost_usd": 0.0,
       "tokens": 336
     },
@@ -1042,7 +1042,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.152799988631159,
+      "latency_ms": 1.0084999958053231,
       "cost_usd": 0.0,
       "tokens": 325
     },
@@ -1068,7 +1068,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.0943000088445842,
+      "latency_ms": 0.9794999787118286,
       "cost_usd": 0.0,
       "tokens": 326
     },
@@ -1094,7 +1094,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 1.2029999925289303,
+      "latency_ms": 1.0979999788105488,
       "cost_usd": 0.0,
       "tokens": 376
     },
@@ -1119,7 +1119,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.295699996873736,
+      "latency_ms": 3.616999980295077,
       "cost_usd": 0.0,
       "tokens": 391
     },
@@ -1144,7 +1144,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.843900020001456,
+      "latency_ms": 3.270599991083145,
       "cost_usd": 0.0,
       "tokens": 422
     },
@@ -1170,7 +1170,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.646700002718717,
+      "latency_ms": 3.1484999926760793,
       "cost_usd": 0.0,
       "tokens": 362
     },
@@ -1195,7 +1195,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.777200006879866,
+      "latency_ms": 3.2244000176433474,
       "cost_usd": 0.0,
       "tokens": 383
     },
@@ -1220,7 +1220,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.898700000718236,
+      "latency_ms": 3.282299992861226,
       "cost_usd": 0.0,
       "tokens": 397
     },
@@ -1246,7 +1246,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.7677999935112894,
+      "latency_ms": 3.17799998447299,
       "cost_usd": 0.0,
       "tokens": 358
     },
@@ -1271,7 +1271,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.8490000006277114,
+      "latency_ms": 3.2521999964956194,
       "cost_usd": 0.0,
       "tokens": 376
     },
@@ -1296,7 +1296,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.9792000025045127,
+      "latency_ms": 3.2500000088475645,
       "cost_usd": 0.0,
       "tokens": 410
     },
@@ -1323,7 +1323,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.295599996112287,
+      "latency_ms": 3.158200008329004,
       "cost_usd": 0.0,
       "tokens": 356
     },
@@ -1349,7 +1349,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.739000007044524,
+      "latency_ms": 3.0849000031594187,
       "cost_usd": 0.0,
       "tokens": 358
     },
@@ -1376,7 +1376,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.590100008295849,
+      "latency_ms": 3.356499975780025,
       "cost_usd": 0.0,
       "tokens": 388
     },
@@ -1403,7 +1403,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 12.72850000532344,
+      "latency_ms": 9.790999989490956,
       "cost_usd": 0.0,
       "tokens": 406
     },
@@ -1428,7 +1428,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.3694999874569476,
+      "latency_ms": 3.262700018240139,
       "cost_usd": 0.0,
       "tokens": 336
     },
@@ -1454,7 +1454,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.4841000160668045,
+      "latency_ms": 3.1771999783813953,
       "cost_usd": 0.0,
       "tokens": 326
     },
@@ -1480,7 +1480,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.636900015408173,
+      "latency_ms": 3.5022000083699822,
       "cost_usd": 0.0,
       "tokens": 388
     },
@@ -1507,7 +1507,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.4672999754548073,
+      "latency_ms": 3.1630999874323606,
       "cost_usd": 0.0,
       "tokens": 300
     },
@@ -1533,7 +1533,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.6851999757345766,
+      "latency_ms": 3.1897999870125204,
       "cost_usd": 0.0,
       "tokens": 396
     },
@@ -1560,7 +1560,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.6601999890990555,
+      "latency_ms": 3.4004999906755984,
       "cost_usd": 0.0,
       "tokens": 423
     },
@@ -1586,7 +1586,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.6293000157456845,
+      "latency_ms": 3.18689999403432,
       "cost_usd": 0.0,
       "tokens": 365
     },
@@ -1612,7 +1612,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.7232000031508505,
+      "latency_ms": 3.4036999859381467,
       "cost_usd": 0.0,
       "tokens": 423
     },
@@ -1639,7 +1639,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.3103000023402274,
+      "latency_ms": 2.9143000137992203,
       "cost_usd": 0.0,
       "tokens": 297
     },
@@ -1667,7 +1667,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.698799991980195,
+      "latency_ms": 3.269000008003786,
       "cost_usd": 0.0,
       "tokens": 396
     },
@@ -1695,7 +1695,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.7660999805666506,
+      "latency_ms": 3.645599994342774,
       "cost_usd": 0.0,
       "tokens": 485
     },
@@ -1719,7 +1719,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.6450999905355275,
+      "latency_ms": 3.0904999875929207,
       "cost_usd": 0.0,
       "tokens": 390
     },
@@ -1746,7 +1746,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.453899989835918,
+      "latency_ms": 3.2301000028382987,
       "cost_usd": 0.0,
       "tokens": 407
     },
@@ -1771,7 +1771,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.5780000034719706,
+      "latency_ms": 3.2933999900706112,
       "cost_usd": 0.0,
       "tokens": 480
     },
@@ -1795,7 +1795,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.529800014803186,
+      "latency_ms": 3.204300010111183,
       "cost_usd": 0.0,
       "tokens": 353
     },
@@ -1817,7 +1817,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 0.670300010824576,
+      "latency_ms": 0.6052000098861754,
       "cost_usd": 0.0,
       "tokens": 288
     },
@@ -1843,7 +1843,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 0.8214999979827553,
+      "latency_ms": 0.6522999901790172,
       "cost_usd": 0.0,
       "tokens": 323
     },
@@ -1872,7 +1872,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.7650000012945384,
+      "latency_ms": 3.5001000214833766,
       "cost_usd": 0.0,
       "tokens": 488
     },
@@ -1900,7 +1900,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.6152999964542687,
+      "latency_ms": 3.5995999933220446,
       "cost_usd": 0.0,
       "tokens": 440
     },
@@ -1928,7 +1928,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.6893000069539994,
+      "latency_ms": 3.18400000105612,
       "cost_usd": 0.0,
       "tokens": 384
     },
@@ -1955,7 +1955,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.6198000016156584,
+      "latency_ms": 3.1803999736439437,
       "cost_usd": 0.0,
       "tokens": 452
     },
@@ -1982,7 +1982,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 4.396699980134144,
+      "latency_ms": 3.062899981159717,
       "cost_usd": 0.0,
       "tokens": 349
     },
@@ -2007,7 +2007,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.520600002957508,
+      "latency_ms": 3.050200000870973,
       "cost_usd": 0.0,
       "tokens": 363
     },
@@ -2032,7 +2032,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.6773000028915703,
+      "latency_ms": 3.076099994359538,
       "cost_usd": 0.0,
       "tokens": 297
     },
@@ -2058,7 +2058,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.6970000073779374,
+      "latency_ms": 3.063100011786446,
       "cost_usd": 0.0,
       "tokens": 331
     },
@@ -2084,7 +2084,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 4.008599993539974,
+      "latency_ms": 3.204499982530251,
       "cost_usd": 0.0,
       "tokens": 385
     },
@@ -2110,7 +2110,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.3432999916840345,
+      "latency_ms": 3.0012000061105937,
       "cost_usd": 0.0,
       "tokens": 334
     },
@@ -2136,7 +2136,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": false,
-      "latency_ms": 3.5459000209812075,
+      "latency_ms": 3.1556999892927706,
       "cost_usd": 0.0,
       "tokens": 442
     },
@@ -2161,7 +2161,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.29509999230504,
+      "latency_ms": 3.6779000074602664,
       "cost_usd": 0.0,
       "tokens": 261
     },
@@ -2187,7 +2187,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.641500010620803,
+      "latency_ms": 3.7623000098392367,
       "cost_usd": 0.0,
       "tokens": 279
     },
@@ -2213,7 +2213,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.503200005274266,
+      "latency_ms": 3.455400001257658,
       "cost_usd": 0.0,
       "tokens": 266
     },
@@ -2238,7 +2238,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.514000000199303,
+      "latency_ms": 3.566500003216788,
       "cost_usd": 0.0,
       "tokens": 253
     },
@@ -2263,7 +2263,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.443899990292266,
+      "latency_ms": 3.6659000033978373,
       "cost_usd": 0.0,
       "tokens": 260
     },
@@ -2289,7 +2289,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.1806999943219125,
+      "latency_ms": 3.4949000109918416,
       "cost_usd": 0.0,
       "tokens": 206
     },
@@ -2314,7 +2314,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.409399989526719,
+      "latency_ms": 4.71150001976639,
       "cost_usd": 0.0,
       "tokens": 246
     },
@@ -2339,7 +2339,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.8684000028297305,
+      "latency_ms": 3.6204999778419733,
       "cost_usd": 0.0,
       "tokens": 202
     },
@@ -2366,7 +2366,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.992299985839054,
+      "latency_ms": 3.6099000135436654,
       "cost_usd": 0.0,
       "tokens": 277
     },
@@ -2393,7 +2393,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.81949997972697,
+      "latency_ms": 3.643499978352338,
       "cost_usd": 0.0,
       "tokens": 222
     },
@@ -2420,7 +2420,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.868300002068281,
+      "latency_ms": 3.887600003508851,
       "cost_usd": 0.0,
       "tokens": 233
     },
@@ -2447,7 +2447,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.8594999932684004,
+      "latency_ms": 3.4610000147949904,
       "cost_usd": 0.0,
       "tokens": 209
     },
@@ -2472,7 +2472,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.64469998748973,
+      "latency_ms": 3.2722000032663345,
       "cost_usd": 0.0,
       "tokens": 203
     },
@@ -2498,7 +2498,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.633899992564693,
+      "latency_ms": 3.276100003859028,
       "cost_usd": 0.0,
       "tokens": 183
     },
@@ -2523,7 +2523,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.351300012785941,
+      "latency_ms": 3.723900008480996,
       "cost_usd": 0.0,
       "tokens": 224
     },
@@ -2549,7 +2549,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.7770000053569674,
+      "latency_ms": 3.353200008859858,
       "cost_usd": 0.0,
       "tokens": 221
     },
@@ -2574,7 +2574,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.516400018474087,
+      "latency_ms": 3.8300000014714897,
       "cost_usd": 0.0,
       "tokens": 264
     },
@@ -2602,7 +2602,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.23300001421012,
+      "latency_ms": 3.626799996709451,
       "cost_usd": 0.0,
       "tokens": 234
     },
@@ -2628,7 +2628,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.113900009542704,
+      "latency_ms": 3.6680999910458922,
       "cost_usd": 0.0,
       "tokens": 220
     },
@@ -2655,7 +2655,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.353500000433996,
+      "latency_ms": 3.644999989774078,
       "cost_usd": 0.0,
       "tokens": 207
     },
@@ -2683,7 +2683,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 3.8659999845549464,
+      "latency_ms": 3.133299993351102,
       "cost_usd": 0.0,
       "tokens": 180
     },
@@ -2711,7 +2711,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.405699990456924,
+      "latency_ms": 3.4622999955900013,
       "cost_usd": 0.0,
       "tokens": 224
     },
@@ -2739,7 +2739,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.659900005208328,
+      "latency_ms": 4.075000004377216,
       "cost_usd": 0.0,
       "tokens": 371
     },
@@ -2763,7 +2763,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.938400011975318,
+      "latency_ms": 3.4989000123459846,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2790,7 +2790,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 4.008400021120906,
+      "latency_ms": 3.3084999886341393,
       "cost_usd": 0.0,
       "tokens": 244
     },
@@ -2813,7 +2813,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.179999988991767,
+      "latency_ms": 3.423099988140166,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2836,7 +2836,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.331800009822473,
+      "latency_ms": 3.4707000013440847,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2858,7 +2858,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 0.6388000037986785,
+      "latency_ms": 0.5474000063259155,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2884,7 +2884,7 @@
       "acl_violations": 0,
       "faithfulness": 1.0,
       "correct": true,
-      "latency_ms": 1.0686999885365367,
+      "latency_ms": 0.7856999873183668,
       "cost_usd": 0.0,
       "tokens": 233
     },
@@ -2911,7 +2911,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.8721000018995255,
+      "latency_ms": 3.5487000131979585,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2937,7 +2937,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.111800022656098,
+      "latency_ms": 3.503099986119196,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2962,7 +2962,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.561100020306185,
+      "latency_ms": 3.2353000133298337,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -2987,7 +2987,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.4605000109877437,
+      "latency_ms": 3.0578000005334616,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3011,7 +3011,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 3.495999990263954,
+      "latency_ms": 3.1829999934416264,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3034,7 +3034,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.172900022240356,
+      "latency_ms": 3.340700000990182,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3056,7 +3056,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.392999981064349,
+      "latency_ms": 3.4567000111564994,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3080,7 +3080,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.134299990255386,
+      "latency_ms": 3.572399989934638,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3103,7 +3103,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.3197000049985945,
+      "latency_ms": 3.8178999966476113,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3127,7 +3127,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.287499992642552,
+      "latency_ms": 3.665199998067692,
       "cost_usd": 0.0,
       "tokens": 0
     },
@@ -3151,7 +3151,7 @@
       "acl_violations": 0,
       "faithfulness": 0.0,
       "correct": true,
-      "latency_ms": 4.32630002615042,
+      "latency_ms": 3.619200026150793,
       "cost_usd": 0.0,
       "tokens": 0
     }

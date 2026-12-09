@@ -132,7 +132,9 @@ def _question_row(
         "cited": [c.doc_id for c in response.citations],
         "acl_violations": acl_violations(result.ranked, item.principal, oracle),
         # Re-verify the delivered answer independently of the pipeline's verdict.
-        "faithfulness": verify_answer(response.answer or "", result.ranked).faithfulness,
+        "faithfulness": verify_answer(
+            response.answer or "", result.ranked, question=item.question
+        ).faithfulness,
         "correct": answer_correct(item, response),
         "latency_ms": latency_ms,
         "cost_usd": response.usage.cost_usd,

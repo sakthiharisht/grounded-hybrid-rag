@@ -30,7 +30,7 @@ SQLite backend, abstention threshold calibrated on a separate question set.
 | End-to-end | Citation accuracy | 83.9% | 90.3% | **100.0%** |
 | End-to-end | Abstention precision | 100.0% | 100.0% | 93.8% |
 | End-to-end | Abstention recall | 13.3% | 13.3% | **100.0%** |
-| End-to-end | p95 latency (ms) | 8.1 | 18.1 | 15.8 |
+| End-to-end | p95 latency (ms) | 7.4 | 10.9 | 10.2 |
 | End-to-end | Cost / query (USD) | $0.0000 | $0.0000 | $0.0000 |
 | End-to-end | Tokens / query | 372 | 380 | 142 |
 
@@ -78,18 +78,18 @@ generation through LiteLLM (`anthropic/claude-sonnet-5-5`), cost priced by LiteL
 
 | Metric | Dense-only | Hybrid RRF | Hybrid + Rerank + Abstention |
 |---|---:|---:|---:|
-| Answer accuracy | 85.0% | 85.0% | **92.5%** |
-| Grounded faithfulness | 92.5% | 90.9% | **100.0%** |
-| Citation accuracy | 93.5% | **96.8%** | 89.1% |
-| Abstention precision | 100.0% | 100.0% | 88.2% |
+| Answer accuracy | 85.0% | 85.0% | **97.5%** |
+| Grounded faithfulness | 95.7% | 94.1% | **100.0%** |
+| Citation accuracy | 93.5% | **96.8%** | 89.6% |
+| Abstention precision | 100.0% | 100.0% | 93.8% |
 | Abstention recall | 60.0% | 60.0% | **100.0%** |
-| p95 latency (ms) | 2102 | 2360 | **1226** |
+| p95 latency (ms) | 1819 | 2278 | **1412** |
 | Cost / query (USD) | $0.0021 | $0.0021 | **$0.0008** |
 
 | Question category | n | Dense-only | Hybrid RRF | Hybrid + Rerank + Abstention |
 |---|---:|---:|---:|---:|
-| exact_id | 8 | 100.0% | 100.0% | 87.5% |
-| semantic | 9 | 100.0% | 100.0% | 88.9% |
+| exact_id | 8 | 100.0% | 100.0% | 100.0% |
+| semantic | 9 | 100.0% | 100.0% | 100.0% |
 | deprecated_trap | 6 | 100.0% | 100.0% | 83.3% |
 | acl_trap | 6 | 100.0% | 100.0% | 100.0% |
 | conflict | 3 | 0.0% | 0.0% | 100.0% |
@@ -105,18 +105,21 @@ and its `.json`.
   avoids deprecated values and declines unanswerable questions on its own (85% for the baselines).
 - **The pipeline still wins where determinism matters.** Conflicts and missing parameters come back
   as structured `ABSTAINED` responses with clarifying questions, where the model alone listed every
-  value. Every delivered claim is grounded (100% vs about 91%). Abstaining before generation, with
-  fewer passages, cuts cost per query by about 61% and p95 latency by 42-48% against the baselines.
-- **The lexical verifier is too strict for paraphrase.** Three of the full pipeline's misses are
-  false abstentions or over-trimmed answers:
-  - "$800 is above $500, so Finance approves" was blocked because 800 appears in the question,
-    not in the passage.
-  - A Retry-After instruction was trimmed to a fragment.
-  - The known *deleted/deletion* paraphrase miss.
+  value. Every delivered claim is grounded (100% vs 94-96%). Abstaining before generation, with
+  fewer passages, cuts cost per query by about 61% and p95 latency by 22-38% against the baselines.
+- **The verifier now handles paraphrase.** An earlier live run lost two answers to an over-strict
+  verifier:
+  - "...so a refund of $800 requires Finance approval" was blocked because 800 came from the question.
+  - A Retry-After instruction was cited once at the end of its two sentences, and the uncited first
+    sentence was dropped, leaving a fragment.
 
-  This is the main limitation to address next: allow numbers and identifiers that come from the
-  question, or add an entailment model. The live run is not a CI gate; its abstention precision
-  (88.2%) is below the offline bge-small gate.
+  Numbers and identifiers from the question are now accepted, but a question value that contradicts
+  the passage ("90 days" against "30 days") is still blocked unless the passage's own value is
+  stated too. An uncited sentence inherits the next citation and must still pass every evidence
+  check. The one remaining miss is the gate's known *deleted/deletion* paraphrase.
+- **Citation accuracy is lower for the full pipeline** (89.6%): in 5 exact-ID answers Claude also
+  cites the API changelog line that mentions the same error code, which the golden set does not
+  count as relevant. The live run is not a CI gate.
 
 Reproduce with your own key: `make setup`, set `ANTHROPIC_API_KEY`, then the command above.
 

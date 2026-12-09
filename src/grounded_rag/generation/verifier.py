@@ -16,7 +16,14 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from grounded_rag.models import Chunk, ScoredChunk
-from grounded_rag.text import content_terms, content_tokens, identifiers, numbers, split_sentences
+from grounded_rag.text import (
+    content_terms,
+    content_tokens,
+    identifiers,
+    numbers,
+    quantities,
+    split_sentences,
+)
 
 CITATION_RE = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9._-]*):(c\d+)\]")
 _LINK_RE = re.compile(
@@ -79,7 +86,11 @@ def _sentences(answer: str) -> list[str]:
 
 
 def _reason(
-    claim: str, citations: tuple[str, ...], context: dict[str, Chunk], min_term_support: float
+    claim: str,
+    citations: tuple[str, ...],
+    context: dict[str, Chunk],
+    question: str,
+    min_term_support: float,
 ) -> str | None:
     if not citations:
         return "no_citation"
@@ -93,10 +104,17 @@ def _reason(
         return "unsupported_link"
     if not _negations(claim) <= _negations(evidence):
         return "negation_mismatch"
-    if not numbers(claim) <= numbers(evidence):
+    # Numbers and identifiers may also come from the question ("a refund of $800 needs ...").
+    if not numbers(claim) <= numbers(evidence) | numbers(question):
         return "unsupported_number"
-    if not identifiers(claim) <= identifiers(evidence):
+    if not identifiers(claim) <= identifiers(evidence) | identifiers(question):
         return "unsupported_identifier"
+    # Leading-question guard: a value the passage states differently is only acceptable
+    # alongside the passage's own value ("$800 is above the $500 limit"), never instead of it.
+    evidence_quantities = quantities(evidence)
+    for kind, values in quantities(claim).items():
+        if kind in evidence_quantities and values.isdisjoint(evidence_quantities[kind]):
+            return "contradicts_evidence"
     evidence_terms = set(content_tokens(evidence))
     if sum(t in evidence_terms for t in terms) / len(terms) < min_term_support:
         return "low_overlap"
@@ -104,17 +122,28 @@ def _reason(
 
 
 def verify_answer(
-    answer: str, passages: Sequence[ScoredChunk], *, min_term_support: float = 0.6
+    answer: str,
+    passages: Sequence[ScoredChunk],
+    *,
+    question: str = "",
+    min_term_support: float = 0.6,
 ) -> VerificationResult:
     if not 0.0 < min_term_support <= 1.0:  # also rejects NaN
         raise ValueError(f"min_term_support must be in (0, 1], got {min_term_support!r}")
     context = {hit.chunk.citation: hit.chunk for hit in passages}
+    sentences = _sentences(answer)
+    cited = [
+        tuple(dict.fromkeys(f"{m[1].lower()}:{m[2]}" for m in CITATION_RE.finditer(s)))
+        for s in sentences
+    ]
+    # Models often cite once after a multi-sentence span, so an uncited sentence inherits the
+    # next citation. It must still pass every evidence check against that passage.
+    following: tuple[str, ...] = ()
+    for i in reversed(range(len(sentences))):
+        following = cited[i] = cited[i] or following
     checks = []
-    for sentence in _sentences(answer):
-        citations = tuple(
-            dict.fromkeys(f"{m[1].lower()}:{m[2]}" for m in CITATION_RE.finditer(sentence))
-        )
+    for sentence, citations in zip(sentences, cited, strict=True):
         claim = " ".join(CITATION_RE.sub(" ", sentence).split())
-        reason = _reason(claim, citations, context, min_term_support)
+        reason = _reason(claim, citations, context, question, min_term_support)
         checks.append(ClaimCheck(sentence, claim, citations, reason is None, reason))
     return VerificationResult(checks)
