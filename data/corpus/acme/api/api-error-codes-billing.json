@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "doc_id": "api-error-codes-billing",
+    "tenant_id": "acme",
+    "allowed_roles": ["employee"],
+    "effective_date": "2026-03-01",
+    "status": "active",
+    "source_uri": "kb://acme/api/errors/billing",
+    "title": "Billing API Error Codes"
+  },
+  "overview": "Errors returned by the Billing API. Every error body includes code, message and request_id.",
+  "error_codes": [
+    {"code": "BIL-4001", "http_status": 402, "message": "Payment method declined", "resolution": "Ask the customer to update the card on file"},
+    {"code": "BIL-4002", "http_status": 409, "message": "Invoice already paid", "resolution": "Do not retry; fetch the invoice to confirm its status"},
+    {"code": "BIL-4012", "http_status": 409, "message": "Seat limit exceeded", "resolution": "Remove inactive seats or upgrade the plan"},
+    {"code": "BIL-4021", "http_status": 422, "message": "Currency mismatch between invoice and account", "resolution": "Create the invoice in the account currency"},
+    {"code": "BIL-4030", "http_status": 410, "message": "Coupon expired", "resolution": "Apply a current coupon or remove it"}
+  ]
+}

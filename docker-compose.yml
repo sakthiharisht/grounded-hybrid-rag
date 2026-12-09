@@ -1,0 +1,53 @@
+name: grounded-hybrid-rag
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ghr
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ghr
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghr -d ghr"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    environment:
+      # Local-only stack (port bound to 127.0.0.1). For a shared Phoenix set this to true,
+      # create an API key in Phoenix, and set OTEL_EXPORTER_OTLP_HEADERS for the app.
+      PHOENIX_ENABLE_AUTH: ${PHOENIX_ENABLE_AUTH:-false}
+    ports:
+      - "127.0.0.1:6006:6006"   # Phoenix UI and OTLP/HTTP receiver (/v1/traces)
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      phoenix:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://ghr:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/ghr
+      GHR_API_KEYS: ${GHR_API_KEYS:?set GHR_API_KEYS in .env}
+      EMBEDDER: ${EMBEDDER:-fastembed}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      LLM_MODEL: ${LLM_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://phoenix:6006
+      OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}   # e.g. authorization=Bearer <phoenix key>
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - models:/home/app/.cache/fastembed
+
+volumes:
+  pgdata: {}
+  models: {}

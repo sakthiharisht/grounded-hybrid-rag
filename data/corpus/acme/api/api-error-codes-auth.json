@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "doc_id": "api-error-codes-auth",
+    "tenant_id": "acme",
+    "allowed_roles": ["employee"],
+    "effective_date": "2026-03-01",
+    "status": "active",
+    "source_uri": "kb://acme/api/errors/auth",
+    "title": "Auth API Error Codes"
+  },
+  "error_codes": [
+    {"code": "AUTH-1001", "http_status": 401, "message": "Invalid access token", "resolution": "Clients should obtain a new token with valid client credentials"},
+    {"code": "AUTH-1003", "http_status": 401, "message": "Access token expired", "resolution": "Clients should request a new access token using the refresh token"},
+    {"code": "AUTH-1007", "http_status": 403, "message": "MFA required for this operation", "resolution": "Complete MFA and retry with the elevated token"},
+    {"code": "AUTH-1010", "http_status": 403, "message": "SSO domain not verified", "resolution": "Verify the domain by adding the DNS TXT record shown in the admin console"}
+  ]
+}

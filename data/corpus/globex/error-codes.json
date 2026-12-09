@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "doc_id": "error-codes",
+    "tenant_id": "globex",
+    "allowed_roles": ["employee", "ops"],
+    "effective_date": "2025-12-01",
+    "status": "active",
+    "source_uri": "kb://globex/platform/error-codes",
+    "title": "Globex Platform Error Codes"
+  },
+  "error_codes": [
+    {"code": "GX-4012", "message": "Shipment label voided", "resolution": "Reprint the label from the order screen"},
+    {"code": "GX-5001", "message": "Carrier API timeout", "resolution": "Retry after 5 minutes"}
+  ]
+}

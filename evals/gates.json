@@ -1,0 +1,12 @@
+{
+  "mock": {
+    "recall_at_5_min": 1.0,
+    "abstention_precision_min": 1.0,
+    "acl_leakage_rate_max": 0.0
+  },
+  "fastembed": {
+    "recall_at_5_min": 1.0,
+    "abstention_precision_min": 0.9375,
+    "acl_leakage_rate_max": 0.0
+  }
+}

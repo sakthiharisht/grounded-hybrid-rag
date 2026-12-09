@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: ghr
+          POSTGRES_PASSWORD: ghr-ci-ephemeral   # throwaway service container, not a secret
+          POSTGRES_DB: ghr_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ghr -d ghr_test"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      GHR_TEST_DATABASE_URL: postgresql://ghr:ghr-ci-ephemeral@localhost:5432/ghr_test
+      EMBEDDER: mock
+      LLM_PROVIDER: mock
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5
+        with:
+          enable-cache: true
+      - name: Install (no extras, no model downloads)
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+      - name: Type check
+        run: uv run mypy
+      - name: Tests (SQLite + Postgres contract suite)
+        run: uv run pytest
+      - name: Offline benchmark with regression gates
+        run: make eval
