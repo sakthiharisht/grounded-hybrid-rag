@@ -11,7 +11,7 @@ Embedder `mock-hash-384`, generator `mock-extractive`, store `sqlite`, abstain t
 | End-to-end | Citation accuracy | 87.1% | 96.8% | 100.0% |
 | End-to-end | Abstention precision | 100.0% | 100.0% | 100.0% |
 | End-to-end | Abstention recall | 13.3% | 13.3% | 100.0% |
-| End-to-end | p95 latency (ms) | 2.5 | 6.4 | 7.1 |
+| End-to-end | p95 latency (ms) | 1.6 | 4.3 | 4.5 |
 | End-to-end | Cost / query (USD) | $0.0000 | $0.0000 | $0.0000 |
 | End-to-end | Tokens / query | 365 | 381 | 148 |
 

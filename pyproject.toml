@@ -3,7 +3,9 @@ name = "grounded-hybrid-rag"
 version = "0.1.0"
 description = "Self-auditing hybrid retrieval and grounded Q&A over versioned, multi-tenant business docs."
 requires-python = ">=3.12"
-license = { text = "MIT" }
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "pydantic-settings>=2.6",
     "pydantic>=2.9",

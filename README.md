@@ -30,7 +30,7 @@ SQLite backend, abstention threshold calibrated on a separate question set.
 | End-to-end | Citation accuracy | 83.9% | 90.3% | **100.0%** |
 | End-to-end | Abstention precision | 100.0% | 100.0% | 93.8% |
 | End-to-end | Abstention recall | 13.3% | 13.3% | **100.0%** |
-| End-to-end | p95 latency (ms) | 7.2 | 11.1 | 11.3 |
+| End-to-end | p95 latency (ms) | 8.1 | 18.1 | 15.8 |
 | End-to-end | Cost / query (USD) | $0.0000 | $0.0000 | $0.0000 |
 | End-to-end | Tokens / query | 372 | 380 | 142 |
 
@@ -226,6 +226,11 @@ docs/             ARCHITECTURE.md, adr/
 
 Not included yet: Postgres row-level security as a second layer (ADR 0001), key rotation and
 hashed key storage, rate limiting, and semantic (NLI) claim verification.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in
+[SECURITY.md](SECURITY.md).
 
 ## License
 
