@@ -1,0 +1,53 @@
+"""The storage contract every backend implements.
+
+Security invariant: ``lexical_search`` and ``vector_search`` apply the principal's
+tenant and role filter inside the query that selects candidates, before any
+scoring or LIMIT. Nothing outside the caller's scope is ever ranked.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from typing import Protocol
+
+import numpy as np
+from numpy.typing import NDArray
+
+from grounded_rag.models import AccessDeniedError, Chunk, DocumentMeta, Principal, ScoredChunk
+
+
+class EmbedderMismatchError(RuntimeError):
+    """The index was built with a different embedder than the one now in use."""
+
+
+def require_principal(principal: Principal) -> Principal:
+    """Fail closed: refuse to search without a tenant and at least one non-blank role."""
+    if (
+        not principal.tenant_id.strip()
+        or not principal.roles
+        or any(not role.strip() for role in principal.roles)
+    ):
+        raise AccessDeniedError("a tenant and at least one role are required to search")
+    return principal
+
+
+class ChunkStore(Protocol):
+    def ensure_embedder(self, name: str, dim: int) -> None: ...
+
+    def get_document_hash(self, tenant_id: str, doc_id: str) -> str | None: ...
+
+    def replace_document(
+        self,
+        meta: DocumentMeta,
+        doc_hash: str,
+        chunks: Sequence[Chunk],
+        embeddings: NDArray[np.float32],
+    ) -> None: ...
+
+    def lexical_search(self, principal: Principal, query: str, k: int) -> list[ScoredChunk]: ...
+
+    def vector_search(
+        self, principal: Principal, query_vec: NDArray[np.float32], k: int
+    ) -> list[ScoredChunk]: ...
+
+    def close(self) -> None: ...
