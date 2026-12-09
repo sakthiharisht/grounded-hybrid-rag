@@ -102,11 +102,11 @@ also carries `retrieval_ms`, `rerank_ms`, `generation_ms`, `verification_ms`,
 | `retrieval/store.py` | Store contract and `require_principal` (fail closed) |
 | `retrieval/sqlite_store.py` | Offline backend; ACL in SQL, BM25 and cosine over authorized rows |
 | `retrieval/pg_store.py` | Postgres backend; `tsvector` GIN, HNSW on `vector(384)`, roles GIN, iterative scans |
-| `retrieval/embedders.py` | `HashingEmbedder` (CI) and `FastEmbedEmbedder` (bge-small); the store refuses to mix them |
+| `retrieval/embedders.py` | `HashingEmbedder` (CI) and `FastEmbedEmbedder` (bge-small); ingestion and engine start-up both refuse an index built by a different embedder |
 | `retrieval/fusion.py`, `rerank.py`, `conflicts.py` | RRF + version weights, conservative rerank, quantity conflicts |
 | `generation/gate.py` | Ordered abstention gate and clarifying questions |
 | `generation/generators.py`, `prompts.py` | Extractive mock and LiteLLM generators; citation-first prompt |
-| `generation/verifier.py` | Claim-level citation, number, identifier and overlap checks |
+| `generation/verifier.py` | Claim-level citation, number, identifier, link, negation and overlap checks |
 | `engine.py` | Modes `dense`, `hybrid` and `full`; tracing; response assembly |
 | `api/app.py` | Bearer key → principal; strict request model |
 | `evaluation/` | Golden-set runner, metrics, ACL oracle, calibration sweep, CI gates |

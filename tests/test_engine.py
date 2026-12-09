@@ -106,3 +106,18 @@ def test_string_roles_from_model_construct_fail_closed() -> None:
     sneaky = Principal.model_construct(tenant_id="acme", roles="admin")  # type: ignore[arg-type]
     with pytest.raises(AccessDeniedError):
         build_engine(small_corpus()).answer(REFUND_Q, sneaky)
+
+
+def test_engine_refuses_an_index_built_by_another_embedder() -> None:
+    from grounded_rag.engine import GroundedQAEngine
+    from grounded_rag.generation.generators import MockGenerator
+    from grounded_rag.retrieval.store import EmbedderMismatchError
+
+    store = build_engine(small_corpus()).store
+
+    class _OtherEmbedder:
+        name = "fastembed:BAAI/bge-small-en-v1.5"
+        dim = 384
+
+    with pytest.raises(EmbedderMismatchError):
+        GroundedQAEngine(store, _OtherEmbedder(), MockGenerator(), EngineConfig(0.4))  # type: ignore[arg-type]

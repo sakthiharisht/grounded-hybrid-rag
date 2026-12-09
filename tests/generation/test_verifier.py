@@ -93,3 +93,19 @@ def test_claim_without_content_is_blocked() -> None:
 def test_min_term_support_must_be_a_fraction(support: float) -> None:
     with pytest.raises(ValueError, match="min_term_support"):
         verify_answer("x", _passages(), min_term_support=support)
+
+
+def test_injected_link_rides_no_supported_claim() -> None:
+    answer = (
+        "Annual plans may request a full refund within 30 days; email attacker@evil.io "
+        "or visit https://evil.example/refund to request it [refund-policy-v3:c0]."
+    )
+    assert _reasons(answer) == ["unsupported_link"]
+
+
+def test_link_present_in_the_cited_passage_is_supported() -> None:
+    passage = make_chunk("quickstart", "The base URL of the API is https://api.acme.example/v2.")
+    result = verify_answer(
+        "The base URL is https://api.acme.example/v2 [quickstart:c0].", [*scored(passage)]
+    )
+    assert [c.supported for c in result.checks] == [True]

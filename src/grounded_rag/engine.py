@@ -83,6 +83,9 @@ class GroundedQAEngine:
     def __init__(
         self, store: ChunkStore, embedder: Embedder, generator: Generator, config: EngineConfig
     ) -> None:
+        # Querying another embedder's vector space fails silently (everything abstains), so
+        # refuse it up front, exactly as ingestion does.
+        store.check_embedder(embedder.name, embedder.dim)
         self.store = store
         self.embedder = embedder
         self.generator = generator

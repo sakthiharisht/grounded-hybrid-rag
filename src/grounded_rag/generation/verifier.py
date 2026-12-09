@@ -19,7 +19,16 @@ from grounded_rag.models import Chunk, ScoredChunk
 from grounded_rag.text import content_terms, content_tokens, identifiers, numbers, split_sentences
 
 CITATION_RE = re.compile(r"\[([A-Za-z0-9][A-Za-z0-9._-]*):(c\d+)\]")
+_LINK_RE = re.compile(
+    r"https?://[^\s\[\]()<>\"']+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b",
+    re.IGNORECASE,
+)
 _NEGATION_RE = re.compile(r"\b(?:not|no|never|nor|none|cannot|without|\w+n't)\b", re.IGNORECASE)
+
+
+def _links(text: str) -> set[str]:
+    """URLs, emails and domains: like numbers, they must appear verbatim in the evidence."""
+    return {m.group().lower().rstrip(".,;:") for m in _LINK_RE.finditer(text)}
 
 
 def _negations(text: str) -> set[str]:
@@ -80,6 +89,8 @@ def _reason(
     if not terms:
         return "no_content"
     evidence = " ".join(context[c].search_text for c in citations)
+    if not _links(claim) <= _links(evidence):
+        return "unsupported_link"
     if not _negations(claim) <= _negations(evidence):
         return "negation_mismatch"
     if not numbers(claim) <= numbers(evidence):

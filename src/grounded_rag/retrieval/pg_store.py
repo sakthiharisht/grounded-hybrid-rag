@@ -122,6 +122,14 @@ class PgStore:
                 f"index was built with {stored!r}, not {wanted!r}; re-index into a new store"
             )
 
+    def check_embedder(self, name: str, dim: int) -> None:
+        with self._pool.connection() as conn:
+            row = conn.execute("SELECT value FROM ghr_meta WHERE key = 'embedder'").fetchone()
+        if row is not None and row[0] != f"{name}|{dim}":
+            raise EmbedderMismatchError(
+                f"index was built with {row[0]!r}, not {name}|{dim}; use the same EMBEDDER"
+            )
+
     def get_document_hash(self, tenant_id: str, doc_id: str) -> str | None:
         with self._pool.connection() as conn:
             row = conn.execute(

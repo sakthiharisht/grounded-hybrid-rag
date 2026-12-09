@@ -51,7 +51,11 @@ def require_matching_chunks(
 
 
 class ChunkStore(Protocol):
-    def ensure_embedder(self, name: str, dim: int) -> None: ...
+    def ensure_embedder(self, name: str, dim: int) -> None:
+        """Record the embedder on first ingest; raise if a different one built the index."""
+
+    def check_embedder(self, name: str, dim: int) -> None:
+        """Read-only: raise if the index was built by a different embedder."""
 
     def get_document_hash(self, tenant_id: str, doc_id: str) -> str | None: ...
 

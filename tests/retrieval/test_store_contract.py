@@ -194,3 +194,11 @@ def test_non_positive_k_is_rejected(store: ChunkStore, k: int) -> None:
 def test_ingest_requires_an_explicit_prune_choice(store: ChunkStore) -> None:
     with pytest.raises(TypeError):
         ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER)  # type: ignore[call-arg]
+
+
+def test_query_side_embedder_check(store: ChunkStore) -> None:
+    store.check_embedder("fastembed:BAAI/bge-small-en-v1.5", 384)  # empty index: nothing to mix
+    ingest([make_doc("refund", "Refunds within 30 days.")], store, EMBEDDER, prune=False)
+    store.check_embedder(EMBEDDER.name, EMBEDDER.dim)
+    with pytest.raises(EmbedderMismatchError):
+        store.check_embedder("fastembed:BAAI/bge-small-en-v1.5", 384)
