@@ -25,6 +25,9 @@ ghr = "grounded_rag.cli:main"
 fastembed = [
     "fastembed>=0.4",
 ]
+llm = [
+    "litellm>=1.55",
+]
 
 [build-system]
 requires = ["hatchling"]
